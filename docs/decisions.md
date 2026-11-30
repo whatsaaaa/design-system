@@ -146,7 +146,7 @@ resvg was chosen over sharp because it draws the same pixels on every platform. 
 
 ## Fonts: from Fontsource at build time
 
-The variable fonts and their licenses are copied from the Fontsource packages into `dist/fonts/` when the package builds, with a stylesheet that declares the `latin` and `latin-ext` subsets. No font file is kept in the repository, the lockfile pins the versions, and the package is self-contained for a project that uses it.
+The variable fonts and their licenses are copied from the Fontsource packages into `dist/fonts/` when the package builds, with a stylesheet that declares the `latin`, `latin-ext` and `cyrillic` subsets. No font file is kept in the repository, the lockfile pins the versions, and the package is self-contained for a project that uses it.
 
 Depending on the Fontsource packages at runtime was the alternative. It would make every consumer resolve another package's CSS, and ship all subsets.
 

@@ -16,6 +16,8 @@ const css = readFileSync(new URL('fonts.css', dist), 'utf8')
 
 /** The letters Serbian Latin adds to basic Latin. */
 const SERBIAN = [...'čćšžđČĆŠŽĐ']
+/** The Serbian Cyrillic alphabet, in both cases. */
+const CYRILLIC = [...'абвгдђежзијклљмнњопрстћуфхцчџшАБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ']
 
 describe('the web fonts', () => {
   it.each(FAMILIES)('$family ships a subset that has every Serbian Latin letter', (family) => {
@@ -40,6 +42,30 @@ describe('the web fonts', () => {
       expect(font.hasGlyphForCodePoint('Ж'.codePointAt(0)!)).toBe(false)
     }
   })
+
+  it.each(FAMILIES)('$family ships a subset that has every Serbian Cyrillic letter', (family) => {
+    const ranges = unicodeRanges(family)
+    expect(CYRILLIC).toHaveLength(60)
+    for (const letter of CYRILLIC) {
+      const subset = SUBSETS.find((name) => rangeCovers(ranges[name]!, letter))
+      expect(subset, `${family.family} ${letter}`).toBe('cyrillic')
+    }
+  })
+
+  it.each(FAMILIES)(
+    '$family has the glyphs of Serbian Cyrillic in the files it ships',
+    (family) => {
+      for (const style of STYLES) {
+        const file = fileURLToPath(new URL(`fonts/${fontFile(family, 'cyrillic', style)}`, dist))
+        const font = fontkit.openSync(file) as fontkit.Font
+        for (const letter of CYRILLIC)
+          expect(
+            font.hasGlyphForCodePoint(letter.codePointAt(0)!),
+            `${family.family} ${style} ${letter}`,
+          ).toBe(true)
+      }
+    },
+  )
 
   it.each(FAMILIES)('$family has a face for every style and subset, with its file', (family) => {
     for (const style of STYLES) {
