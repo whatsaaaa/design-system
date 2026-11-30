@@ -50,7 +50,8 @@ describe('the spec schema', () => {
   it('rejects a spec that names a state outside the list, or a property it does not know', () => {
     const [spec] = all
     const row = { variant: '*', part: 'root', property: 'color', token: 'color.text' }
-    expect(validate({ ...spec, stateTable: [{ ...row, state: 'pressed' }] })).toBe(false)
+    // a calendar's day: a state the list may take with the calendar's spec, not before
+    expect(validate({ ...spec, stateTable: [{ ...row, state: 'today' }] })).toBe(false)
     expect(validate({ ...spec, stateTable: [{ ...row, state: 'rest', property: 'colour' }] })).toBe(
       false,
     )
@@ -218,6 +219,14 @@ describe('the component pages', () => {
     expect(cell.light).toEqual({ text: '#faf4ed at 80%', color: '#faf4edcc' })
   })
 
+  it('shows a shadow written as a value by the tokens it reads, and its color as a color', () => {
+    const rows = pages['toggle-group']!.stateGroups.flatMap((group) => group.rows)
+    const { cell } = rows.find((row) => row.property === 'box-shadow')!
+    expect(cell.formula).toBe('inset 0 0 0 border-width.thin color.interactive')
+    expect(cell.dark).toEqual({ text: 'inset 0 0 0 1px #9ccfd8', color: '#9ccfd8' })
+    expect(cell.light).toEqual({ text: 'inset 0 0 0 1px #286983', color: '#286983' })
+  })
+
   it('shows a length in rem written as a value in pixels, as a token of rem is', () => {
     const rows = pages.modal!.stateGroups.flatMap((group) => group.rows)
     const { cell } = rows.find((row) => row.property === 'max-width')!
@@ -313,15 +322,19 @@ describe('the specs and the component tier', () => {
       'button',
       'card',
       'checkbox',
+      'checkbox-group',
       'input',
       'modal',
       'number-field',
       'radio-group',
       'select',
       'select-menu',
+      'slider',
+      'switch',
       'table',
       'tabs',
       'textarea',
+      'toggle-group',
     ])
   })
 
@@ -349,6 +362,18 @@ describe('the specs and the component tier', () => {
         token: 'button.primary.bg.rest',
       }),
     ).toBe('--ws-button-primary-bg-rest')
+  })
+
+  it('takes a shadow as a value that reads its lengths and its color, never as a token', () => {
+    const row = { variant: '*', state: 'pressed', part: 'item', property: 'box-shadow' }
+    const edge = 'inset 0 0 0 var(--ws-border-width-thin) var(--ws-color-interactive)'
+    expect(tokenProblem({ ...row, value: edge })).toBeUndefined()
+    expect(tokenProblem({ ...row, value: 'inset 0 0 0 1px var(--ws-text-label)' })).toMatch(
+      /text\.label is a typography, and box-shadow reads a dimension or color/,
+    )
+    expect(tokenProblem({ ...row, token: 'color.interactive' })).toMatch(
+      /box-shadow takes a value, not a token/,
+    )
   })
 
   it('fails a token of the wrong type for its property', () => {

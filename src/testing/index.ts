@@ -10,7 +10,7 @@
  * - forced colors: each part with an edge keeps a border or an outline, each part with a line on
  *   one side, such as a separator's block-end border, keeps a border on that side, each icon its
  *   spec gives a system color is drawn in one where it is an SVG, and a checked, indeterminate,
- *   current or selected example still looks unlike the example of its kind at rest.
+ *   current, selected or pressed example still looks unlike the example of its kind at rest.
  *
  * A state a pointer or the keyboard causes is forced as the gallery contract says, with
  * `data-demo`, never with the pointer: the helper adds `data-demo="hover"` to the example of a
@@ -71,24 +71,27 @@ interface SpecReport {
 const demoStates = ['hover', 'active', 'focus']
 
 /** The states that the forced-colors check compares with rest. */
-const markedStates = ['checked', 'indeterminate', 'current', 'selected']
+const markedStates = ['checked', 'indeterminate', 'current', 'selected', 'pressed']
 
 /**
  * The icons each spec's `forcedColors` gives a system color, by its component: "The error icon
  * takes the system's text color" of the input, "The icons take the system's text color" of a
- * select, a step button's icon in "the system's color of a button's text" and a checked box's
- * tick in the mark's `HighlightText`. The forced-colors check holds these alone, so an icon a spec
- * says nothing of there, such as a tab's or a checkbox's error icon, keeps the color it has.
+ * select, a step button's icon in "the system's color of a button's text", a checked box's tick in
+ * the mark's `HighlightText` and a toggle's icon in a button's text color or `HighlightText`. The
+ * forced-colors check holds these alone, so an icon a spec says nothing of there, such as a tab's
+ * or a checkbox's error icon, keeps the color it has.
  */
 const systemColorIcons: Record<string, string[]> = {
   badge: ['leading-icon', 'trailing-icon'],
   button: ['leading-icon', 'trailing-icon'],
   checkbox: ['icon'],
+  'checkbox-group': ['icon'],
   input: ['error-icon'],
   'number-field': ['decrement-icon', 'increment-icon', 'error-icon'],
   select: ['leading-icon', 'trailing-icon'],
   'select-menu': ['leading-icon', 'trailing-icon', 'search-icon'],
   textarea: ['error-icon'],
+  'toggle-group': ['leading-icon'],
 }
 
 /**
@@ -316,8 +319,8 @@ function edgesOf(expected: Expectation[], results: Measured[]): { part: string; 
 }
 
 /**
- * In forced colors, each checked, indeterminate, current or selected example still looks unlike
- * the example of its kind and size at rest: an image of at least one part its state changes
+ * In forced colors, each checked, indeterminate, current, selected or pressed example still looks
+ * unlike the example of its kind and size at rest: an image of at least one part its state changes
  * differs. Of a part at another size or place than at rest, such as the bar under another tab,
  * the closest elements around it in the two that are at one size and place are compared, such
  * as the row of tabs, and not the panel under it, which is another tab's at rest. Where the state

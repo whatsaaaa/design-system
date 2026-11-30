@@ -1,0 +1,600 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "checkbox-group",
+  "title": "Checkbox group",
+  "status": "draft",
+  "summary": "Several choices from a short list, all of it shown: a legend over boxes beside their labels, the interactive fill and a tick on each one that is checked.",
+  "use": [
+    "Several choices from a short list whose options all fit on the page, sent with a form: the workshops to attend, the topics of a newsletter.",
+    "A question that can take none, one or several answers, asked by its legend."
+  ],
+  "notFor": [
+    "One on and off choice, such as the terms of use: that is a checkbox on its own, with its label.",
+    "One choice from a list: that is a radio group, or a select for a long list.",
+    "A long list, or one whose options take much room: that is a select menu that takes several values.",
+    "A setting that takes effect at once: that is a switch for each."
+  ],
+  "parts": {
+    "root": "The group: a fieldset, or the element with the role group.",
+    "legend": "The group's name, above its options, as a field's label.",
+    "required": "The asterisk after the legend of a group that needs an answer.",
+    "item": "One option: its box and its label, which take the pointer as one.",
+    "control": "The box: the native checkbox, or the element with its role.",
+    "indicator": "The fill of a checked box, which covers the box, its edge too.",
+    "icon": "The tick of a checked box, on the fill.",
+    "label": "The option's name, beside the box.",
+    "description": "A line about the option, under its label.",
+    "error": "The error under the group: what is wrong and how to fix it.",
+    "error-icon": "The danger icon before the error."
+  },
+  "variants": {
+    "list": "The one look the spec covers: boxes beside their labels, the options one under the other or in a row."
+  },
+  "sizes": {
+    "xs": "A dense row, such as a filter in a table's head.",
+    "sm": "A bar or a toolbar, or a dense list of options.",
+    "md": "Every other one: a form, a dialog.",
+    "lg": "A form of one or two fields that a page leads to, such as a sign-up.",
+    "xl": "Beside the fields of a landing page, which are xl too."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "None of its options is checked, and nothing is on them.",
+    "hover": "The pointer is on an option.",
+    "focus": "An option has the focus from the keyboard, as `:focus-visible` says.",
+    "checked": "One or more of its options are checked.",
+    "invalid": "It needs an answer and has none: `aria-invalid` is true, and the error is under it.",
+    "disabled": "It cannot be changed now: every option is disabled, the checked ones too."
+  },
+  "icons": {
+    "checked": "check",
+    "error": "octagon-alert"
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "color",
+      "token": "field.label.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-family",
+      "token": "font.family.mono"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-weight",
+      "token": "font.weight.regular"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "required",
+      "property": "color",
+      "token": "field.required.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "background-color",
+      "token": "choice.control.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "border-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "border-color",
+      "token": "choice.control.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "border-radius",
+      "token": "radius.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "color",
+      "token": "choice.label.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-weight",
+      "token": "font.weight.regular"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "color",
+      "token": "choice.description.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "control",
+      "property": "border-color",
+      "token": "choice.control.border.hover"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "control",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "control",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "control",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "control",
+      "property": "outline-offset",
+      "value": "3px"
+    },
+    {
+      "variant": "*",
+      "state": "checked",
+      "part": "indicator",
+      "property": "background-color",
+      "token": "choice.indicator.bg.checked"
+    },
+    {
+      "variant": "*",
+      "state": "checked",
+      "part": "icon",
+      "property": "color",
+      "token": "choice.indicator.icon.checked"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "control",
+      "property": "border-color",
+      "token": "choice.control.border.invalid"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error",
+      "property": "color",
+      "token": "field.error.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error",
+      "property": "font-weight",
+      "token": "field.error.font-weight"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error-icon",
+      "property": "color",
+      "token": "field.error.icon.rest"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error-icon",
+      "property": "width",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "invalid",
+      "part": "error-icon",
+      "property": "height",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "control",
+      "property": "border-color",
+      "token": "choice.control.border.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "indicator",
+      "property": "background-color",
+      "token": "choice.indicator.bg.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "icon",
+      "property": "color",
+      "token": "choice.indicator.icon.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "label",
+      "property": "color",
+      "token": "choice.label.text.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "description",
+      "property": "color",
+      "token": "choice.description.text.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "width",
+      "size": "xs",
+      "token": "choice.control.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "height",
+      "size": "xs",
+      "token": "choice.control.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "width",
+      "size": "xs",
+      "token": "size.tick-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "height",
+      "size": "xs",
+      "token": "size.tick-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "xs",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-size",
+      "size": "xs",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "width",
+      "size": "sm",
+      "token": "choice.control.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "height",
+      "size": "sm",
+      "token": "choice.control.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "width",
+      "size": "sm",
+      "token": "size.tick-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "height",
+      "size": "sm",
+      "token": "size.tick-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "sm",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-size",
+      "size": "sm",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "width",
+      "size": "md",
+      "token": "choice.control.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "height",
+      "size": "md",
+      "token": "choice.control.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "width",
+      "size": "md",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "height",
+      "size": "md",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "md",
+      "token": "text.body"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-size",
+      "size": "md",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "width",
+      "size": "lg",
+      "token": "choice.control.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "height",
+      "size": "lg",
+      "token": "choice.control.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "width",
+      "size": "lg",
+      "token": "size.tick-lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "height",
+      "size": "lg",
+      "token": "size.tick-lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "lg",
+      "token": "text.lead"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-size",
+      "size": "lg",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "width",
+      "size": "xl",
+      "token": "choice.control.size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "control",
+      "property": "height",
+      "size": "xl",
+      "token": "choice.control.size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "width",
+      "size": "xl",
+      "token": "size.icon-lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "height",
+      "size": "xl",
+      "token": "size.icon-lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "xl",
+      "token": "text.lead"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "legend",
+      "property": "font-size",
+      "size": "xl",
+      "token": "text.label"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to each box in turn, and on out of the group: every box is a stop. A disabled box is skipped."
+    },
+    {
+      "keys": ["Space"],
+      "effect": "Checks the box with the focus, or unchecks it."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/",
+    "rules": [
+      "It is a fieldset of native checkboxes, or an element with the role group, named by `aria-labelledby`, around elements with the role checkbox and `aria-checked`.",
+      "The legend names the group: the fieldset's legend, or the element `aria-labelledby` names. Each label names its box, and a description is its box's description, by `aria-describedby`.",
+      "The error describes the group, by `aria-describedby` on the fieldset, while it shows, and each box of a group in error has `aria-invalid` true.",
+      "A group that needs an answer shows the asterisk after its legend and says how many in its legend or its help, such as Choose at least one. Its boxes do not take the required attribute, which would ask for every one of them.",
+      "An error says how to fix it, and is never a color alone: it has its word and its icon.",
+      "A disabled group disables every option: the fieldset's disabled attribute, or `aria-disabled` on each box."
+    ]
+  },
+  "forcedColors": [
+    "The edge of each box is a real border, which forced colors keep in the system's colors, and in `GrayText` when the group is disabled.",
+    "A checked box keeps its fill and its tick: the fill in `Highlight` and the tick in `HighlightText`, with `forced-color-adjust: none`, and in `GrayText` and `Canvas` when the group is disabled. Without them the fill is painted as the page, and no option looks checked.",
+    "The tick takes the color of the mark, as a stroke or a mask in `currentcolor`, so it stays on the fill.",
+    "The focus ring is an outline, which forced colors keep."
+  ],
+  "motion": [
+    "The edge and the fill change color in `motion.duration.fast`, with `motion.easing.standard`. With `prefers-reduced-motion: reduce` they change at once.",
+    "The tick does not draw itself in: it shows at once."
+  ],
+  "content": [
+    "The legend names what is asked, in sentence case and with no colon: Workshops, Topics.",
+    "Each label names its option in a word or a few, in sentence case and with no period: Vue in practice, Accessibility.",
+    "The options are in an order the reader expects, by time, by size or the most common first. None is checked to begin with, unless the reader chose them before.",
+    "An error says what to do: Choose at least one workshop."
+  ],
+  "notes": [
+    "It is the checkbox spec's box, tick, label and description, and the radio group's legend, required mark and error, at the same sizes: an option of a checkbox group and a checkbox on its own draw alike.",
+    "The card and table variants, an option as a bordered panel or as a row of one, are not specced yet, for the reasons the checkbox spec gives.",
+    "A box that checks or unchecks every option is a checkbox of its own, above the group, indeterminate while only some are checked, as the checkbox spec says. An option of the group is never indeterminate.",
+    "Options one under the other are `space.8` apart at xs and sm, `space.10` at md and lg and `space.12` at xl, options in a row `space.24` apart, the legend `space.8` to `space.12` above them, and each label starts `space.10` past its box. That is the implementation's layout, not a row of the table.",
+    "A disabled group keeps its answers: each checked box keeps its tick, on the faint fill."
+  ],
+  "gallery": [
+    "checkbox-group.list.rest",
+    "checkbox-group.list.hover",
+    "checkbox-group.list.focus",
+    "checkbox-group.list.checked",
+    "checkbox-group.list.invalid",
+    "checkbox-group.list.disabled",
+    "checkbox-group.list.rest.xs",
+    "checkbox-group.list.rest.sm",
+    "checkbox-group.list.rest.lg",
+    "checkbox-group.list.rest.xl",
+    "checkbox-group.list.checked.xs",
+    "checkbox-group.list.checked.sm",
+    "checkbox-group.list.checked.lg",
+    "checkbox-group.list.checked.xl"
+  ]
+}

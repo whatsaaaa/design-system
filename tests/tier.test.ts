@@ -36,6 +36,8 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 const properties = [
   ...tierColors,
   'height',
+  // the length of a part longer than it is tall, such as a switch's track
+  'width',
   // the side of a square part, such as a checkbox's box
   'size',
   'padding',
@@ -51,7 +53,16 @@ const properties = [
 
 describe('the component tier', () => {
   it('has its groups, and every token of them is built', () => {
-    expect(tierGroups).toEqual(['button', 'choice', 'control', 'field', 'overlay', 'table', 'tag'])
+    expect(tierGroups).toEqual([
+      'button',
+      'choice',
+      'control',
+      'field',
+      'overlay',
+      'range',
+      'table',
+      'tag',
+    ])
     for (const [id] of all) expect(ids, id).toContain(id)
     expect(ids.filter(inTier)).toHaveLength(all.length)
   })
@@ -135,6 +146,8 @@ describe('the component tier', () => {
       'choice.indicator.icon.indeterminate on choice.indicator.bg.indeterminate',
       'choice.label.text.rest on color.bg',
       'choice.description.text.rest on color.bg',
+      'range.thumb.border.rest on color.bg',
+      'range.thumb.border.rest on range.thumb.bg.rest',
       'table.head.text.rest on table.head.bg.rest',
       'table.row.text.rest on color.bg',
       'table.row.text.rest on table.row.bg.hover',

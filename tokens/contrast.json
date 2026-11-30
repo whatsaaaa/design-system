@@ -127,6 +127,12 @@
       "min": 3,
       "use": "The edge of a pressed segment"
     },
+    {
+      "foreground": "color.interactive",
+      "background": "color.border",
+      "min": 3,
+      "use": "The fill of a slider or a progress bar on its track"
+    },
     { "foreground": "color.tag-text", "background": "color.tag-bg", "min": 4.5, "use": "Tags" },
     {
       "foreground": "color.text",

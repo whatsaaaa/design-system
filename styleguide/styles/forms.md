@@ -59,6 +59,8 @@ Buttons in a row that share their edges, one of them pressed: the switch between
 </div>
 ```
 
+As a component, at five sizes and with an icon before a label, it is the [toggle group](/components/toggle-group).
+
 ## Terms and values
 
 A row each: a term in the voice of a label, its value in the face of a field. The answers of a form on its review step:

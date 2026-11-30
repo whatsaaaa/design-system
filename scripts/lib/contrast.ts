@@ -86,6 +86,7 @@ export const tierStates = [
   'open',
   'selected',
   'current',
+  'pressed',
   'loading',
 ] as const
 

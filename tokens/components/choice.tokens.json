@@ -1,11 +1,11 @@
 {
   "choice": {
-    "$description": "What a checkbox and a radio group share: the box or the circle and its edge, its fill and its mark when checked, and the label and description of each option. Five sizes, xs to xl; md is the default.",
+    "$description": "What a checkbox, a radio group and a switch share: the box, the circle or the track and its edge, its fill and its mark when checked, the thumb of a switch, and the label and description of each option. Five sizes, xs to xl; md is the default.",
     "control": {
-      "$description": "The box of a checkbox, the circle of a radio.",
+      "$description": "The box of a checkbox, the circle of a radio, the track of a switch.",
       "size": {
         "$type": "dimension",
-        "$description": "The side of the box or the circle: 14, 16, 20, 22 and 24 px.",
+        "$description": "The side of the box or the circle, and the height of a switch's track: 14, 16, 20, 22 and 24 px.",
         "xs": { "$value": "{size.check-xs}" },
         "sm": { "$value": "{size.check-sm}" },
         "md": { "$value": "{size.check}" },
@@ -23,7 +23,7 @@
       }
     },
     "indicator": {
-      "$description": "The fill of a checked or an indeterminate control, and the mark on it: a checkbox's tick or dash, a radio's dot.",
+      "$description": "The fill of a checked or an indeterminate control, and the mark on it: a checkbox's tick or dash, a radio's dot, the thumb of a switch that is on.",
       "bg": {
         "$type": "color",
         "checked": { "$value": "{color.interactive}" },
@@ -35,6 +35,30 @@
         "checked": { "$value": "{color.on-interactive}" },
         "indeterminate": { "$value": "{color.on-interactive}" },
         "disabled": { "$value": "{color.bg}" }
+      }
+    },
+    "track": {
+      "$description": "The track of a switch: the control, as tall as a box of its size and as long as a control of its size is tall, twice its height.",
+      "width": {
+        "$type": "dimension",
+        "$description": "28, 32, 40, 44 and 48 px.",
+        "xs": { "$value": "{size.control-xs}" },
+        "sm": { "$value": "{size.control-sm}" },
+        "md": { "$value": "{size.control}" },
+        "lg": { "$value": "{size.control-lg}" },
+        "xl": { "$value": "{size.control-xl}" }
+      }
+    },
+    "thumb": {
+      "$description": "The thumb of a switch, which lies at the start of its track when off and at its end when on, 2 px inside its edge.",
+      "size": {
+        "$type": "dimension",
+        "$description": "Its side: 8, 10, 14, 16 and 18 px.",
+        "xs": { "$value": "{space.8}" },
+        "sm": { "$value": "{space.10}" },
+        "md": { "$value": "{space.14}" },
+        "lg": { "$value": "{space.16}" },
+        "xl": { "$value": "{size.tick-lg}" }
       }
     },
     "label": {

@@ -9,17 +9,20 @@
   </head>
   <body>
     <!--
-      A gallery that meets the badge, button, card, checkbox, input, modal, number field, radio
-      group, select, select menu, table, tabs and text area specs, marked as the gallery contract
-      says: each example with its id in data-spec, each part with its name in data-slot. Each input
-      with an error, and each input at rest in a size other than the default, shows twice: with its
-      icons and without them. A number field draws its two step buttons in every example.
-      A disabled checkbox shows twice: unchecked, and checked with its fill. A badge in the success
-      and the outline kinds shows twice, with an icon and without one, and a card twice, whole and
-      with only its body. An open list and an open modal are drawn in place, inside their
-      examples. A table's selected example checks its first row's checkbox, and a row of tabs'
-      current example makes its first tab the current one. The last fields and a badge are in a
-      part of the page held in the light theme.
+      A gallery that meets the badge, button, card, checkbox, checkbox group, input, modal, number
+      field, radio group, select, select menu, slider, switch, table, tabs, text area and toggle
+      group specs, marked as the gallery contract says: each example with its id in data-spec, each
+      part with its name in data-slot. Each input with an error, and each input at rest in a size
+      other than the default, shows twice: with its icons and without them. A number field draws
+      its two step buttons in every example. A disabled checkbox shows twice: unchecked, and checked
+      with its fill, and so does a disabled switch, off and on. A checkbox group's checked example
+      checks its first option, and its disabled one its second. A toggle group's pressed example
+      presses its first toggle, and every other example its second. A slider holds 40. A badge in
+      the success and the outline kinds shows twice, with an icon and without one, and a card
+      twice, whole and with only its body. An open list and an open modal are drawn in place,
+      inside their examples. A table's selected example checks its first row's checkbox, and a row
+      of tabs' current example makes its first tab the current one. The last fields and a badge
+      are in a part of the page held in the light theme.
     -->
     <section>
       <h2>primary</h2>
@@ -4975,6 +4978,1266 @@ Please seat us together, near the stage.</textarea>
           </span>
         </label>
       </fieldset>
+    </section>
+    <section>
+      <h2>checkbox group</h2>
+      <fieldset class="choice" data-spec="checkbox-group.list.rest" data-slot="root">
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-1-0"
+              type="checkbox"
+              name="group-1"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-1-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-1-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-1-1"
+              type="checkbox"
+              name="group-1"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-1-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-1-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.hover"
+        data-slot="root"
+        data-demo="hover"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-2-0"
+              type="checkbox"
+              name="group-2"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-2-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-2-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.focus"
+        data-slot="root"
+        data-demo="focus"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-3-0"
+              type="checkbox"
+              name="group-3"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-3-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-3-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset class="choice" data-spec="checkbox-group.list.checked" data-slot="root">
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-4-0"
+              type="checkbox"
+              name="group-4"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-4-0-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-4-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-4-1"
+              type="checkbox"
+              name="group-4"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-4-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-4-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.invalid"
+        data-slot="root"
+        aria-invalid="true"
+        aria-describedby="group-5-error"
+      >
+        <legend data-slot="legend" class="required">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-5-0"
+              type="checkbox"
+              name="group-5"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-5-0-description"
+              aria-invalid="true"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-5-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-5-1"
+              type="checkbox"
+              name="group-5"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-5-1-description"
+              aria-invalid="true"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-5-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+        <p id="group-5-error" data-slot="error">
+          <svg data-slot="error-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16h.01M12 8v4" />
+            <path
+              d="M15.31 2a2 2 0 0 1 1.41.59l4.7 4.7a2 2 0 0 1 .58 1.4v6.62a2 2 0 0 1-.59 1.41l-4.7 4.7a2 2 0 0 1-1.4.58H8.69a2 2 0 0 1-1.41-.59l-4.7-4.7A2 2 0 0 1 2 15.31V8.69a2 2 0 0 1 .59-1.41l4.7-4.7A2 2 0 0 1 8.69 2z"
+            /></svg
+          >Choose at least one workshop.
+        </p>
+      </fieldset>
+      <fieldset class="choice" data-spec="checkbox-group.list.disabled" data-slot="root" disabled>
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-6-0"
+              type="checkbox"
+              name="group-6"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-6-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-6-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-6-1"
+              type="checkbox"
+              name="group-6"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-6-1-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-6-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+    </section>
+    <section>
+      <h2>checkbox group sizes</h2>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.rest.xs"
+        data-slot="root"
+        data-size="xs"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-7-0"
+              type="checkbox"
+              name="group-7"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-7-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-7-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-7-1"
+              type="checkbox"
+              name="group-7"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-7-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-7-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.checked.xs"
+        data-slot="root"
+        data-size="xs"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-8-0"
+              type="checkbox"
+              name="group-8"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-8-0-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-8-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-8-1"
+              type="checkbox"
+              name="group-8"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-8-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-8-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.rest.sm"
+        data-slot="root"
+        data-size="sm"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-9-0"
+              type="checkbox"
+              name="group-9"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-9-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-9-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-9-1"
+              type="checkbox"
+              name="group-9"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-9-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-9-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.checked.sm"
+        data-slot="root"
+        data-size="sm"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-10-0"
+              type="checkbox"
+              name="group-10"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-10-0-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-10-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-10-1"
+              type="checkbox"
+              name="group-10"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-10-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-10-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.rest.lg"
+        data-slot="root"
+        data-size="lg"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-11-0"
+              type="checkbox"
+              name="group-11"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-11-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-11-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-11-1"
+              type="checkbox"
+              name="group-11"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-11-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-11-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.checked.lg"
+        data-slot="root"
+        data-size="lg"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-12-0"
+              type="checkbox"
+              name="group-12"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-12-0-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-12-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-12-1"
+              type="checkbox"
+              name="group-12"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-12-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-12-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.rest.xl"
+        data-slot="root"
+        data-size="xl"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-13-0"
+              type="checkbox"
+              name="group-13"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-13-0-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-13-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-13-1"
+              type="checkbox"
+              name="group-13"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-13-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-13-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="choice"
+        data-spec="checkbox-group.list.checked.xl"
+        data-slot="root"
+        data-size="xl"
+      >
+        <legend data-slot="legend">Workshops</legend>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-14-0"
+              type="checkbox"
+              name="group-14"
+              value="0"
+              data-slot="control"
+              aria-describedby="group-14-0-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Vue in practice</span>
+            <span id="group-14-0-description" data-slot="description">May 12.</span>
+          </span>
+        </label>
+        <label class="choice__option" data-slot="item">
+          <span class="choice__box">
+            <input
+              id="group-14-1"
+              type="checkbox"
+              name="group-14"
+              value="1"
+              data-slot="control"
+              aria-describedby="group-14-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true">
+              <svg data-slot="icon" viewBox="0 0 24 24">
+                <path class="tick" d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Accessibility</span>
+            <span id="group-14-1-description" data-slot="description">May 13.</span>
+          </span>
+        </label>
+      </fieldset>
+    </section>
+    <section>
+      <h2>switch</h2>
+      <div class="choice switch" data-spec="switch.list.rest">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-1"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-1-description"
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-1-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.hover" data-demo="hover">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input id="switch-2" type="checkbox" role="switch" data-slot="track" />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.focus" data-demo="focus">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input id="switch-3" type="checkbox" role="switch" data-slot="track" />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.checked">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-4"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-4-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-4-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.disabled">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-5"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-5-description"
+              disabled
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-5-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.disabled">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-6"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-6-description"
+              checked
+              disabled
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-6-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section>
+      <h2>switch sizes</h2>
+      <div class="choice switch" data-spec="switch.list.rest.xs" data-size="xs">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-7"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-7-description"
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-7-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.checked.xs" data-size="xs">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-8"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-8-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-8-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.rest.sm" data-size="sm">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-9"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-9-description"
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-9-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.checked.sm" data-size="sm">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-10"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-10-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-10-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.rest.lg" data-size="lg">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-11"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-11-description"
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-11-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.checked.lg" data-size="lg">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-12"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-12-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-12-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.rest.xl" data-size="xl">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-13"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-13-description"
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-13-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+      <div class="choice switch" data-spec="switch.list.checked.xl" data-size="xl">
+        <label class="choice__option" data-slot="root">
+          <span class="choice__box">
+            <input
+              id="switch-14"
+              type="checkbox"
+              role="switch"
+              data-slot="track"
+              aria-describedby="switch-14-description"
+              checked
+            />
+            <span data-slot="indicator" aria-hidden="true"></span>
+            <span data-slot="thumb" aria-hidden="true"></span>
+          </span>
+          <span class="choice__text">
+            <span data-slot="label">Email me about replies</span>
+            <span id="switch-14-description" data-slot="description">One email a day at most.</span>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section>
+      <h2>toggle group</h2>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.rest"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.hover"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+        data-demo="hover"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.focus"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+        data-demo="focus"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.pressed"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+      >
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.disabled"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+      >
+        <button type="button" data-slot="item" aria-pressed="false" disabled>
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+    </section>
+    <section>
+      <h2>toggle group sizes</h2>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.rest.xs"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+        data-size="xs"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.rest.sm"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+        data-size="sm"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.rest.lg"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+        data-size="lg"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+      <div
+        class="toggles"
+        data-spec="toggle-group.segmented.rest.xl"
+        data-slot="root"
+        role="group"
+        aria-label="View"
+        data-size="xl"
+      >
+        <button type="button" data-slot="item" aria-pressed="false">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13" /></svg
+          >List
+        </button>
+        <button type="button" data-slot="item" aria-pressed="true">
+          <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+          >Grid
+        </button>
+      </div>
+    </section>
+    <section>
+      <h2>slider</h2>
+      <div class="slider" data-spec="slider.horizontal.rest" data-slot="root" style="--value: 40%">
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+        ></span>
+      </div>
+      <div
+        class="slider"
+        data-spec="slider.horizontal.focus"
+        data-slot="root"
+        style="--value: 40%"
+        data-demo="focus"
+      >
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+        ></span>
+      </div>
+      <div
+        class="slider"
+        data-spec="slider.horizontal.disabled"
+        data-slot="root"
+        style="--value: 40%"
+        data-disabled
+      >
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="-1"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+          aria-disabled="true"
+        ></span>
+      </div>
+    </section>
+    <section>
+      <h2>slider sizes</h2>
+      <div
+        class="slider"
+        data-spec="slider.horizontal.rest.xs"
+        data-slot="root"
+        style="--value: 40%"
+        data-size="xs"
+      >
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+        ></span>
+      </div>
+      <div
+        class="slider"
+        data-spec="slider.horizontal.rest.sm"
+        data-slot="root"
+        style="--value: 40%"
+        data-size="sm"
+      >
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+        ></span>
+      </div>
+      <div
+        class="slider"
+        data-spec="slider.horizontal.rest.lg"
+        data-slot="root"
+        style="--value: 40%"
+        data-size="lg"
+      >
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+        ></span>
+      </div>
+      <div
+        class="slider"
+        data-spec="slider.horizontal.rest.xl"
+        data-slot="root"
+        style="--value: 40%"
+        data-size="xl"
+      >
+        <span data-slot="track"><span data-slot="fill"></span></span>
+        <span
+          data-slot="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="40"
+        ></span>
+      </div>
     </section>
     <section>
       <h2>badge</h2>

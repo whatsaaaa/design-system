@@ -52,6 +52,15 @@ const propertyTypes: Record<string, string[]> = {
   'line-height': ['number', 'typography'],
 }
 
+/**
+ * The token types a value can read for a property that takes no token of its own: a shadow is
+ * written out, `inset 0 0 0 var(--ws-border-width-thin) var(--ws-color-interactive)`, and reads its
+ * lengths and its color by their variables.
+ */
+const valueTypes: Record<string, string[]> = {
+  'box-shadow': ['dimension', 'color'],
+}
+
 /** The variables a value reads, by name: `calc(var(--ws-space-12) + …)` reads `--ws-space-12`. */
 const valueVariables = (value: string): string[] =>
   [...value.matchAll(/var\((--[a-z0-9-]+)\)/g)].map(([, name]) => name!)
@@ -76,7 +85,11 @@ export function tokenProblem(row: SpecRow): string | undefined {
     for (const name of valueVariables(row.value!)) {
       const id = tokenOfVariable(name)
       if (!id) return `${name}, in ${row.value}, is not a token's variable`
-      const problem = tokenProblem({ ...row, token: id, value: undefined })
+      const types = valueTypes[row.property]
+      const type = tokens('dark')[id].$type
+      if (types && !types.includes(type))
+        return `${id} is a ${type}, and ${row.property} reads a ${types.join(' or ')}`
+      const problem = types ? undefined : tokenProblem({ ...row, token: id, value: undefined })
       if (problem) return problem
     }
     return undefined
