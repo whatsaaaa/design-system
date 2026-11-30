@@ -1,5 +1,5 @@
 import { type Page, expect, test } from '@playwright/test'
-import { NARROWEST, PHONE, at, open } from './pages.ts'
+import { DESKTOP, NARROWEST, PHONE, at, open } from './pages.ts'
 
 const theme = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme)
 const keySwitch = (page: Page) => page.getByRole('switch', { name: 'Shortcut keys' })
@@ -299,6 +299,73 @@ test.describe('on a phone', () => {
     for (const tab of await page.locator('.VPNavBarMenuLink').all()) await expect(tab).toBeVisible()
     await page.locator('.VPNavBarMenuLink', { hasText: 'tokens' }).click()
     await expect(page).toHaveURL(/\/tokens\/color/)
+  })
+})
+
+/*
+ * A touch screen with no keyboard: Chromium's touch emulation leaves the page no pointer that
+ * can hover, and a coarse one, as on a phone or a tablet on its own. Nothing there names a key,
+ * at a desktop's width too, where the hints show with a mouse.
+ */
+/** Whether the page is on a touch screen with no keyboard, by the query of the styles. */
+const touchOnly = (page: Page) =>
+  page.evaluate(() => matchMedia('(any-hover: none) and (any-pointer: coarse)').matches)
+
+for (const [name, viewport] of [
+  ['on a phone', PHONE],
+  ['on a tablet as wide as a desktop', DESKTOP],
+] as const) {
+  test.describe(`on a touch screen with no keyboard, ${name}`, () => {
+    test.use({ viewport, hasTouch: true })
+
+    for (const [path, secondTab] of [
+      ['/styles/prose', /\/tokens\/color/],
+      ['/examples/terminal.html', /\/examples\/prose\.html/],
+    ] as const) {
+      test(`nothing names a key on ${path}, and the rest of the frame stays`, async ({ page }) => {
+        await open(page, path)
+        expect(await touchOnly(page)).toBe(true)
+        await expect(page.locator('html')).toHaveAttribute('data-ws-keys', 'on')
+        expect(await named(page)).toMatchObject({ hints: false, numbers: false, search: false })
+        await expect(page.locator('.ws-status-line__keys')).toBeHidden()
+        await expect(page.locator('.ws-status-line__switch')).toBeHidden()
+        await expect(page.locator('.ws-status-line__mode')).toBeVisible()
+        await expect(page.locator('.ws-status-line__path')).toBeVisible()
+        for (const tab of await page.locator('.VPNavBarMenuLink, .ws-tabs a').all())
+          await expect(tab).toBeVisible()
+        // a number still goes to its tab where a key is pressed after all
+        await page.keyboard.press('2')
+        await expect(page).toHaveURL(secondTab)
+      })
+    }
+
+    test('keys remembered off can be turned on again', async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('ws-keys', 'off'))
+      await open(page, '/examples/terminal.html')
+      const control = keySwitch(page)
+      await expect(control).toBeVisible()
+      await expect(control).toHaveText('keys off', { useInnerText: true })
+      expect(await pressAll(page)).toMatchObject({ theme: false, left: false })
+      await control.tap()
+      await expect(page.locator('html')).toHaveAttribute('data-ws-keys', 'on')
+      // on, it goes, and nothing names a key
+      await expect(control).toBeHidden()
+      expect(await named(page)).toMatchObject({ hints: false, numbers: false })
+      await page.keyboard.press('2')
+      await expect(page).toHaveURL(/\/examples\/prose\.html/)
+    })
+  })
+}
+
+test.describe('with a mouse, at the same width as the touch tablet', () => {
+  test.use({ viewport: DESKTOP })
+
+  test('the hints, the numbers and the switch all show', async ({ page }) => {
+    await open(page, '/styles/prose')
+    expect(await touchOnly(page)).toBe(false)
+    expect(await named(page)).toEqual(ALL)
+    await expect(keySwitch(page)).toBeVisible()
+    await expect(page.locator('.ws-status-line__keys')).toBeVisible()
   })
 })
 

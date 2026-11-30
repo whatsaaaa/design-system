@@ -96,8 +96,9 @@
 }
 
 /*
- * the number names the key that goes to the tab, so it is drawn only while the keys are on.
- * While the head script waits for the shortcuts module it keeps its place unseen.
+ * the number names the key that goes to the tab, so it is drawn only while the keys are on,
+ * and not on a touch screen with no keyboard (see the end of this file). While the head
+ * script waits for the shortcuts module it keeps its place unseen.
  */
 :is([data-ws-keys='on'], [data-ws-keys='pending']) .VPNav .VPNavBarMenu .VPNavBarMenuLink::before,
 :is([data-ws-keys='on'], [data-ws-keys='pending'])
@@ -589,5 +590,19 @@
   /* the tabs are in the bar, so the menu behind the button does not repeat them */
   :root:has(.VPNavBarMenu) .VPNavScreen .VPNavScreenMenu {
     display: none;
+  }
+}
+
+/*
+ * A touch screen with nothing that can hover most likely has no keyboard, so nothing in the
+ * bar names a key there, as in the terminal frame: neither the numbers of the tabs nor the
+ * key of the search field. The status line hides its key hints and its switch by the rules
+ * of the frame.
+ */
+@media (any-hover: none) and (any-pointer: coarse) {
+  [data-ws-keys] .VPNav .VPNavBarMenu .VPNavBarMenuLink::before,
+  [data-ws-keys] .VPNav .VPNavBarMenu .VPNavBarMenuGroup .button::before,
+  .VPNav .DocSearch-Button .DocSearch-Button-Keys::after {
+    content: none;
   }
 }
