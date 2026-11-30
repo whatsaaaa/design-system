@@ -128,8 +128,8 @@
       "use": "The edge of a pressed segment"
     },
     {
-      "foreground": "color.interactive",
-      "background": "color.border",
+      "foreground": "range.fill.bg.rest",
+      "background": "range.track.bg.rest",
       "min": 3,
       "use": "The fill of a slider or a progress bar on its track"
     },

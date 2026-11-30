@@ -34,7 +34,7 @@
   "defaultSize": "md",
   "states": {
     "rest": "Off, and nothing is on it.",
-    "hover": "The pointer is on the track or its label.",
+    "hover": "The pointer is on a switch that is off, on its track or its label. A switch that is on keeps its thumb and its fill under the pointer.",
     "focus": "The track has the focus from the keyboard, as `:focus-visible` says.",
     "checked": "It is on.",
     "disabled": "It cannot be changed now, on or off."

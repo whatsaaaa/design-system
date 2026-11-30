@@ -584,7 +584,25 @@ function measureInPage(examples: { id: string; measures: Measure[] }[]): Measure
     const channels = (getComputedStyle(probe).color.match(/-?[\d.]+(e-?\d+)?/g) ?? []).map(Number)
     return channels.length === 3 ? [...channels, 1] : channels
   }
+  // the layers of a shadow that draw: one with no offset, blur or spread, or a transparent one,
+  // draws nothing, as the layers Tailwind's ring and shadow utilities set around the one a class
+  // gives, `0 0 #0000`
+  const shadowLength = /(?:^|\s)(-?[\d.]+(?:e[+-]?\d+)?)px(?=\s|$)/g
+  const drawnShadow = (value: string) =>
+    value
+      .split(/,(?![^(]*\))/)
+      .map((layer) => layer.trim())
+      .filter((layer) => {
+        const sized = [...layer.matchAll(shadowLength)].some(([, length]) => Number(length) !== 0)
+        const paint = layer
+          .replace(shadowLength, ' ')
+          .replace(/\binset\b/, ' ')
+          .trim()
+        return sized && (color(paint)[3] ?? 1) > 0.005
+      })
+      .join(', ')
   const same = (property: string, actual: string, expected: string) => {
+    if (property === 'box-shadow') return drawnShadow(actual) === drawnShadow(expected)
     if (colorProperties.includes(property)) {
       const [one, other] = [color(actual), color(expected)]
       if (one.length !== 4 || other.length !== 4) return actual === expected

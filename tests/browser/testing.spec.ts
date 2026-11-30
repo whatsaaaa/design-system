@@ -632,6 +632,39 @@ test('a pressed toggle that looks the same as one at rest in forced colors fails
   )
 })
 
+test("a shadow among Tailwind's empty layers passes, and one with a layer that draws fails", async () => {
+  // Tailwind's ring and shadow utilities each set a layer, `0 0 #0000` where a class gives none:
+  // the pressed toggle's edge as `inset-ring` draws it, among four of them, and the card's none as
+  // `ring ring-transparent` draws it, a ring offset of no size in white and a transparent ring
+  const empty = '0 0 #0000'
+  const edge = 'inset 0 0 0 var(--ws-border-width-thin) var(--ws-color-interactive)'
+  await page.addStyleTag({
+    content: `.toggles > button[aria-pressed='true'] {
+      box-shadow: ${empty}, ${edge}, ${empty}, ${empty}, ${empty} !important;
+    }
+    .card {
+      box-shadow: ${empty}, ${empty}, 0 0 0 0px #fff, 0 0 0 1px transparent, ${empty} !important;
+    }`,
+  })
+  await expectSpec(page, 'toggle-group')
+  await expectSpec(page, 'card')
+
+  // the same edge with Tailwind's shadow-xs last, a shadow that draws
+  await page.addStyleTag({
+    content: `.toggles > button[aria-pressed='true'] {
+      box-shadow: ${empty}, ${edge}, ${empty}, ${empty}, 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'toggle-group')
+  expect(where(failures)).toEqual([
+    ['tokens', 'dark', 'toggle-group.segmented.pressed'],
+    ['tokens', 'light', 'toggle-group.segmented.pressed'],
+  ])
+  expect(failures[0]!.message).toMatch(
+    /^toggle-group\.segmented\.pressed: item box-shadow is .+ 0px 1px 2px 0px, and the spec says inset 0 0 0/,
+  )
+})
+
 test('a disabled switch that is on, with the thumb of one that is off, fails', async () => {
   // the faint thumb of a disabled switch that is off, on the faint fill of one that is on: the
   // gallery shows a disabled switch of each, and the row with the fill holds for the second

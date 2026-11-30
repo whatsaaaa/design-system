@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { readPairs } from '../../../scripts/lib/contrast.ts'
+import { inTier } from '../../../scripts/lib/tier.ts'
 import { type Theme, type TokenId, tokens } from '../../../scripts/lib/tokens.ts'
 import { colorHex } from '../../../src/color.ts'
 import { type ContrastRow, contrastRows } from './contrast.ts'
@@ -123,7 +124,7 @@ export default {
       )
 
     // the pairs of the roles; the component tier's come with the pages of its components
-    const contrast = contrastRows(readPairs())
+    const contrast = contrastRows(readPairs().filter((pair) => !inTier(pair.foreground)))
 
     return {
       palette: {
