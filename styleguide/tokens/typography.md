@@ -30,7 +30,18 @@ Both families ship with the `latin-ext` subset, which has č, ć, š, ž and đ.
   <p class="sans-italic">čćšžđ ČĆŠŽĐ lj nj dž</p>
 </div>
 
-To ship Serbian Cyrillic as well, add `cyrillic` to the subsets in `scripts/lib/fonts.ts`. Both packages have it.
+## Serbian Cyrillic
+
+Both families ship with the `cyrillic` subset, which has the whole Serbian Cyrillic alphabet, ђ, ј, љ, њ, ћ and џ included. A browser downloads that file only on a page that uses it.
+
+<div class="serbian cyrillic">
+  <p class="mono-800">Чачак Ћуприја Шабац Жабаљ Ђердап</p>
+  <p class="mono-400">Љубазни фењерџија чађавог лица хоће да ми покаже штос.</p>
+  <p class="mono-italic">ђјљњћџ ЂЈЉЊЋЏ</p>
+  <p class="sans-600">Чачак Ћуприја Шабац Жабаљ Ђердап</p>
+  <p class="sans-400">Љубазни фењерџија чађавог лица хоће да ми покаже штос. Гарсоњера на Звездари.</p>
+  <p class="sans-italic">ђјљњћџ ЂЈЉЊЋЏ</p>
+</div>
 
 ## Weights
 

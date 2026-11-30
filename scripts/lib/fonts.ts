@@ -6,10 +6,10 @@ const require = createRequire(import.meta.url)
 
 /**
  * Subsets shipped, in the order their @font-face rules are written.
- * `latin-ext` carries the Serbian Latin letters č, ć, š, ž and đ. Add `cyrillic` here to ship
- * Serbian Cyrillic too: both packages have it.
+ * `latin-ext` carries the Serbian Latin letters č, ć, š, ž and đ, and `cyrillic` the Serbian
+ * Cyrillic alphabet, ђ, ј, љ, њ, ћ and џ included.
  */
-export const SUBSETS = ['latin-ext', 'latin'] as const
+export const SUBSETS = ['cyrillic', 'latin-ext', 'latin'] as const
 
 export interface FontFamily {
   /** The name used in `font-family`. */

@@ -1,7 +1,25 @@
 import { expect, test } from '@playwright/test'
 import { open } from './pages.ts'
 
-const SERBIAN = 'čćšžđČĆŠŽĐ'
+/** Serbian in its two scripts: the letters each adds, a line of text and the subset it needs. */
+const SCRIPTS = [
+  {
+    name: 'Serbian Latin',
+    subset: 'latin-ext',
+    letters: 'čćšžđČĆŠŽĐ',
+    text: 'Ljubazni fenjerdžija čađavog lica',
+    // č is U+010D, in the range the latin-ext subset declares
+    range: /U\+0?100-0?2BA/i,
+  },
+  {
+    name: 'Serbian Cyrillic',
+    subset: 'cyrillic',
+    letters: 'ђјљњћџЂЈЉЊЋЏ',
+    text: 'Гарсоњера на Звездари',
+    // ђ is U+0452, in the range the cyrillic subset declares
+    range: /U\+0?400-0?45F/i,
+  },
+] as const
 const FACES = [
   ['Inter', '400'],
   ['Inter', 'italic 400'],
@@ -31,46 +49,41 @@ test.describe('the fonts', () => {
   })
 
   for (const [family, style] of FACES) {
-    test(`${family} ${style}: Serbian Latin loads the latin-ext file of this site`, async ({
-      page,
-    }) => {
-      const faces = await page.evaluate(
-        async ({ font, text }) =>
-          (await document.fonts.load(font, text)).map((face) => ({
-            family: face.family.replaceAll('"', ''),
-            status: face.status,
-            range: face.unicodeRange,
-          })),
-        { font: `${style} 40px "${family}"`, text: SERBIAN },
-      )
-      expect(faces.length).toBeGreaterThan(0)
-      for (const face of faces) expect(face).toMatchObject({ family, status: 'loaded' })
-      // č is U+010D, in the range the latin-ext subset declares
-      expect(faces.some((face) => /U\+0?100-0?2BA/i.test(face.range))).toBe(true)
-    })
-
-    test(`${family} ${style}: Serbian Latin is drawn with the family's own glyphs`, async ({
-      page,
-    }) => {
-      await page.evaluate(({ font, text }) => document.fonts.load(font, text), {
-        font: `${style} 40px "${family}"`,
-        text: `${SERBIAN} Ljubazni fenjerdžija čađavog lica`,
+    for (const script of SCRIPTS) {
+      test(`${family} ${style}: ${script.name} loads the ${script.subset} file of this site`, async ({
+        page,
+      }) => {
+        const faces = await page.evaluate(
+          async ({ font, text }) =>
+            (await document.fonts.load(font, text)).map((face) => ({
+              family: face.family.replaceAll('"', ''),
+              status: face.status,
+              range: face.unicodeRange,
+            })),
+          { font: `${style} 40px "${family}"`, text: script.letters },
+        )
+        expect(faces.length).toBeGreaterThan(0)
+        for (const face of faces) expect(face).toMatchObject({ family, status: 'loaded' })
+        expect(faces.some((face) => script.range.test(face.range))).toBe(true)
       })
-      // Cyrillic is not shipped. Where the two fallbacks are told apart, the check can be trusted.
-      const tellsApart = !(await page.evaluate(drawsItself, { family, text: 'Жж', style }))
-      test.skip(
-        !tellsApart,
-        'this system draws both fallbacks with one font, so widths prove nothing',
-      )
-      expect(await page.evaluate(drawsItself, { family, text: SERBIAN, style })).toBe(true)
-      expect(
-        await page.evaluate(drawsItself, {
-          family,
-          text: 'Ljubazni fenjerdžija čađavog lica',
-          style,
-        }),
-      ).toBe(true)
-    })
+
+      test(`${family} ${style}: ${script.name} is drawn with the family's own glyphs`, async ({
+        page,
+      }) => {
+        await page.evaluate(({ font, text }) => document.fonts.load(font, text), {
+          font: `${style} 40px "${family}"`,
+          text: `${script.letters} ${script.text}`,
+        })
+        // Greek is not shipped. Where the two fallbacks are told apart, the check can be trusted.
+        const tellsApart = !(await page.evaluate(drawsItself, { family, text: 'Ωω', style }))
+        test.skip(
+          !tellsApart,
+          'this system draws both fallbacks with one font, so widths prove nothing',
+        )
+        expect(await page.evaluate(drawsItself, { family, text: script.letters, style })).toBe(true)
+        expect(await page.evaluate(drawsItself, { family, text: script.text, style })).toBe(true)
+      })
+    }
   }
 
   test('the specimen on the page is set in the two families', async ({ page }) => {
@@ -78,8 +91,10 @@ test.describe('the fonts', () => {
       page
         .locator(selector)
         .evaluate((element) => getComputedStyle(element).fontFamily.split(',')[0])
-    expect(await family('.serbian .mono-800')).toBe('"JetBrains Mono"')
-    expect(await family('.serbian .sans-400')).toBe('Inter')
+    for (const specimen of ['.serbian:not(.cyrillic)', '.serbian.cyrillic']) {
+      expect(await family(`${specimen} .mono-800`)).toBe('"JetBrains Mono"')
+      expect(await family(`${specimen} .sans-400`)).toBe('Inter')
+    }
   })
 
   test('the fonts come from this site, not from anywhere else', async ({ page }) => {
