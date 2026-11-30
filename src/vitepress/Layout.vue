@@ -22,7 +22,8 @@ watchEffect(() => {
 
 /**
  * VitePress listens for / itself, on the window, and opens the search. With the keys
- * switched off that key rests like the others, so it is stopped here on its way there.
+ * switched off, and on a touch screen with nothing that can hover, that key rests like the
+ * others, so it is stopped here on its way there.
  */
 function restSearchKey(event: KeyboardEvent) {
   if (event.key !== '/' || shortcutsOn()) return

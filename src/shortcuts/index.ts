@@ -13,6 +13,9 @@
  * until it has one, so it never shows a state that is not the real one. A key acts only on a
  * page that has that switch: a page without it has no shortcuts.
  *
+ * On a touch screen with nothing that can hover the keys rest, and the styles hide what names
+ * them, the switch too. The visitor's choice is kept for when a mouse or a trackpad is there.
+ *
  * A held key acts once. The repeats a keyboard sends while a key is down do nothing, so a
  * finger that rests on t does not flash the page between its themes.
  *
@@ -30,15 +33,20 @@ export const KEYS_STORAGE_KEY = 'ws-keys'
 const EDITABLE = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
 const DECLARED = '[data-ws-key]'
 const SWITCH = '[data-ws-keys-switch]'
+/** A touch screen with nothing that can hover: likely no keyboard. The styles ask the same. */
+const TOUCH_ONLY = '(any-hover: none) and (any-pointer: coarse)'
 
 /** Whether keys pressed on this element are typed into a field. Shortcuts leave those alone. */
 export function isTyping(element: Element | null): boolean {
   return !!element?.closest(EDITABLE)
 }
 
-/** Whether single keys are shortcuts on this page right now: turned on, and not switched off. */
+/**
+ * Whether single keys are shortcuts on this page right now: turned on, not switched off, and
+ * not on a touch screen with nothing that can hover, where they rest.
+ */
 export function shortcutsOn(): boolean {
-  return document.documentElement.dataset.wsKeys === 'on'
+  return document.documentElement.dataset.wsKeys === 'on' && !matchMedia(TOUCH_ONLY).matches
 }
 
 function isVisible(element: Element): boolean {
@@ -86,12 +94,13 @@ function targetFor(key: string, tabSelector: string): HTMLElement | undefined {
  * the page.
  *
  * A key works only while the control that shows its hint is rendered and the page has the
- * switch, and a held key works once. Keys typed into a field, and keys pressed with Ctrl,
- * Alt or Cmd, are left alone.
+ * switch, and a held key works once. On a touch screen with nothing that can hover no key
+ * works. Keys typed into a field, and keys pressed with Ctrl, Alt or Cmd, are left alone.
  */
 export function enableShortcuts({ tabs = '.ws-tabs a' }: ShortcutOptions = {}): () => void {
   const root = document.documentElement
   const switches = () => [...document.querySelectorAll(SWITCH)]
+  const touchOnly = matchMedia(TOUCH_ONLY)
   let on = !rememberedOff()
 
   /**
@@ -100,7 +109,7 @@ export function enableShortcuts({ tabs = '.ws-tabs a' }: ShortcutOptions = {}): 
    */
   const show = () => {
     const controls = switches()
-    const live = on && controls.length > 0
+    const live = on && controls.length > 0 && !touchOnly.matches
     for (const control of controls) control.setAttribute('aria-checked', String(on))
     for (const control of document.querySelectorAll<HTMLElement>(DECLARED)) {
       if (live) control.setAttribute('aria-keyshortcuts', control.dataset.wsKey!)
@@ -111,7 +120,8 @@ export function enableShortcuts({ tabs = '.ws-tabs a' }: ShortcutOptions = {}): 
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!on || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
+    if (!on || touchOnly.matches || event.defaultPrevented) return
+    if (event.ctrlKey || event.metaKey || event.altKey) return
     if (event.target instanceof Element && isTyping(event.target)) return
     if (switches().length === 0) return
     const target = targetFor(event.key, tabs)
@@ -136,11 +146,14 @@ export function enableShortcuts({ tabs = '.ws-tabs a' }: ShortcutOptions = {}): 
   document.addEventListener('keydown', onKeyDown)
   document.addEventListener('click', onClick)
   window.addEventListener('storage', onStorage)
+  // a mouse or a trackpad comes or goes
+  touchOnly.addEventListener('change', show)
   show()
   return () => {
     document.removeEventListener('keydown', onKeyDown)
     document.removeEventListener('click', onClick)
     window.removeEventListener('storage', onStorage)
+    touchOnly.removeEventListener('change', show)
     for (const control of switches()) control.removeAttribute('aria-checked')
     for (const control of document.querySelectorAll(DECLARED))
       control.removeAttribute('aria-keyshortcuts')

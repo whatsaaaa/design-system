@@ -97,7 +97,7 @@ A focus ring in the bars is drawn inside its control, so the bars and the corner
 
 ### Keys
 
-The key hints are declared on the controls they press, with `data-ws-key`, and the button that reads `keys on` is the switch that turns them off, with `data-ws-keys-switch`. The shortcuts module makes both work. How to wire them into a page, and the rules they follow, are in [the usage guide](/docs/usage#_7-keys).
+The key hints are declared on the controls they press, with `data-ws-key`, and the button that reads `keys on` is the switch that turns them off, with `data-ws-keys-switch`. The shortcuts module makes both work. On a touch screen with nothing that can hover the keys rest, and the hints, the switch and the numbers of the tabs are hidden, since such a screen most likely has no keyboard. A phone or a tablet with a keyboard but nothing to point with is such a screen too, and its keys rest as well. How to wire them into a page, and the rules they follow, are in [the usage guide](/docs/usage#_7-keys).
 
 ## Small pieces
 

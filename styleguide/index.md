@@ -32,3 +32,5 @@ A project takes the tokens and styles from the package, and its artwork from the
 The hints in the status line are real. Press <kbd>t</kbd> to switch the theme, <kbd>j</kbd> and <kbd>k</kbd> to scroll, <kbd>/</kbd> to search, and a number to go to a tab. The status line shows `INSERT` while you type in a field, where single keys are just letters.
 
 The switch next to the hints, `keys on`, turns every key off, and the browser remembers it. The buttons stay and work by hand, and nothing names a key any more.
+
+On a touch screen with nothing that can hover, a phone or a tablet with no mouse or trackpad, the keys rest, a tablet with a keyboard but nothing to point with among them: the hints, the numbers of the tabs and the switch are hidden, and your choice is kept. With a mouse or a trackpad all of it is back.
