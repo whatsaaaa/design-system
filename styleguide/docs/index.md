@@ -73,7 +73,7 @@ Everything from the default theme works. The theme adds one group, `themeConfig.
 
 ## Keys, and switching them off
 
-The keys are <kbd>/</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, <kbd>t</kbd> and the numbers of the tabs, and the switch in the status line turns them off. With the keys off the <kbd>/</kbd> in the search field is gone too, and <kbd>/</kbd> no longer opens the search. The search and theme buttons of the status line stay and work by hand. There is nothing to configure, and no option to remove the switch. The rules the keys follow are in [the usage guide](/docs/usage#_7-keys).
+The keys are <kbd>/</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, <kbd>t</kbd> and the numbers of the tabs, and the switch in the status line turns them off. With the keys off the <kbd>/</kbd> in the search field is gone too, and <kbd>/</kbd> no longer opens the search. The search and theme buttons of the status line stay and work by hand. On a touch screen with nothing that can hover, a tablet with a keyboard and no trackpad among them, the keys rest the same way, with the visitor's choice kept: the key hints, the switch, the numbers of the tabs and the <kbd>/</kbd> in the search field are hidden, and from 80rem up the nav bar keeps its theme switch. With a mouse or a trackpad all of it is as before. There is nothing to configure, and no option to remove the switch. The rules the keys follow are in [the usage guide](/docs/usage#_7-keys).
 
 ## The brand and the first tab
 

@@ -327,7 +327,7 @@ for (const [name, viewport] of [
         expect(await touchOnly(page)).toBe(true)
         // the visitor's choice is kept: the keys are on, and rest here
         await expect(page.locator('html')).toHaveAttribute('data-ws-keys', 'on')
-        expect(await named(page)).toMatchObject({ hints: false, numbers: false, spoken: false })
+        expect(await named(page)).toEqual(NONE)
         await expect(page.locator('.ws-status-line__keys')).toBeHidden()
         await expect(page.locator('.ws-status-line__switch')).toBeHidden()
         await expect(page.locator('.ws-status-line__mode')).toBeVisible()
@@ -344,7 +344,7 @@ for (const [name, viewport] of [
       const control = page.locator('.ws-status-line__switch')
       await expect(control).toHaveAttribute('aria-checked', 'false')
       await expect(control).toBeHidden()
-      expect(await named(page)).toMatchObject({ hints: false, numbers: false, spoken: false })
+      expect(await named(page)).toEqual(NONE)
       expect(await pressAll(page)).toEqual(NOTHING)
       expect(await page.evaluate(() => localStorage.getItem('ws-keys'))).toBe('off')
     })

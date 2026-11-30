@@ -597,14 +597,16 @@
 }
 
 /*
- * A touch screen with nothing that can hover most likely has no keyboard, so the numbers of
- * the tabs go there, as in the terminal frame. The status line hides its key hints and its
- * switch by the rules of the frame, the theme's hint among them, so at 80rem and up the
- * switch in the bar stays.
+ * A touch screen with nothing that can hover most likely has no keyboard, and no key acts
+ * there, / neither, so nothing in the bar names one, as in the terminal frame: neither the
+ * numbers of the tabs nor the key of the search field. The status line hides its key hints
+ * and its switch by the rules of the frame, the theme's hint among them, so at 80rem and up
+ * the switch in the bar stays.
  */
 @media (any-hover: none) and (any-pointer: coarse) {
   [data-ws-keys] .VPNav .VPNavBarMenu .VPNavBarMenuLink::before,
-  [data-ws-keys] .VPNav .VPNavBarMenu .VPNavBarMenuGroup .button::before {
+  [data-ws-keys] .VPNav .VPNavBarMenu .VPNavBarMenuGroup .button::before,
+  .VPNav .DocSearch-Button .DocSearch-Button-Keys::after {
     content: none;
   }
 
