@@ -97,8 +97,8 @@
 
 /*
  * the number names the key that goes to the tab, so it is drawn only while the keys are on,
- * and not on a touch screen with no keyboard (see the end of this file). While the head
- * script waits for the shortcuts module it keeps its place unseen.
+ * and not on a touch screen with nothing that can hover (see the end of this file). While the
+ * head script waits for the shortcuts module it keeps its place unseen.
  */
 :is([data-ws-keys='on'], [data-ws-keys='pending']) .VPNav .VPNavBarMenu .VPNavBarMenuLink::before,
 :is([data-ws-keys='on'], [data-ws-keys='pending'])
@@ -512,7 +512,8 @@
 @media (width >= 80rem) {
   /*
    * at this width the status line has the theme button, so the switch in the bar goes. It
-   * stays on a touch screen with no keyboard, where that button is hidden with the key hints.
+   * stays on a touch screen with nothing that can hover, where that button is hidden with the
+   * key hints.
    */
   .VPNav .VPNavBar .content-body > .appearance {
     display: none;

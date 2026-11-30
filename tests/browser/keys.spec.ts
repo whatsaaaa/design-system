@@ -303,12 +303,13 @@ test.describe('on a phone', () => {
 })
 
 /*
- * A touch screen with no keyboard: Chromium's touch emulation leaves the page no pointer that
- * can hover, and a coarse one, as on a phone or a tablet on its own. Nothing there names a key,
- * at a desktop's width too, where the hints show with a mouse, and no key acts: the keys pressed
- * here are those of a keyboard with nothing to point with, which the page cannot tell apart.
+ * A touch screen with nothing that can hover: Chromium's touch emulation leaves the page no
+ * pointer that can hover, and a coarse one, as on a phone or a tablet with no mouse or
+ * trackpad. Nothing there names a key, at a desktop's width too, where the hints show with a
+ * mouse, and no key acts: the keys pressed here are those of a keyboard with nothing to point
+ * with, which the page cannot tell apart.
  */
-/** Whether the page is on a touch screen with no keyboard, by the query of the styles. */
+/** Whether the page is a touch screen with nothing that can hover, by the query of the styles. */
 const touchOnly = (page: Page) =>
   page.evaluate(() => matchMedia('(any-hover: none) and (any-pointer: coarse)').matches)
 
@@ -316,7 +317,7 @@ for (const [name, viewport] of [
   ['on a phone', PHONE],
   ['on a tablet as wide as a desktop', DESKTOP],
 ] as const) {
-  test.describe(`on a touch screen with no keyboard, ${name}`, () => {
+  test.describe(`on a touch screen with nothing that can hover, ${name}`, () => {
     test.use({ viewport, hasTouch: true })
 
     for (const path of ['/styles/prose', '/examples/terminal.html']) {
@@ -351,7 +352,7 @@ for (const [name, viewport] of [
   })
 }
 
-test.describe('on a touch screen with no keyboard as wide as a desktop, in the docs theme', () => {
+test.describe('on a touch screen with nothing that can hover as wide as a desktop, in the docs theme', () => {
   test.use({ viewport: DESKTOP, hasTouch: true })
 
   test('the nav bar keeps its theme switch, as the theme hint is hidden', async ({ page }) => {
