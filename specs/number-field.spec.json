@@ -10,7 +10,7 @@
   ],
   "notFor": [
     "A number that is not a quantity, such as a phone number, a postal code or a card number: that is an input, with the `inputmode` of its digits.",
-    "A value from a range where the exact number matters less than where it lies, such as a volume: that is a slider, which the system does not specify yet.",
+    "A value from a range where the exact number matters less than where it lies, such as a volume: that is a slider.",
     "A value that cannot be changed, such as on a review step: that is a list of terms and values, `ws-pairs`."
   ],
   "parts": {

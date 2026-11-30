@@ -86,6 +86,7 @@ export const tierStates = [
   'open',
   'selected',
   'current',
+  'pressed',
   'loading',
 ] as const
 
@@ -126,8 +127,8 @@ const tierColorIds = (): TokenId[] =>
   )
 
 /**
- * The pairs the names of the component tier imply, so the tier needs no entries of its own in
- * tokens/contrast.json:
+ * The pairs the names of the component tier imply, so tokens/contrast.json needs no entry for
+ * them:
  *
  * - `<prefix>.text.<state>` and `<prefix>.icon.<state>` on `<prefix>.bg.<state>`, else the fill
  *   at rest, else the page: 4.5 for text, 3 for an icon.
@@ -138,6 +139,9 @@ const tierColorIds = (): TokenId[] =>
  * - Disabled is exempt, as WCAG exempts an inactive control.
  *
  * A pair that tokens/contrast.json lists too is measured as it says there, with its exceptions.
+ * A fill on another fill is a pair no name implies, so tokens/contrast.json lists it by its
+ * tokens, as it does the range's fill on its track, and the page of a spec that names both shows
+ * it.
  */
 export function tierPairs(ids: TokenId[] = tierColorIds()): ContrastPair[] {
   const colors = ids.map(tierColor)

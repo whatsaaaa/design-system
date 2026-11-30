@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The system's segmented control</title>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <!--
+      The system's own segmented control, as the toggle group spec's gallery marks its examples at
+      md: at rest with its second button pressed, its first pressed, and its first disabled. The
+      second set is in a part of the page held in the light theme.
+    -->
+    <div>
+      <div
+        class="ws-segmented"
+        role="group"
+        aria-label="Language"
+        data-spec="toggle-group.segmented.rest"
+        data-slot="root"
+      >
+        <button type="button" aria-pressed="false" data-slot="item" lang="en">English</button>
+        <button type="button" aria-pressed="true" data-slot="item" lang="sr">Srpski</button>
+      </div>
+      <div
+        class="ws-segmented"
+        role="group"
+        aria-label="Language"
+        data-spec="toggle-group.segmented.pressed"
+        data-slot="root"
+      >
+        <button type="button" aria-pressed="true" data-slot="item" lang="en">English</button>
+        <button type="button" aria-pressed="false" data-slot="item" lang="sr">Srpski</button>
+      </div>
+      <div
+        class="ws-segmented"
+        role="group"
+        aria-label="Language"
+        data-spec="toggle-group.segmented.disabled"
+        data-slot="root"
+      >
+        <button type="button" aria-pressed="false" data-slot="item" lang="en" disabled>
+          English
+        </button>
+        <button type="button" aria-pressed="true" data-slot="item" lang="sr">Srpski</button>
+      </div>
+    </div>
+    <div data-theme="light">
+      <div
+        class="ws-segmented"
+        role="group"
+        aria-label="Language"
+        data-spec="toggle-group.segmented.rest"
+        data-slot="root"
+      >
+        <button type="button" aria-pressed="false" data-slot="item" lang="en">English</button>
+        <button type="button" aria-pressed="true" data-slot="item" lang="sr">Srpski</button>
+      </div>
+      <div
+        class="ws-segmented"
+        role="group"
+        aria-label="Language"
+        data-spec="toggle-group.segmented.pressed"
+        data-slot="root"
+      >
+        <button type="button" aria-pressed="true" data-slot="item" lang="en">English</button>
+        <button type="button" aria-pressed="false" data-slot="item" lang="sr">Srpski</button>
+      </div>
+    </div>
+  </body>
+</html>

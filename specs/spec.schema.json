@@ -190,6 +190,7 @@
         "open",
         "selected",
         "current",
+        "pressed",
         "loading"
       ]
     },

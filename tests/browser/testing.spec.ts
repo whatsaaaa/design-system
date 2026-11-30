@@ -19,6 +19,7 @@ import { ORIGIN, gallery } from './spec-gallery.ts'
  */
 const pseudoParts: Record<string, Record<string, string>> = {
   checkbox: { required: 'label::after' },
+  'checkbox-group': { required: 'legend::after' },
   input: { placeholder: 'root::placeholder', required: 'label::after' },
   'number-field': { placeholder: 'root::placeholder', required: 'label::after' },
   'radio-group': { required: 'legend::after' },
@@ -45,15 +46,19 @@ test('the specs it checks are the published ones', () => {
     'button',
     'card',
     'checkbox',
+    'checkbox-group',
     'input',
     'modal',
     'number-field',
     'radio-group',
     'select',
     'select-menu',
+    'slider',
+    'switch',
     'table',
     'tabs',
     'textarea',
+    'toggle-group',
   ])
   expect(loadSpec('button').component).toBe('button')
   expect(() => loadSpec('../package')).toThrow(/no spec named/)
@@ -65,15 +70,19 @@ const leastChecks: Record<string, number> = {
   button: 800,
   card: 60,
   checkbox: 300,
+  'checkbox-group': 500,
   input: 300,
   modal: 50,
   'number-field': 850,
   'radio-group': 300,
   select: 1100,
   'select-menu': 1100,
+  slider: 150,
+  switch: 450,
   table: 350,
   tabs: 200,
   textarea: 500,
+  'toggle-group': 200,
 }
 
 for (const name of specNames()) {
@@ -95,6 +104,23 @@ test("the system's tag meets the badge spec as its primary and outline kinds at 
   const shown = ['badge.primary.rest', 'badge.outline.rest']
   expect(failures.filter(({ id }) => id && shown.includes(id))).toEqual([])
   expect(checks).toBeGreaterThan(90)
+})
+
+test("the system's segmented control meets the toggle group spec at md, but for an icon", async () => {
+  await page.goto(`${ORIGIN}/segmented.html`)
+  const { failures, checks } = await checkSpec(page, 'toggle-group')
+  // the page has the examples .ws-segmented draws by its own markup, at md: the others are
+  // missing, and with them the rows only they draw, such as an icon's, which fail coverage alone.
+  // It draws no icon, so the gap between an icon and a label is not its own either
+  const drawn = failures.filter(
+    ({ check, message }) => check !== 'coverage' && !message.includes(' item column-gap is '),
+  )
+  expect(drawn).toEqual([])
+  const shown = ['rest', 'pressed', 'disabled'].map((state) => `toggle-group.segmented.${state}`)
+  expect(failures.filter(({ check, id }) => check === 'coverage' && shown.includes(id!))).toEqual(
+    [],
+  )
+  expect(checks).toBeGreaterThan(80)
 })
 
 test('a gallery on a screen of two device pixels to a CSS pixel passes', async ({ browser }) => {
@@ -580,6 +606,80 @@ test('a checked box that loses its fill and its mark in forced colors fails', as
   )
   expect(failures[0]!.message).toBe(
     'checkbox.list.checked looks the same as checkbox.list.rest in forced colors: indicator, icon',
+  )
+})
+
+test('a pressed toggle that looks the same as one at rest in forced colors fails', async () => {
+  // the pressed toggle left to the system's colors, which paint its fill as the page and drop
+  // its shadow, so only its edge was left to tell it apart, and that is the one of every toggle
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .toggles > button[aria-pressed='true'] {
+        forced-color-adjust: auto !important;
+        background: none !important;
+        border-color: var(--ws-color-field-border) !important;
+        color: var(--ws-color-text-secondary) !important;
+      }
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'toggle-group')
+  expect(where(failures)).toEqual([
+    ['forced-colors', 'dark', 'toggle-group.segmented.pressed'],
+    ['forced-colors', 'light', 'toggle-group.segmented.pressed'],
+  ])
+  expect(failures[0]!.message).toBe(
+    'toggle-group.segmented.pressed looks the same as toggle-group.segmented.rest in forced colors: item',
+  )
+})
+
+test("a shadow among Tailwind's empty layers passes, and one with a layer that draws fails", async () => {
+  // Tailwind's ring and shadow utilities each set a layer, `0 0 #0000` where a class gives none:
+  // the pressed toggle's edge as `inset-ring` draws it, among four of them, and the card's none as
+  // `ring ring-transparent` draws it, a ring offset of no size in white and a transparent ring
+  const empty = '0 0 #0000'
+  const edge = 'inset 0 0 0 var(--ws-border-width-thin) var(--ws-color-interactive)'
+  await page.addStyleTag({
+    content: `.toggles > button[aria-pressed='true'] {
+      box-shadow: ${empty}, ${edge}, ${empty}, ${empty}, ${empty} !important;
+    }
+    .card {
+      box-shadow: ${empty}, ${empty}, 0 0 0 0px #fff, 0 0 0 1px transparent, ${empty} !important;
+    }`,
+  })
+  await expectSpec(page, 'toggle-group')
+  await expectSpec(page, 'card')
+
+  // the same edge with Tailwind's shadow-xs last, a shadow that draws
+  await page.addStyleTag({
+    content: `.toggles > button[aria-pressed='true'] {
+      box-shadow: ${empty}, ${edge}, ${empty}, ${empty}, 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'toggle-group')
+  expect(where(failures)).toEqual([
+    ['tokens', 'dark', 'toggle-group.segmented.pressed'],
+    ['tokens', 'light', 'toggle-group.segmented.pressed'],
+  ])
+  expect(failures[0]!.message).toMatch(
+    /^toggle-group\.segmented\.pressed: item box-shadow is .+ 0px 1px 2px 0px, and the spec says inset 0 0 0/,
+  )
+})
+
+test('a disabled switch that is on, with the thumb of one that is off, fails', async () => {
+  // the faint thumb of a disabled switch that is off, on the faint fill of one that is on: the
+  // gallery shows a disabled switch of each, and the row with the fill holds for the second
+  await page.addStyleTag({
+    content: `.switch input:disabled:checked ~ [data-slot='thumb'] {
+      background-color: var(--ws-choice-control-border-disabled) !important;
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'switch')
+  expect(where(failures)).toEqual([
+    ['tokens', 'dark', 'switch.list.disabled'],
+    ['tokens', 'light', 'switch.list.disabled'],
+  ])
+  expect(failures[0]!.message).toMatch(
+    /^switch\.list\.disabled: thumb background-color is rgb\(.+\), and choice\.indicator\.icon\.disabled/,
   )
 })
 

@@ -1,0 +1,364 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "slider",
+  "title": "Slider",
+  "status": "draft",
+  "summary": "A value from a range, set by where a thumb lies on a track: the track in the border color, the part of it up to the value in the interactive fill, and the thumb on the page color with an edge of the interactive color.",
+  "use": [
+    "A value whose place in a range matters more than its exact number, set by eye: a volume, the most a filter of prices lets through.",
+    "A value the reader sees take effect as they move it, such as the size of a preview."
+  ],
+  "notFor": [
+    "An exact number, such as a count of tickets: that is a number field.",
+    "How much of a task is done: that is a progress bar, which shares the track and the fill and has no thumb.",
+    "Two values that bound a range, a thumb for each: the spec does not cover them yet."
+  ],
+  "parts": {
+    "root": "The slider: its track and its thumb, which take the pointer as one.",
+    "track": "The whole range, from the minimum at its start to the maximum at its end.",
+    "fill": "The part of the track from its start to the value, inside it.",
+    "thumb": "The circle at the value, which the pointer drags and the keys move: the element with the role slider, or the native range input's."
+  },
+  "variants": {
+    "horizontal": "The one look the spec covers: the track along the line, the minimum at its start."
+  },
+  "sizes": {
+    "xs": "A dense row, such as a filter in a table's head.",
+    "sm": "A bar or a toolbar.",
+    "md": "Every other one: a form, a dialog, a panel of settings.",
+    "lg": "A form of one or two fields that a page leads to.",
+    "xl": "Beside the fields of a landing page, which are xl too."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "It holds a value, and the keyboard's focus is not on it.",
+    "focus": "The thumb has the focus from the keyboard, as `:focus-visible` says.",
+    "disabled": "It cannot be changed now, and keeps its value."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "background-color",
+      "token": "range.track.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "border-radius",
+      "token": "radius.full"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "background-color",
+      "token": "range.fill.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "border-radius",
+      "token": "radius.full"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "background-color",
+      "token": "range.thumb.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "border-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "border-color",
+      "token": "range.thumb.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "border-radius",
+      "token": "radius.full"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "thumb",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "thumb",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "thumb",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "thumb",
+      "property": "outline-offset",
+      "value": "3px"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "fill",
+      "property": "background-color",
+      "token": "range.fill.bg.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "thumb",
+      "property": "border-color",
+      "token": "range.thumb.border.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "xs",
+      "token": "range.track.height.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "height",
+      "size": "xs",
+      "token": "range.track.height.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "xs",
+      "token": "range.thumb.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "xs",
+      "token": "range.thumb.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "sm",
+      "token": "range.track.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "height",
+      "size": "sm",
+      "token": "range.track.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "sm",
+      "token": "range.thumb.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "sm",
+      "token": "range.thumb.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "md",
+      "token": "range.track.height.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "height",
+      "size": "md",
+      "token": "range.track.height.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "md",
+      "token": "range.thumb.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "md",
+      "token": "range.thumb.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "lg",
+      "token": "range.track.height.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "height",
+      "size": "lg",
+      "token": "range.track.height.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "lg",
+      "token": "range.thumb.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "lg",
+      "token": "range.thumb.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "xl",
+      "token": "range.track.height.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "fill",
+      "property": "height",
+      "size": "xl",
+      "token": "range.track.height.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "xl",
+      "token": "range.thumb.size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "xl",
+      "token": "range.thumb.size.xl"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to the thumb and on to the next or the previous control. A disabled slider is skipped."
+    },
+    {
+      "keys": ["ArrowRight", "ArrowUp"],
+      "effect": "Raises the value by one step, up to the maximum."
+    },
+    {
+      "keys": ["ArrowLeft", "ArrowDown"],
+      "effect": "Lowers the value by one step, down to the minimum."
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "effect": "Raises or lowers the value by a larger step, a tenth of the range unless the slider says another."
+    },
+    {
+      "keys": ["Home", "End"],
+      "effect": "Sets the minimum or the maximum."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+    "rules": [
+      "The thumb is a native range input, or an element with the role slider and `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.",
+      "Its label is its accessible name: a label element, or `aria-labelledby`. Where the number alone does not say the value, `aria-valuetext` does: 40 percent, €40.",
+      "The value is never the fill's color alone: the thumb lies at it, and where the exact number matters the page shows it beside the label.",
+      "A disabled slider is the native disabled attribute, or `aria-disabled` with the role."
+    ]
+  },
+  "forcedColors": [
+    "The track keeps its fill in `CanvasText` and the fill in `Highlight`, with `forced-color-adjust: none`, and both in `GrayText` when the slider is disabled. Without them both are painted as the page, and the slider is a thumb on nothing.",
+    "The thumb's edge is a real border, which forced colors keep in the system's colors, and in `GrayText` when the slider is disabled, on the page's color, so it stands out on the track and on the fill.",
+    "The focus ring is an outline, which forced colors keep."
+  ],
+  "motion": [
+    "The thumb and the fill follow the pointer and the keys at once: nothing moves on its own, and a reader who asks for less motion gets the same."
+  ],
+  "content": [
+    "The label names the value set, in sentence case and with no colon: Volume, Most per night.",
+    "Where the exact value matters, show it beside the label, with its unit: €40. The value at each end can stand under them: €0 and €200."
+  ],
+  "notes": [
+    "The range pattern holds what a slider and a progress bar share, the track and the fill, so the two read alike. The progress bar has no spec yet: it draws the track and the fill at the same sizes, with no thumb.",
+    "The track is the border color, as decorative as a divider, under 3:1 on the page: the fill and the thumb carry the value, at 3:1 or more on the page and on the track in both themes.",
+    "The thumb is as large as a checkbox's box of its size, centered on the track at the value, its edge twice the thin width. The fill ends under the thumb's center. That is the implementation's layout, not a row of the table.",
+    "A vertical slider, marks along the track and a tooltip of the value over the thumb keep working in an implementation but are not specified.",
+    "An example holds a value between the two ends, so its fill and its track both show."
+  ],
+  "gallery": [
+    "slider.horizontal.rest",
+    "slider.horizontal.focus",
+    "slider.horizontal.disabled",
+    "slider.horizontal.rest.xs",
+    "slider.horizontal.rest.sm",
+    "slider.horizontal.rest.lg",
+    "slider.horizontal.rest.xl"
+  ]
+}

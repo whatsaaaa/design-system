@@ -1,0 +1,491 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "switch",
+  "title": "Switch",
+  "status": "draft",
+  "summary": "A setting turned on or off at once: a track beside its label, its edge in the field border and its thumb at the start when off, the interactive fill with the thumb at the end when on.",
+  "use": [
+    "A setting that takes effect the moment it is turned on or off, with no form to send: Dark mode, Email me about replies.",
+    "A list of such settings, a switch beside each label, one under the other."
+  ],
+  "notFor": [
+    "A choice sent with a form, which takes effect when the form is sent, such as accepting the terms of use: that is a checkbox.",
+    "One of more than two options: that is a radio group, or a toggle group for a setting that takes effect at once.",
+    "An action, such as Save: that is a button."
+  ],
+  "parts": {
+    "root": "The option: the track and its label, which take the pointer as one.",
+    "track": "The track: the native checkbox with the role switch, or the element with that role. Its edge is in the field border, on the page color.",
+    "indicator": "The fill of a switch that is on, which covers the track, its edge too.",
+    "thumb": "The circle on the track: at its start when the switch is off, at its end when it is on.",
+    "label": "The setting's name, beside the track.",
+    "description": "A line about the setting, under its label."
+  },
+  "variants": {
+    "list": "The one look the spec covers: the track beside its label, the switches one under the other."
+  },
+  "sizes": {
+    "xs": "A dense row, such as a filter in a table's head.",
+    "sm": "A bar or a toolbar, or a dense list of options.",
+    "md": "Every other one: a form, a dialog.",
+    "lg": "A form of one or two fields that a page leads to, such as a sign-up.",
+    "xl": "Beside the fields of a landing page, which are xl too."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "Off, and nothing is on it.",
+    "hover": "The pointer is on a switch that is off, on its track or its label. A switch that is on keeps its thumb and its fill under the pointer.",
+    "focus": "The track has the focus from the keyboard, as `:focus-visible` says.",
+    "checked": "It is on.",
+    "disabled": "It cannot be changed now, on or off."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "background-color",
+      "token": "choice.control.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "border-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "border-color",
+      "token": "choice.control.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "border-radius",
+      "token": "radius.full"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "background-color",
+      "token": "choice.control.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "border-radius",
+      "token": "radius.full"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "color",
+      "token": "choice.label.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-weight",
+      "token": "font.weight.regular"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "color",
+      "token": "choice.description.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "track",
+      "property": "border-color",
+      "token": "choice.control.border.hover"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "thumb",
+      "property": "background-color",
+      "token": "choice.control.border.hover"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "track",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "track",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "track",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "track",
+      "property": "outline-offset",
+      "value": "3px"
+    },
+    {
+      "variant": "*",
+      "state": "checked",
+      "part": "indicator",
+      "property": "background-color",
+      "token": "choice.indicator.bg.checked"
+    },
+    {
+      "variant": "*",
+      "state": "checked",
+      "part": "thumb",
+      "property": "background-color",
+      "token": "choice.indicator.icon.checked"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "track",
+      "property": "border-color",
+      "token": "choice.control.border.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "indicator",
+      "property": "background-color",
+      "token": "choice.indicator.bg.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "thumb",
+      "property": "background-color",
+      "with": "indicator",
+      "token": "choice.indicator.icon.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "thumb",
+      "property": "background-color",
+      "without": "indicator",
+      "token": "choice.control.border.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "label",
+      "property": "color",
+      "token": "choice.label.text.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "description",
+      "property": "color",
+      "token": "choice.description.text.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "width",
+      "size": "xs",
+      "token": "choice.track.width.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "xs",
+      "token": "choice.control.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "xs",
+      "token": "choice.thumb.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "xs",
+      "token": "choice.thumb.size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "xs",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "width",
+      "size": "sm",
+      "token": "choice.track.width.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "sm",
+      "token": "choice.control.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "sm",
+      "token": "choice.thumb.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "sm",
+      "token": "choice.thumb.size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "sm",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "width",
+      "size": "md",
+      "token": "choice.track.width.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "md",
+      "token": "choice.control.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "md",
+      "token": "choice.thumb.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "md",
+      "token": "choice.thumb.size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "md",
+      "token": "text.body"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "width",
+      "size": "lg",
+      "token": "choice.track.width.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "lg",
+      "token": "choice.control.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "lg",
+      "token": "choice.thumb.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "lg",
+      "token": "choice.thumb.size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "lg",
+      "token": "text.lead"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "width",
+      "size": "xl",
+      "token": "choice.track.width.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "track",
+      "property": "height",
+      "size": "xl",
+      "token": "choice.control.size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "width",
+      "size": "xl",
+      "token": "choice.thumb.size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "thumb",
+      "property": "height",
+      "size": "xl",
+      "token": "choice.thumb.size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "label",
+      "property": "font-size",
+      "size": "xl",
+      "token": "text.lead"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to the switch and on to the next or the previous control. A disabled switch is skipped."
+    },
+    {
+      "keys": ["Space"],
+      "effect": "Turns it on, or off. A switch drawn on a button takes Enter too."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+    "rules": [
+      "It is a native checkbox with the role switch, or an element with the role switch and `aria-checked` true or false. It is never mixed.",
+      "The label is its accessible name: a label element for it, or `aria-labelledby`. It names the setting and does not change with the state: Dark mode, not Dark mode is on. The description is its description, by `aria-describedby`.",
+      "Its state is never a color alone: the thumb moves to the other end as the track fills.",
+      "A disabled switch is the native disabled attribute, or `aria-disabled` with the role."
+    ]
+  },
+  "forcedColors": [
+    "The edge of the track is a real border, which forced colors keep in the system's colors, and in `GrayText` when the switch is disabled.",
+    "A switch that is on keeps its fill and its thumb: the fill in `Highlight` and the thumb in `HighlightText`, with `forced-color-adjust: none`, and in `GrayText` and `Canvas` when it is disabled. Without them the fill is painted as the page, and a switch that is on looks like one that is off but for where its thumb is.",
+    "A switch that is off keeps its thumb: in `CanvasText`, with `forced-color-adjust: none`, and in `GrayText` when it is disabled. Without it the thumb is painted as the page, and the switch is an empty track.",
+    "The focus ring is an outline, which forced colors keep."
+  ],
+  "motion": [
+    "The thumb slides to the other end in `motion.duration.fast`, with `motion.easing.standard`, and the edge and the fill change color as it goes. With `prefers-reduced-motion: reduce` the thumb moves and the colors change at once."
+  ],
+  "content": [
+    "The label names the setting, in sentence case and with no period: Dark mode, Email me about replies.",
+    "It says it the positive way, so on means yes: Email me about replies, not Do not email me.",
+    "No word beside it says on or off: the track says it, and a word that changes with it would change the label too.",
+    "A description adds what the setting changes, in a sentence: We send one email a day at most."
+  ],
+  "notes": [
+    "A switch has no required mark and no error: it takes effect at once, so there is no form to send it with and nothing to fix. A choice that must be made before a form is sent is a checkbox.",
+    "The track is the control of the choice pattern: as tall as a checkbox's box of its size, with its edge and its fill, and twice as long, the control height of its size. The thumb lies 2 px inside its edge, at its start when off and at its end when on, and moves the length of the track less its height. That is the implementation's layout, not a row of the table.",
+    "The thumb of a switch that is off takes the color of the edge, so the two read as one control, at 3:1 on the page as the edge is. On, it is the mark on the fill, in the color of a checkbox's tick and a radio's dot.",
+    "A switch that is on is the interactive color. A switch in another color, an icon on its thumb and a loading switch whose thumb turns are not part of the spec.",
+    "The track sits centered on the first line of its label, and the label starts `space.10` past it. That is the implementation's layout, not a row of the table."
+  ],
+  "gallery": [
+    "switch.list.rest",
+    "switch.list.hover",
+    "switch.list.focus",
+    "switch.list.checked",
+    "switch.list.disabled",
+    "switch.list.rest.xs",
+    "switch.list.rest.sm",
+    "switch.list.rest.lg",
+    "switch.list.rest.xl",
+    "switch.list.checked.xs",
+    "switch.list.checked.sm",
+    "switch.list.checked.lg",
+    "switch.list.checked.xl"
+  ]
+}

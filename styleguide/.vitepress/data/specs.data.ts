@@ -212,7 +212,12 @@ function valueText(row: SpecRow, theme: Theme): CellValue {
   if (rem !== undefined) return { text: dimension({ value: Number(rem), unit: 'rem' }) }
   const body = /^calc\((.+)\)$/.exec(text)?.[1]
   const length = body === undefined ? undefined : total(body)
-  return { text: length === undefined ? text : `${length}px` }
+  if (length !== undefined) return { text: `${length}px` }
+  // a value that reads one color, such as a shadow's, shows it as a color is shown
+  const colors = rowTokens(row).filter((token) => tokens(theme)[token as TokenId].$type === 'color')
+  return colors.length === 1
+    ? { text, color: tokenValue({ ...row, token: colors[0] }, theme).color }
+    : { text }
 }
 
 /** A term of a calc: its sign, the term with its tokens by their ids, and as the CSS writes it. */

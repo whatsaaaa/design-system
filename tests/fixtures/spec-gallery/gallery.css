@@ -1,9 +1,10 @@
 /*
- * A gallery of plain HTML that meets the badge, button, card, checkbox, input, modal, number field,
- * radio group, select, select menu, table, tabs and text area specs, as an implementation's would: every value from a
- * component token or a role, by name. A hover, a pressed state or the focus is drawn by the pointer
- * or the keyboard, or by data-demo on the example, as the gallery contract says. An open list or
- * modal is drawn in place.
+ * A gallery of plain HTML that meets the badge, button, card, checkbox, checkbox group, input,
+ * modal, number field, radio group, select, select menu, slider, switch, table, tabs, text area and
+ * toggle group specs, as an implementation's would: every value from a component token or a role,
+ * by name. A hover, the press of the pointer or the focus is drawn by the pointer or the keyboard,
+ * or by data-demo on the example, as the gallery contract says. An open list or modal is drawn in
+ * place.
  */
 body {
   margin: 0;
@@ -748,6 +749,356 @@ svg {
   .choice input:disabled + [data-slot='indicator'] {
     background-color: GrayText;
     color: Canvas;
+  }
+}
+
+/*
+ * The switch: a choice whose control is a track twice as long as it is tall, the fill of the
+ * choice covering it when on, and a thumb 2 px inside its edge, at its start when off and at its
+ * end when on
+ */
+
+.switch {
+  --switch-width: var(--ws-choice-track-width-md);
+  --switch-thumb: var(--ws-choice-thumb-size-md);
+}
+
+.switch[data-size='xs'] {
+  --switch-width: var(--ws-choice-track-width-xs);
+  --switch-thumb: var(--ws-choice-thumb-size-xs);
+}
+
+.switch[data-size='sm'] {
+  --switch-width: var(--ws-choice-track-width-sm);
+  --switch-thumb: var(--ws-choice-thumb-size-sm);
+}
+
+.switch[data-size='lg'] {
+  --switch-width: var(--ws-choice-track-width-lg);
+  --switch-thumb: var(--ws-choice-thumb-size-lg);
+}
+
+.switch[data-size='xl'] {
+  --switch-width: var(--ws-choice-track-width-xl);
+  --switch-thumb: var(--ws-choice-thumb-size-xl);
+}
+
+.choice.switch input,
+.choice.switch [data-slot='indicator'] {
+  width: var(--switch-width);
+  border-radius: var(--ws-radius-full);
+}
+
+.switch [data-slot='thumb'] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  margin-block: auto;
+  margin-inline-start: calc((var(--choice-size) - var(--switch-thumb)) / 2);
+  border-radius: var(--ws-radius-full);
+  background-color: var(--ws-choice-control-border-rest);
+  pointer-events: none;
+}
+
+.switch
+  input:enabled:not(:checked):is(:hover, .choice__option:hover *, [data-demo~='hover'] *)
+  ~ [data-slot='thumb'] {
+  background-color: var(--ws-choice-control-border-hover);
+}
+
+.switch input:checked ~ [data-slot='thumb'] {
+  translate: calc(var(--switch-width) - var(--choice-size));
+  background-color: var(--ws-choice-indicator-icon-checked);
+}
+
+.switch input:disabled ~ [data-slot='thumb'] {
+  background-color: var(--ws-choice-control-border-disabled);
+}
+
+.switch input:disabled:checked ~ [data-slot='thumb'] {
+  background-color: var(--ws-choice-indicator-icon-disabled);
+}
+
+/* the thumb slides, and the edge and the fill change as it goes, unless the reader asks for less */
+@media (prefers-reduced-motion: no-preference) {
+  .switch :is(input, [data-slot='thumb']) {
+    transition:
+      translate var(--ws-motion-duration-fast) var(--ws-motion-easing-standard),
+      background-color var(--ws-motion-duration-fast) var(--ws-motion-easing-standard),
+      border-color var(--ws-motion-duration-fast) var(--ws-motion-easing-standard);
+  }
+}
+
+/* the thumb keeps its color when the system's colors replace the page's, as the fill does */
+@media (forced-colors: active) {
+  .switch [data-slot='thumb'] {
+    forced-color-adjust: none;
+  }
+
+  /* under the pointer too, where the page's thumb takes the edge's lighter color */
+  .switch input ~ [data-slot='thumb'],
+  .switch
+    input:enabled:not(:checked):is(:hover, .choice__option:hover *, [data-demo~='hover'] *)
+    ~ [data-slot='thumb'] {
+    background-color: CanvasText;
+  }
+
+  .switch input:checked ~ [data-slot='thumb'] {
+    background-color: HighlightText;
+  }
+
+  .switch input:disabled ~ [data-slot='thumb'] {
+    background-color: GrayText;
+  }
+
+  .switch input:disabled:checked ~ [data-slot='thumb'] {
+    background-color: Canvas;
+  }
+}
+
+/*
+ * The toggle group: the system's segmented control, ws-segmented, at five sizes and with an icon
+ * before a label. The pressed toggle is raised, with an edge of the interactive color twice as
+ * thick: the thin border and an inset shadow of the same width.
+ */
+
+.toggles {
+  --toggle-height: var(--ws-control-height-md);
+  --toggle-padding: var(--ws-space-16);
+  --toggle-gap: var(--ws-control-gap-md);
+  --toggle-icon: var(--ws-control-icon-size-md);
+  --toggle-text: var(--ws-text-label-font-size);
+
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.toggles[data-size='xs'] {
+  --toggle-height: var(--ws-control-height-xs);
+  --toggle-padding: var(--ws-space-10);
+  --toggle-gap: var(--ws-control-gap-xs);
+  --toggle-icon: var(--ws-control-icon-size-xs);
+  --toggle-text: var(--ws-text-label-sm-font-size);
+}
+
+.toggles[data-size='sm'] {
+  --toggle-height: var(--ws-control-height-sm);
+  --toggle-padding: var(--ws-space-12);
+  --toggle-gap: var(--ws-control-gap-sm);
+  --toggle-icon: var(--ws-control-icon-size-sm);
+  --toggle-text: var(--ws-text-label-sm-font-size);
+}
+
+.toggles[data-size='lg'] {
+  --toggle-height: var(--ws-control-height-lg);
+  --toggle-padding: var(--ws-space-20);
+  --toggle-gap: var(--ws-control-gap-lg);
+  --toggle-icon: var(--ws-control-icon-size-lg);
+}
+
+.toggles[data-size='xl'] {
+  --toggle-height: var(--ws-control-height-xl);
+  --toggle-padding: var(--ws-space-24);
+  --toggle-gap: var(--ws-control-gap-xl);
+  --toggle-icon: var(--ws-control-icon-size-xl);
+}
+
+.toggles > button {
+  position: relative;
+  display: inline-flex;
+  column-gap: var(--toggle-gap);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--toggle-height);
+  margin: 0;
+  padding: 0 var(--toggle-padding);
+  border: var(--ws-border-width-thin) solid var(--ws-color-field-border);
+  border-radius: 0;
+  background: none;
+  color: var(--ws-color-text-secondary);
+  font-family: var(--ws-text-label-font-family);
+  font-size: var(--toggle-text);
+  font-weight: var(--ws-text-label-font-weight);
+  line-height: var(--ws-text-label-line-height);
+  cursor: pointer;
+}
+
+.toggles > button svg {
+  width: var(--toggle-icon);
+  height: var(--toggle-icon);
+}
+
+.toggles > button:first-child {
+  border-start-start-radius: var(--ws-control-radius);
+  border-end-start-radius: var(--ws-control-radius);
+}
+
+.toggles > button:last-child {
+  border-start-end-radius: var(--ws-control-radius);
+  border-end-end-radius: var(--ws-control-radius);
+}
+
+/* the edge two toggles share is one line: the hovered or pressed one draws it, over the other */
+.toggles > button + button {
+  margin-inline-start: calc(-1 * var(--ws-border-width-thin));
+}
+
+.toggles
+  > button:enabled:not([aria-pressed='true']):is(:hover, [data-demo~='hover'] > :first-child) {
+  z-index: 1;
+  border-color: var(--ws-color-text-secondary);
+  background: var(--ws-color-raised);
+  color: var(--ws-color-text);
+}
+
+.toggles > button[aria-pressed='true'] {
+  z-index: 2;
+  border-color: var(--ws-color-interactive);
+  background: var(--ws-color-raised);
+  box-shadow: inset 0 0 0 var(--ws-border-width-thin) var(--ws-color-interactive);
+  color: var(--ws-color-text);
+  cursor: default;
+}
+
+.toggles > button:is(:focus-visible, [data-demo~='focus'] > :first-child) {
+  z-index: 3;
+  outline: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  outline-offset: 3px;
+}
+
+.toggles > button:disabled {
+  z-index: 0;
+  border-color: var(--ws-color-text-faint);
+  background: none;
+  color: var(--ws-color-text-faint);
+  cursor: not-allowed;
+}
+
+/* the pressed toggle takes the system's colors of a selection, without its shadow */
+@media (forced-colors: active) {
+  .toggles > button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .toggles > button[aria-pressed='true'] {
+    border-color: Highlight;
+    background: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+    outline-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+/*
+ * The slider: the range's track and the fill up to the value inside it, and a thumb centered on
+ * the track at the value, which --value places
+ */
+
+.slider {
+  --slider-track: var(--ws-range-track-height-md);
+  --slider-thumb: var(--ws-range-thumb-size-md);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 16rem;
+  height: var(--slider-thumb);
+}
+
+.slider[data-size='xs'] {
+  --slider-track: var(--ws-range-track-height-xs);
+  --slider-thumb: var(--ws-range-thumb-size-xs);
+}
+
+.slider[data-size='sm'] {
+  --slider-track: var(--ws-range-track-height-sm);
+  --slider-thumb: var(--ws-range-thumb-size-sm);
+}
+
+.slider[data-size='lg'] {
+  --slider-track: var(--ws-range-track-height-lg);
+  --slider-thumb: var(--ws-range-thumb-size-lg);
+}
+
+.slider[data-size='xl'] {
+  --slider-track: var(--ws-range-track-height-xl);
+  --slider-thumb: var(--ws-range-thumb-size-xl);
+}
+
+.slider [data-slot='track'] {
+  position: relative;
+  flex: 1;
+  height: var(--slider-track);
+  overflow: hidden;
+  border-radius: var(--ws-radius-full);
+  background-color: var(--ws-range-track-bg-rest);
+}
+
+.slider [data-slot='fill'] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--value);
+  height: var(--slider-track);
+  border-radius: var(--ws-radius-full);
+  background-color: var(--ws-range-fill-bg-rest);
+}
+
+.slider [data-slot='thumb'] {
+  position: absolute;
+  inset-inline-start: calc(var(--value) - var(--slider-thumb) / 2);
+  box-sizing: border-box;
+  width: var(--slider-thumb);
+  height: var(--slider-thumb);
+  border: var(--ws-border-width-medium) solid var(--ws-range-thumb-border-rest);
+  border-radius: var(--ws-radius-full);
+  background-color: var(--ws-range-thumb-bg-rest);
+  cursor: grab;
+}
+
+.slider [data-slot='thumb']:is(:focus-visible, [data-demo~='focus'] *) {
+  outline: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  outline-offset: 3px;
+}
+
+.slider[data-disabled] {
+  & [data-slot='fill'] {
+    background-color: var(--ws-range-fill-bg-disabled);
+  }
+
+  & [data-slot='thumb'] {
+    border-color: var(--ws-range-thumb-border-disabled);
+    cursor: not-allowed;
+  }
+}
+
+/* the track and the fill keep their colors when the system's replace the page's */
+@media (forced-colors: active) {
+  .slider :is([data-slot='track'], [data-slot='fill']) {
+    forced-color-adjust: none;
+  }
+
+  .slider [data-slot='track'] {
+    background-color: CanvasText;
+  }
+
+  .slider [data-slot='fill'] {
+    background-color: Highlight;
+  }
+
+  .slider[data-disabled] {
+    & :is([data-slot='track'], [data-slot='fill'], [data-slot='thumb']) {
+      border-color: GrayText;
+    }
+
+    & :is([data-slot='track'], [data-slot='fill']) {
+      background-color: GrayText;
+    }
   }
 }
 

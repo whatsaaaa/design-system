@@ -1,0 +1,474 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "toggle-group",
+  "title": "Toggle group",
+  "status": "draft",
+  "summary": "Toggle buttons in a row that share their edges, one or more of them pressed: the system's segmented control, `ws-segmented`, as a component, its pressed toggle raised with an edge of the interactive color twice as thick.",
+  "use": [
+    "A choice of one from a few that takes effect at once and sends nothing, such as the language of a page or the density of a view.",
+    "A few settings that each turn on or off, shown as one row, such as bold, italic and underline in a toolbar."
+  ],
+  "notFor": [
+    "A choice sent with a form: that is a radio group, or a checkbox group for several.",
+    "Views of one thing, a panel each: that is tabs.",
+    "One setting on its own: that is a switch.",
+    "An action: that is a button, or buttons side by side."
+  ],
+  "parts": {
+    "root": "The group: the element with the role group, named for what its toggles set.",
+    "item": "A toggle: a button with `aria-pressed`, its label in the mono label style, with an edge it shares with the next.",
+    "leading-icon": "An icon before a toggle's label, or the whole of a toggle that has only an icon."
+  },
+  "variants": {
+    "segmented": "The one look: the system's segmented control, toggles in a row that share their edges, a pressed one raised with an edge of the interactive color twice as thick."
+  },
+  "sizes": {
+    "xs": "A dense bar, such as a panel's own toolbar: 28 px tall, a small label.",
+    "sm": "A tight row: 32 px tall, a small label.",
+    "md": "Every other one, and `ws-segmented` itself: 40 px tall, the control height.",
+    "lg": "Beside the fields of a form that is lg: 44 px tall.",
+    "xl": "Beside the fields of a landing page: 48 px tall."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "A toggle that is not pressed, nor under the pointer, focused or disabled.",
+    "hover": "The pointer is on a toggle that is not pressed.",
+    "focus": "A toggle has the keyboard's focus, as `:focus-visible` says.",
+    "pressed": "A toggle that is on: `aria-pressed` is true, and stays so until it is pressed again, or until another is pressed in a group of one choice.",
+    "disabled": "A toggle that cannot be pressed now."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "background-color",
+      "value": "transparent"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "border-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "border-color",
+      "token": "color.field-border"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-family",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-weight",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "item",
+      "property": "border-color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "item",
+      "property": "background-color",
+      "token": "color.raised"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "item",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-offset",
+      "value": "3px"
+    },
+    {
+      "variant": "*",
+      "state": "pressed",
+      "part": "item",
+      "property": "border-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "pressed",
+      "part": "item",
+      "property": "background-color",
+      "token": "color.raised"
+    },
+    {
+      "variant": "*",
+      "state": "pressed",
+      "part": "item",
+      "property": "box-shadow",
+      "value": "inset 0 0 0 var(--ws-border-width-thin) var(--ws-color-interactive)"
+    },
+    {
+      "variant": "*",
+      "state": "pressed",
+      "part": "item",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "item",
+      "property": "border-color",
+      "token": "color.text-faint"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "item",
+      "property": "color",
+      "token": "color.text-faint"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "height",
+      "size": "xs",
+      "token": "control.height.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "xs",
+      "token": "space.10"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "column-gap",
+      "size": "xs",
+      "token": "control.gap.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-size",
+      "size": "xs",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "height",
+      "size": "sm",
+      "token": "control.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "sm",
+      "token": "space.12"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "column-gap",
+      "size": "sm",
+      "token": "control.gap.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-size",
+      "size": "sm",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "height",
+      "size": "md",
+      "token": "control.height.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "md",
+      "token": "space.16"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "column-gap",
+      "size": "md",
+      "token": "control.gap.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-size",
+      "size": "md",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "height",
+      "size": "lg",
+      "token": "control.height.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "lg",
+      "token": "space.20"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "column-gap",
+      "size": "lg",
+      "token": "control.gap.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-size",
+      "size": "lg",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "height",
+      "size": "xl",
+      "token": "control.height.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "xl",
+      "token": "space.24"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "column-gap",
+      "size": "xl",
+      "token": "control.gap.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "font-size",
+      "size": "xl",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to each toggle in turn: every toggle is a stop, as in the system's segmented control. A disabled toggle is skipped. No arrow keys: those belong to a radio group."
+    },
+    {
+      "keys": ["Enter", "Space"],
+      "effect": "Presses the toggle with the focus. In a group of one choice it releases the one that was pressed, and pressing the pressed one does nothing; in a group of several it releases the toggle when it was pressed."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+    "rules": [
+      "The group is an element with the role group, named by `aria-label` or `aria-labelledby` for what its toggles set: Language, Text style.",
+      "Each toggle is a button with `aria-pressed` true or false. Its label names its option and does not change with the state.",
+      "A toggle with only an icon has an accessible name. The icon before a label is hidden from assistive technology.",
+      "The pressed toggle is marked by more than its color: its edge is twice as thick.",
+      "A disabled toggle is the native disabled attribute."
+    ]
+  },
+  "forcedColors": [
+    "The edge of each toggle is a real border, which forced colors keep in the system's colors. A disabled toggle's edge and label take `GrayText`.",
+    "The pressed toggle takes the system's colors of a selection, the fill in `Highlight` and its label and icon in `HighlightText`, kept as they are with `forced-color-adjust: none`, and drops its inset shadow, which kept colors would keep too: forced colors would paint the fill in the page's color, and every toggle would look alike.",
+    "The icons take the system's color of a button's text, and `HighlightText` on the pressed toggle. The focus ring is an outline, which forced colors keep."
+  ],
+  "motion": [
+    "Nothing moves: a toggle's edge, fill and label change at once, as the system's segmented control's do."
+  ],
+  "content": [
+    "Each label is a word or two in sentence case that names its option, or a language in its own name and script: English, Srpski.",
+    "Keep the labels short, so the row fits. A row that does not fit on a phone is the wrong control: that is a select.",
+    "A toggle with only an icon names its option in its accessible name, and the icon is one the reader knows: bold, italic."
+  ],
+  "notes": [
+    "It is `ws-segmented` as a component: at md, a toggle group and the system's segmented control draw alike, and `ws-segmented` meets this spec.",
+    "The pressed toggle is raised, not filled with the interactive color: next to a primary button a filled toggle reads as a second primary button. Its edge of the interactive color is the thin border and an inset shadow of the same width, so the label keeps its place.",
+    "Two toggles share the line between them: each after the first starts an edge's width back, over the one before, and a hovered, pressed or focused toggle draws the shared line over its neighbor. The group's outer corners are `control.radius`, its inner ones square. That is the implementation's layout, not a row of the table.",
+    "The icons are the control's at each size: 16 px up to md, 20 px at lg and xl.",
+    "Toggles in a column, and toggles apart with gaps between them, keep working in an implementation but are not specified.",
+    "An example's toggles are its own: the toggle the helper measures is the first, so a gallery's pressed example presses its first toggle, and every other example another toggle or none."
+  ],
+  "gallery": [
+    "toggle-group.segmented.rest",
+    "toggle-group.segmented.hover",
+    "toggle-group.segmented.focus",
+    "toggle-group.segmented.pressed",
+    "toggle-group.segmented.disabled",
+    "toggle-group.segmented.rest.xs",
+    "toggle-group.segmented.rest.sm",
+    "toggle-group.segmented.rest.lg",
+    "toggle-group.segmented.rest.xl"
+  ]
+}

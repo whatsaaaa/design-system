@@ -13,6 +13,7 @@ const files: Record<string, string> = {
   '/gallery.css': 'tests/fixtures/spec-gallery/gallery.css',
   '/tokens.css': 'dist/tokens.css',
   '/tags.html': 'tests/fixtures/spec-gallery/tags.html',
+  '/segmented.html': 'tests/fixtures/spec-gallery/segmented.html',
   '/index.css': 'dist/index.css',
 }
 

@@ -7,6 +7,19 @@ defineProps<{
   /** The token's id only, where there is no room for what it aliases. */
   short?: boolean
 }>()
+
+/**
+ * A value of several tokens as its terms, each token and the text between them a value of its
+ * own, so a table with no room breaks a line between them and never inside one:
+ * `inset 0 0 0 border-width.thin color.interactive` is `inset 0 0 0`, then the two tokens.
+ */
+function terms({ formula, valueTokens }: Cell): string[] {
+  const ids = valueTokens!.map((id) => id.replaceAll('.', '\\.')).join('|')
+  return formula!
+    .split(new RegExp(`(${ids})`))
+    .map((term) => term.trim())
+    .filter(Boolean)
+}
 </script>
 
 <template>
@@ -20,7 +33,12 @@ defineProps<{
   </template>
   <!-- a value that reads tokens, by their ids, with the CSS it is written as on hover -->
   <template v-else-if="cell.formula">
-    <code :title="cell.value">{{ cell.formula }}</code>
+    <span v-if="cell.valueTokens!.length > 1" :title="cell.value"
+      ><template v-for="(term, at) in terms(cell)" :key="at"
+        >{{ at ? ' ' : '' }}<code>{{ term }}</code></template
+      ></span
+    >
+    <code v-else :title="cell.value">{{ cell.formula }}</code>
     <span class="use">no token of its own</span>
   </template>
   <template v-else>
