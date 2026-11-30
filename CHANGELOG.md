@@ -1,5 +1,15 @@
 # @whatsaaaa/design-system
 
+## 1.4.0
+
+### Minor Changes
+
+- [#111](https://github.com/whatsaaaa/design-system/pull/111) [`c1f4925`](https://github.com/whatsaaaa/design-system/commit/c1f4925245752dec32278421566998f8e95919be) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - On a touch screen with nothing that can hover, which most likely has no keyboard, nothing in the terminal frame names a key any more: the numbers of the tabs, the key hints of the status line and the keys switch, on or off, are hidden under `@media (any-hover: none) and (any-pointer: coarse)`. The shortcuts module asks the same and rests there: no key acts, a number neither, and `shortcutsOn()` is false, while the visitor's choice is kept for when a mouse or a trackpad is there. A phone or a tablet with a keyboard but no mouse or trackpad is such a screen too, so its shortcuts rest as well, the docs theme's `/` among them. The docs theme hides the numbers of its tabs and the `/` key of its search field there too, as `/` rests there with the other keys, and keeps the theme switch of its nav bar at 80rem and up, where the status line's theme hint is hidden. A tablet with a trackpad or a mouse, a laptop with a touch screen and every desktop keep all of it, and the rest of the frame is unchanged everywhere. The usage guide's section 7 has the rule.
+
+### Patch Changes
+
+- [#109](https://github.com/whatsaaaa/design-system/pull/109) [`6e95c59`](https://github.com/whatsaaaa/design-system/commit/6e95c591f770102374a868baac8ecfbff4e41500) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - A link in prose whose text is code, such as the name of a package, keeps its underline, as every other link in prose does. It had only the link color, which is too close to the color of plain code to tell the two apart: 1.19:1 on the light theme and 1.29:1 on the dark one. The underline is drawn under the code, as thick and as far below the text as under any other link, and shows in forced colors too.
+
 ## 1.3.0
 
 ### Minor Changes
