@@ -92,10 +92,6 @@
     text-underline-offset: 0.2em;
   }
 
-  & a:has(> code) {
-    text-decoration: none;
-  }
-
   /*
    * Inline code sits on a raised chip in the text color, so it reads on both themes. A chip
    * that breaks over two lines is closed on both: each part has its padding and its corners.
