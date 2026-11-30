@@ -117,7 +117,7 @@
     "format:check": "oxfmt --check ."
   },
   "dependencies": {
-    "@terrazzo/token-types": "2.10.0"
+    "@terrazzo/token-types": "2.11.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -150,7 +150,7 @@
     "lightningcss": "^1.33.0",
     "npm-run-all2": "^9.0.4",
     "opentype.js": "^2.0.0",
-    "oxfmt": "^0.78.0",
+    "oxfmt": "^0.80.0",
     "oxlint": "^1.93.0",
     "png-to-ico": "^3.0.2",
     "postcss-html": "^2.0.0",
@@ -203,5 +203,5 @@
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.23.0"
 }
