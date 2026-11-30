@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Window as HappyDOMWindow } from 'happy-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   KEYS_STORAGE_KEY,
@@ -257,6 +258,48 @@ describe('the keys switch', () => {
     press('2')
     expect(theme).not.toHaveBeenCalled()
     expect(two).not.toHaveBeenCalled()
+  })
+})
+
+describe('on a touch screen with nothing that can hover', () => {
+  /**
+   * Gives the device touch points, which happy-dom reports as no hover and a coarse pointer,
+   * and resizes the window, when it tells a media query that has changed.
+   */
+  const touchPoints = (count: number) => {
+    ;(window as unknown as HappyDOMWindow).happyDOM.settings.navigator.maxTouchPoints = count
+    window.dispatchEvent(new Event('resize'))
+  }
+  afterEach(() => touchPoints(0))
+
+  it('rests: no key acts, a number neither, and none is named to assistive technology', () => {
+    disable()
+    touchPoints(5)
+    disable = enableShortcuts()
+    const [theme, two] = [clicks('theme'), clicks('two')]
+    expect(press('t').defaultPrevented).toBe(false)
+    expect(press('2').defaultPrevented).toBe(false)
+    expect(theme).not.toHaveBeenCalled()
+    expect(two).not.toHaveBeenCalled()
+    expect(shortcutsOn()).toBe(false)
+    expect(element('theme').hasAttribute('aria-keyshortcuts')).toBe(false)
+  })
+
+  it("keeps the visitor's choice, and the keys act again once a pointer can hover", () => {
+    const theme = clicks('theme')
+    touchPoints(5)
+    press('t')
+    expect(theme).not.toHaveBeenCalled()
+    expect(element('theme').hasAttribute('aria-keyshortcuts')).toBe(false)
+    expect(root.dataset.wsKeys).toBe('on')
+    expect(element('keys').getAttribute('aria-checked')).toBe('true')
+    expect(localStorage.getItem(KEYS_STORAGE_KEY)).toBeNull()
+
+    touchPoints(0)
+    expect(shortcutsOn()).toBe(true)
+    expect(element('theme').getAttribute('aria-keyshortcuts')).toBe('t')
+    press('t')
+    expect(theme).toHaveBeenCalledOnce()
   })
 })
 

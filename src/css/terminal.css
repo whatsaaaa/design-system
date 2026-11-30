@@ -526,9 +526,11 @@
  * The keys switch and the theme button. The switch reads "keys on" or "keys off" from its own
  * state, which the shortcuts module sets, and stays hidden until it has one. Unlike the hints
  * both show at every width: the numbers of the tabs are keys at every width, and with the
- * keys off the switch is the way to turn them on again. The theme button is the theme switch
- * on a narrow screen and on a touch screen, where the hints are hidden. It holds the names
- * of both themes and shows the one of the theme shown, so it keeps the focus when it switches.
+ * keys off the switch is the way to turn them on again. On a touch screen with no keyboard,
+ * where the keys rest, the switch is hidden (see the end of this file). The theme button is
+ * the theme switch on a narrow screen and on a touch screen, where the hints are hidden. It
+ * holds the names of both themes and shows the one of the theme shown, so it keeps the focus
+ * when it switches.
  */
 .ws-status-line__switch,
 .ws-status-line__theme {
@@ -660,16 +662,12 @@
 
 /*
  * A touch screen with nothing that can hover, a phone or a tablet on its own, most likely has
- * no keyboard, so nothing there names a key: the numbers of the tabs, the key hints and the
- * keys switch are hidden, as the hints are below 64rem. The rest of the frame stays as it is.
- * Where a mouse or a trackpad is at hand a keyboard likely is too, as on a tablet in its
- * keyboard case, and all of it shows. The query asks for any pointer, not the main one, so
- * a laptop with a touch screen and a trackpad keeps it all. A number still goes to its tab
- * where a key is pressed after all, and a key whose hint is hidden does nothing, as below
- * 64rem.
- *
- * With the keys switched off, a choice made before, the switch stays and reads "keys off": a
- * visitor who has a keyboard after all can turn the keys on again. On, it goes again.
+ * no keyboard, so the shortcuts module rests there and nothing names a key: the numbers of
+ * the tabs, the key hints and the keys switch are hidden, on or off. The rest of the frame
+ * stays as it is. Where a mouse or a trackpad is at hand a keyboard likely is too, as on a
+ * tablet in its keyboard case, and all of it shows. The query asks for any pointer, not the
+ * main one, so a laptop with a touch screen and a trackpad keeps it all. The module asks the
+ * same query.
  */
 @media (any-hover: none) and (any-pointer: coarse) {
   [data-ws-keys] .ws-tabs a::before {
@@ -677,7 +675,7 @@
   }
 
   :is([data-ws-keys='on'], [data-ws-keys='off']) .ws-status-line__keys,
-  .ws-status-line__switch[aria-checked='true'] {
+  .ws-status-line__switch {
     display: none;
   }
 }

@@ -305,7 +305,8 @@ test.describe('on a phone', () => {
 /*
  * A touch screen with no keyboard: Chromium's touch emulation leaves the page no pointer that
  * can hover, and a coarse one, as on a phone or a tablet on its own. Nothing there names a key,
- * at a desktop's width too, where the hints show with a mouse.
+ * at a desktop's width too, where the hints show with a mouse, and no key acts: the keys pressed
+ * here are those of a keyboard with nothing to point with, which the page cannot tell apart.
  */
 /** Whether the page is on a touch screen with no keyboard, by the query of the styles. */
 const touchOnly = (page: Page) =>
@@ -318,54 +319,64 @@ for (const [name, viewport] of [
   test.describe(`on a touch screen with no keyboard, ${name}`, () => {
     test.use({ viewport, hasTouch: true })
 
-    for (const [path, secondTab] of [
-      ['/styles/prose', /\/tokens\/color/],
-      ['/examples/terminal.html', /\/examples\/prose\.html/],
-    ] as const) {
-      test(`nothing names a key on ${path}, and the rest of the frame stays`, async ({ page }) => {
+    for (const path of ['/styles/prose', '/examples/terminal.html']) {
+      test(`nothing names a key on ${path}, no key acts, and the rest of the frame stays`, async ({
+        page,
+      }) => {
         await open(page, path)
         expect(await touchOnly(page)).toBe(true)
+        // the visitor's choice is kept: the keys are on, and rest here
         await expect(page.locator('html')).toHaveAttribute('data-ws-keys', 'on')
-        expect(await named(page)).toMatchObject({ hints: false, numbers: false, search: false })
+        expect(await named(page)).toMatchObject({ hints: false, numbers: false, spoken: false })
         await expect(page.locator('.ws-status-line__keys')).toBeHidden()
         await expect(page.locator('.ws-status-line__switch')).toBeHidden()
         await expect(page.locator('.ws-status-line__mode')).toBeVisible()
         await expect(page.locator('.ws-status-line__path')).toBeVisible()
         for (const tab of await page.locator('.VPNavBarMenuLink, .ws-tabs a').all())
           await expect(tab).toBeVisible()
-        // a number still goes to its tab where a key is pressed after all
-        await page.keyboard.press('2')
-        await expect(page).toHaveURL(secondTab)
+        expect(await pressAll(page)).toEqual(NOTHING)
       })
     }
 
-    test('keys remembered off can be turned on again', async ({ page }) => {
+    test('keys remembered off stay off, and the switch is hidden then too', async ({ page }) => {
       await page.addInitScript(() => localStorage.setItem('ws-keys', 'off'))
       await open(page, '/examples/terminal.html')
-      const control = keySwitch(page)
-      await expect(control).toBeVisible()
-      await expect(control).toHaveText('keys off', { useInnerText: true })
-      expect(await pressAll(page)).toMatchObject({ theme: false, left: false })
-      await control.tap()
-      await expect(page.locator('html')).toHaveAttribute('data-ws-keys', 'on')
-      // on, it goes, and nothing names a key
+      const control = page.locator('.ws-status-line__switch')
+      await expect(control).toHaveAttribute('aria-checked', 'false')
       await expect(control).toBeHidden()
-      expect(await named(page)).toMatchObject({ hints: false, numbers: false })
-      await page.keyboard.press('2')
-      await expect(page).toHaveURL(/\/examples\/prose\.html/)
+      expect(await named(page)).toMatchObject({ hints: false, numbers: false, spoken: false })
+      expect(await pressAll(page)).toEqual(NOTHING)
+      expect(await page.evaluate(() => localStorage.getItem('ws-keys'))).toBe('off')
     })
   })
 }
 
+test.describe('on a touch screen with no keyboard as wide as a desktop, in the docs theme', () => {
+  test.use({ viewport: DESKTOP, hasTouch: true })
+
+  test('the nav bar keeps its theme switch, as the theme hint is hidden', async ({ page }) => {
+    await open(page, '/styles/prose')
+    await expect(page.locator('[data-ws-key="t"]')).toBeHidden()
+    const toggle = page.locator('.VPNavBarAppearance .VPSwitchAppearance')
+    await expect(toggle).toBeVisible()
+    await toggle.tap()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  })
+})
+
 test.describe('with a mouse, at the same width as the touch tablet', () => {
   test.use({ viewport: DESKTOP })
 
-  test('the hints, the numbers and the switch all show', async ({ page }) => {
+  test('the hints, the numbers and the switch all show, and the keys act', async ({ page }) => {
     await open(page, '/styles/prose')
     expect(await touchOnly(page)).toBe(false)
     expect(await named(page)).toEqual(ALL)
     await expect(keySwitch(page)).toBeVisible()
     await expect(page.locator('.ws-status-line__keys')).toBeVisible()
+    // the status line has the theme hint, so the nav bar has no theme switch of its own
+    await expect(page.locator('.VPNavBarAppearance')).toBeHidden()
+    await page.keyboard.press('2')
+    await expect(page).toHaveURL(/\/tokens\/color/)
   })
 })
 
