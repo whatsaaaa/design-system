@@ -204,6 +204,13 @@
       "variant": "*",
       "state": "rest",
       "part": "root",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
       "property": "color",
       "token": "color.text"
     },

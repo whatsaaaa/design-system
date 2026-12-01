@@ -773,12 +773,35 @@ test('a key cap in a sans face in capitals, with a ring for its edge, fails', as
       'kbd.outline.rest: root border-style',
       'kbd.outline.rest: root border-width',
       'kbd.outline.rest: root border-color',
+      'kbd.outline.rest: root box-shadow',
       'kbd.outline.rest: root font-family',
       'kbd.outline.rest: root font-weight',
       'kbd.outline.rest: root text-transform',
       'kbd.outline.rest: root loses its border',
     ]),
   )
+})
+
+test('a key cap and an alert that keep a ring beside their edge fail', async () => {
+  // a component library's ring left on where the system's edge was added to it: a second edge
+  await page.addStyleTag({
+    content: `.kbd, .alert { box-shadow: inset 0 0 0 1px var(--ws-color-border-strong); }`,
+  })
+  const ids = {
+    kbd: ['kbd.outline.rest'],
+    alert: ['success', 'info', 'warning', 'danger', 'neutral', 'outline'].map(
+      (kind) => `alert.${kind}.rest`,
+    ),
+  }
+  for (const [name, shown] of Object.entries(ids)) {
+    const { failures } = await checkSpec(page, name)
+    expect(where(failures)).toEqual(
+      ['dark', 'light'].flatMap((theme) => shown.map((id) => ['tokens', theme, id])),
+    )
+    expect(new Set(failures.map(({ message }) => message.replace(/ is .*/, '')))).toEqual(
+      new Set(shown.map((id) => `${id}: root box-shadow`)),
+    )
+  }
 })
 
 test('a selected row that looks the same as the one at rest in forced colors fails', async () => {

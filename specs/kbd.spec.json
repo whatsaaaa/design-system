@@ -87,6 +87,13 @@
       "variant": "*",
       "state": "rest",
       "part": "root",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
       "property": "color",
       "token": "color.text"
     },
@@ -148,7 +155,7 @@
   "notes": [
     "It is `.ws-kbd` as a component: the spec is that class, and a browser test holds `.ws-kbd` to it, so the system's key cap and every implementation's draw alike.",
     "One size: a key cap stands in a hint or a line of text at the size of 11 px, and does not grow with a control. A larger cap is left out until a page needs one.",
-    "Its height and its least width are 1.125rem, values the system has no measure for: square for one character, and wider for a short name, with `space.4` on each side.",
+    "Its height and its least width are 1.125rem, of its border box, edge included, values the system has no measure for: square for one character, and wider for a short name, with `space.4` on each side.",
     "Its edge is `color.border-strong`, the key cap's own role, decorative: the character carries the key, as a card's edge frames its content, so it is not held to 3:1.",
     "Its text is regular and keeps its case. A cap on a fill, a cap in a color and a cap in the capitals of a keyboard's printed keys are left out."
   ],
