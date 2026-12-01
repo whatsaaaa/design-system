@@ -282,6 +282,7 @@
 
 /* A key cap. */
 .ws-kbd {
+  box-sizing: border-box;
   display: inline-grid;
   place-items: center;
   min-width: 1.125rem;

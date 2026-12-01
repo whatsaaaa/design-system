@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { type Page, expect, test } from '@playwright/test'
 import {
   type Failure,
@@ -134,6 +135,16 @@ test("the system's key cap meets the key cap spec", async () => {
   await expectSpec(page, 'kbd')
   const { checks } = await checkSpec(page, 'kbd')
   expect(checks).toBeGreaterThan(50)
+})
+
+test("the system's key cap is the key cap spec's size with terminal.css alone", async () => {
+  // a page that takes the key caps from terminal.css, without base.css and its border box: the
+  // spec's height and least width, 1.125rem, are of the border box, edge included, so a cap of
+  // one character is 18 px square
+  await page.setContent('<p>Press <kbd class="ws-kbd">t</kbd> to switch the theme.</p>')
+  for (const sheet of ['tokens.css', 'css/terminal.css'])
+    await page.addStyleTag({ path: fileURLToPath(new URL(`../../dist/${sheet}`, import.meta.url)) })
+  expect(await page.locator('.ws-kbd').boundingBox()).toMatchObject({ width: 18, height: 18 })
 })
 
 test('keys pressed together in prose are a cap each, side by side, in no cap of their own', async () => {
