@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Ajv2020 } from 'ajv/dist/2020.js'
 import { describe, expect, it } from 'vitest'
-import { tierStates } from '../scripts/lib/contrast.ts'
+import { allPairs, tierStates } from '../scripts/lib/contrast.ts'
 import {
   type Spec,
   type SpecRow,
@@ -210,6 +210,18 @@ describe('the component pages', () => {
       }
     },
   )
+
+  // A card draws its text on its surface, and its border color only as its edge, never under the
+  // text. The pair of the text on the border color is measured, for a progress bar's neutral fill
+  // on its track, so the page has to leave it out by the property the table names it on.
+  it('lists a pair on a color the table names as a fill, not on one it names only as an edge', () => {
+    expect(allPairs().map((pair) => `${pair.foreground} on ${pair.background}`)).toContain(
+      'color.text on color.border',
+    )
+    const shown = pages.card!.contrast.map((row) => `${row.foreground} on ${row.background}`)
+    expect(shown).toContain('color.text on color.surface')
+    expect(shown).not.toContain('color.text on color.border')
+  })
 
   it('shows a tint written as a value by its color and how much of it', () => {
     const rows = pages.modal!.stateGroups.flatMap((group) => group.rows)

@@ -409,16 +409,20 @@ function page(spec: Spec): SpecPage {
     }
   }
 
-  // the measured pairs whose colors the table names, on a color it names or on the page, and on
+  // the measured pairs whose colors the table names, on a fill it names or on the page, and on
   // the role behind a fill of the tier it names, as a list on overlay.bg.rest has its text on
-  // color.surface
+  // color.surface. A color the table names only as an edge is no ground: a card's border color
+  // is not under its text
   const named = new Set(stateTable.flatMap(rowTokens))
-  const fillsOf = (role: string) => [...named].filter((id) => isFill(id) && roleOf(id) === role)
+  const grounds = new Set(
+    stateTable.filter((row) => row.property === 'background-color').flatMap(rowTokens),
+  )
+  const fillsOf = (role: string) => [...grounds].filter((id) => isFill(id) && roleOf(id) === role)
   const contrast = contrastRows(
     allPairs()
       .filter((pair) => named.has(pair.foreground))
       .flatMap((pair) => {
-        if (named.has(pair.background) || pair.background === 'color.bg')
+        if (grounds.has(pair.background) || pair.background === 'color.bg')
           // a pair of the tier says no more than its names
           return [inTier(pair.foreground) ? { ...pair, use: '' } : pair]
         // a pair of the roles says what it is for elsewhere: here it is for the fill
