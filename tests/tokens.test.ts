@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { variants } from '@rose-pine/palette'
-import { clampChroma, formatHex, oklab, rgb } from 'culori'
+import { clampChroma, formatHex, oklab, rgb, wcagContrast } from 'culori'
 import { describe, expect, it } from 'vitest'
 import { hex, tokens } from '../scripts/lib/tokens.ts'
 
@@ -100,6 +100,38 @@ describe('the color roles', () => {
     expect(hex('color.brand-text', 'light')).toBe(
       formatHex(clampChroma({ ...love, l: love.l + away * 0.05 }, 'oklab')),
     )
+  })
+
+  // A status as a fill on the border color, such as a progress bar's: its palette hue, or where that
+  // is under 3:1 on the border color, the smallest step of 0.05 further from the page in OKLab
+  // lightness that reaches it. Tip takes the teal that is not the interactive color, so a bar that
+  // turns from the interactive fill to a tip's changes color. A step out of sRGB loses chroma at its
+  // lightness and hue, in OKLCH, as gold four steps darker on light does.
+  it.each([
+    ['color.tip-fill', { dark: 'palette.main.pine', light: 'palette.dawn.foam' }],
+    ['color.note-fill', { dark: 'palette.main.iris', light: 'palette.dawn.iris' }],
+    ['color.warning-fill', { dark: 'palette.main.gold', light: 'palette.dawn.gold' }],
+  ] as const)(
+    '%s is its hue, as few steps of 0.05 further from the page as reach 3:1 on the border',
+    (id, hues) => {
+      for (const theme of ['dark', 'light'] as const) {
+        const hue = oklab(hex(hues[theme]))!
+        const page = oklab(hex('color.bg', theme))!
+        const away = Math.sign(hue.l - page.l)
+        const reaches = (color: string) =>
+          Math.floor(wcagContrast(color, hex('color.border', theme)) * 100) / 100 >= 3
+        let step = 0
+        const at = (n: number) =>
+          formatHex(clampChroma({ ...hue, l: hue.l + away * n * 0.05 }, 'oklch'))
+        while (!reaches(at(step)) && step < 20) step += 1
+        expect(hex(id, theme), theme).toBe(at(step))
+      }
+    },
+  )
+
+  it('keeps the tip fill apart from the interactive color in both themes', () => {
+    for (const theme of ['dark', 'light'] as const)
+      expect(hex('color.tip-fill', theme), theme).not.toBe(hex('color.interactive', theme))
   })
 
   it('keeps code blocks and the mark on the dark palette in both themes', () => {

@@ -160,6 +160,22 @@
         "hex": "#2c1f2e"
       },
       "$description": "Status danger: block background, the danger color at 9% on the page, as an opaque color."
+    },
+    "tip-fill": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3137, 0.5725, 0.6824],
+        "hex": "#5092ae"
+      },
+      "$description": "Status tip as a fill on the border color, such as a progress bar that went well: the teal that is not the interactive color, pine on dark and foam on light, the smallest step of 0.05 further from the page in OKLab lightness that reaches 3:1 on the border color."
+    },
+    "note-fill": {
+      "$value": "{palette.main.iris}",
+      "$description": "Status note as a fill on the border color, such as a progress bar that waits: iris, the smallest step of 0.05 further from the page in OKLab lightness that reaches 3:1 on the border color."
+    },
+    "warning-fill": {
+      "$value": "{palette.main.gold}",
+      "$description": "Status warning as a fill on the border color, such as a progress bar that needs attention soon: gold, the smallest step of 0.05 further from the page in OKLab lightness that reaches 3:1 on the border color."
     }
   }
 }
