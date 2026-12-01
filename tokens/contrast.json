@@ -164,6 +164,36 @@
       "use": "The border of a field with an error"
     },
     {
+      "foreground": "color.tip-fill",
+      "background": "color.border",
+      "min": 3,
+      "use": "Success: the fill of a progress bar on its track"
+    },
+    {
+      "foreground": "color.note-fill",
+      "background": "color.border",
+      "min": 3,
+      "use": "Info: the fill of a progress bar on its track"
+    },
+    {
+      "foreground": "color.warning-fill",
+      "background": "color.border",
+      "min": 3,
+      "use": "Warning: the fill of a progress bar on its track"
+    },
+    {
+      "foreground": "color.danger",
+      "background": "color.border",
+      "min": 3,
+      "use": "Danger: the fill of a progress bar on its track"
+    },
+    {
+      "foreground": "color.text",
+      "background": "color.border",
+      "min": 3,
+      "use": "Neutral: the fill of a progress bar on its track"
+    },
+    {
       "foreground": "color.tip-text",
       "background": "color.tip-tint",
       "min": 4.5,
