@@ -719,7 +719,7 @@ function edgesInPage(
     if (!element) continue
     const style = getComputedStyle(element, target.pseudo)
     const loses = `${id}: ${part} loses its ${edge} in forced colors: `
-    if (edge === 'border-block-end' || edge === 'border-inline-start') {
+    if (edge !== 'border' && edge !== 'outline') {
       // a line on one side: that side's border
       if (!line(style, edge, element))
         failures.push({
