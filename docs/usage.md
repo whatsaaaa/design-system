@@ -119,7 +119,7 @@ Rules:
 - **Secondary text is for the page, a panel and the raised color.** On a tint, body text and a description take `--ws-color-text`, such as the description of a checked card on `--ws-color-tag-bg`. A tag's word and a status label keep their `-text` token.
 - **Faint is never body text.** `--ws-color-text-faint` is 3:1.
 - **Status text uses the `-text` token**, not the status color. On the light theme the two differ.
-- **A status fill on a track uses the `-fill` token**, not the status color: success `--ws-color-tip-fill`, info `--ws-color-note-fill`, warning `--ws-color-warning-fill`, danger `--ws-color-danger` and neutral `--ws-color-text`, each at 3:1 or more on the border color, the track of a slider or a progress bar, in both themes. On light the tip, note and warning colors are under 3:1 there, and in both themes the tip color is the interactive color, so a bar that turns from primary to success would not change.
+- **A status fill on a track uses the `-fill` token**, not the status color: success `--ws-color-tip-fill`, info `--ws-color-note-fill`, warning `--ws-color-warning-fill`, danger `--ws-color-danger` and neutral `--ws-color-text`, each at 3:1 or more on the border color, the track of a slider or a progress bar, in both themes. On light the note and warning colors are under 3:1 there, and in both themes the tip color is the interactive color, so a bar that turns from primary to success would not change.
 - **A status is never color alone.** Give it a label, an icon or a word.
 - **Code blocks are dark in both themes.** Use `--ws-code-*` and `--ws-syntax-*` for them, not the roles.
 - **No placeholders in fields.** Put the hint under the field.
