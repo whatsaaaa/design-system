@@ -304,7 +304,7 @@
     min-width: 10rem;
   }
 
-  & kbd {
+  & kbd:where(:not(.ws-kbd)) {
     display: inline-grid;
     place-items: center;
     min-width: 1.5em;
