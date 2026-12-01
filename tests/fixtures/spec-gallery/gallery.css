@@ -2137,6 +2137,7 @@ svg {
 /* the key cap, as .ws-kbd draws it */
 
 .kbd {
+  box-sizing: border-box;
   display: inline-grid;
   place-items: center;
   min-width: 1.125rem;

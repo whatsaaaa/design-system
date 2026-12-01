@@ -136,6 +136,18 @@ test("the system's key cap meets the key cap spec", async () => {
   expect(checks).toBeGreaterThan(50)
 })
 
+test('keys pressed together in prose are a cap each, side by side, in no cap of their own', async () => {
+  // as the key cap spec writes them: a cap each, inside one kbd around them all
+  await page.goto(`${ORIGIN}/keys.html`)
+  const together = page.locator('.ws-prose kbd:has(.ws-kbd)')
+  expect(await together.evaluate((element) => getComputedStyle(element).borderStyle)).toBe('none')
+  const [ctrl, k] = await together
+    .locator('.ws-kbd')
+    .evaluateAll((caps) => caps.map((cap) => cap.getBoundingClientRect().toJSON() as DOMRect))
+  expect(k!.top).toBe(ctrl!.top)
+  expect(k!.left).toBeGreaterThan(ctrl!.right)
+})
+
 test('a gallery on a screen of two device pixels to a CSS pixel passes', async ({ browser }) => {
   // the images of the forced-colors check in device pixels would be cut to their top-left quarter,
   // without the bar along the current tab's foot

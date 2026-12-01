@@ -304,7 +304,11 @@
     min-width: 10rem;
   }
 
-  & kbd:where(:not(.ws-kbd)) {
+  /*
+   * A key, drawn as a cap. A kbd around keys pressed together is no cap itself: each key in it
+   * is. A browser without :has() draws it as a cap.
+   */
+  & kbd:where(:not(.ws-kbd, :where(:has(kbd)))) {
     display: inline-grid;
     place-items: center;
     min-width: 1.5em;
