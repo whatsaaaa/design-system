@@ -1,0 +1,449 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "alert",
+  "title": "Alert",
+  "status": "draft",
+  "summary": "A message about the page in the color of its status: the system's callout, `.ws-callout`, as a component, a tint with a bar of its color at its start, an icon and a title, or a plain message in an edge.",
+  "use": [
+    "A message the reader needs while on the page, about the page or what they did on it: Payment failed, The export runs at night.",
+    "A message that stays until it no longer holds, or until the reader dismisses it."
+  ],
+  "notFor": [
+    "A message about one field: that is the field's error, under it.",
+    "A message that needs an answer before the reader goes on: that is a modal.",
+    "A short status next to what it describes: that is a badge.",
+    "A note in the prose of a document: that is a callout, `.ws-callout`, whose label names its kind.",
+    "A message that comes and goes by itself after an action: that is a toast, which the system does not specify yet."
+  ],
+  "parts": {
+    "root": "The box: the tint of its kind with the bar at its start, or the edge of the outlined one, and the room around what it says.",
+    "icon": "The icon before the title: each status kind's own, which says its kind without its color, or one the message chooses for a neutral or outlined alert.",
+    "title": "What happened, or what to know, in a few words, in the mono label face.",
+    "description": "A sentence or two under the title, or the whole message where there is no title.",
+    "actions": "Buttons for what to do about it, after the description, drawn as the button spec says.",
+    "close": "The button that dismisses it, at the end: a square ghost button with an icon, as a modal's."
+  },
+  "variants": {
+    "success": "Something that went well: Payment received. On the tint of a tip, a callout's tip.",
+    "info": "Something to know: The export runs at night. On the tint of a note, a callout's note.",
+    "warning": "Something that needs attention soon: Your card expires this month.",
+    "danger": "Something that failed, or cannot be undone: The payment failed.",
+    "neutral": "A message with no status, on the raised color.",
+    "outline": "A message with no status, in an edge on the page, where a tint would be loud, such as among cards."
+  },
+  "sizes": {
+    "md": "Every alert: as wide as the column it stands in."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "Always: an alert is not interactive. Its actions and its close button are buttons, with a button's states."
+  },
+  "icons": {
+    "success": "circle-check",
+    "info": "info",
+    "warning": "triangle-alert",
+    "danger": "octagon-alert",
+    "close": "x"
+  },
+  "stateTable": [
+    {
+      "variant": "success",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "token": "status.success.bg.rest"
+    },
+    {
+      "variant": "success",
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-color",
+      "token": "status.success.border.rest"
+    },
+    {
+      "variant": "info",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "token": "status.info.bg.rest"
+    },
+    {
+      "variant": "info",
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-color",
+      "token": "status.info.border.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "token": "status.warning.bg.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-color",
+      "token": "status.warning.border.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "token": "status.danger.bg.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-color",
+      "token": "status.danger.border.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "token": "status.neutral.bg.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-color",
+      "token": "status.neutral.border.rest"
+    },
+    {
+      "variant": ["success", "info", "warning", "danger", "neutral"],
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-width",
+      "token": "border-width.thick"
+    },
+    {
+      "variant": ["success", "info", "warning", "danger", "neutral"],
+      "state": "rest",
+      "part": "root",
+      "property": "border-start-start-radius",
+      "value": "0px"
+    },
+    {
+      "variant": ["success", "info", "warning", "danger", "neutral"],
+      "state": "rest",
+      "part": "root",
+      "property": "border-end-start-radius",
+      "value": "0px"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "value": "transparent"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "root",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "root",
+      "property": "border-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "root",
+      "property": "border-color",
+      "token": "color.border"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "root",
+      "property": "border-start-start-radius",
+      "token": "radius.lg"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "root",
+      "property": "border-end-start-radius",
+      "token": "radius.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-inline-start-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-start-end-radius",
+      "token": "radius.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-end-end-radius",
+      "token": "radius.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "padding-block",
+      "token": "space.14"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "padding-inline",
+      "token": "space.16"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "column-gap",
+      "token": "space.8"
+    },
+    {
+      "variant": "success",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "status.success.text.rest"
+    },
+    {
+      "variant": "info",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "status.info.text.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "status.warning.text.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "status.danger.text.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "status.neutral.text.rest"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "font-family",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "font-size",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "font-weight",
+      "token": "font.weight.semibold"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "line-height",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "font-family",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "description",
+      "property": "line-height",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "success",
+      "state": "rest",
+      "part": "icon",
+      "property": "color",
+      "token": "status.success.text.rest"
+    },
+    {
+      "variant": "info",
+      "state": "rest",
+      "part": "icon",
+      "property": "color",
+      "token": "status.info.text.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "rest",
+      "part": "icon",
+      "property": "color",
+      "token": "status.warning.text.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "rest",
+      "part": "icon",
+      "property": "color",
+      "token": "status.danger.text.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "rest",
+      "part": "icon",
+      "property": "color",
+      "token": "status.neutral.text.rest"
+    },
+    {
+      "variant": "outline",
+      "state": "rest",
+      "part": "icon",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "width",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "icon",
+      "property": "height",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "close",
+      "property": "width",
+      "token": "control.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "close",
+      "property": "height",
+      "token": "control.height.sm"
+    }
+  ],
+  "keyboard": [],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/",
+    "rules": [
+      "An alert that is there when the page loads is part of the page, with no role: assistive technology reads it where it stands. One that appears after the page has loaded, such as after a form is sent, has the role `alert` for danger and warning, or `status` for the others, so it is read out without taking the focus.",
+      "Its kind is in its words, never in its color alone: the title says what happened. The icon repeats the kind and is hidden from assistive technology; where the words do not say the kind, text hidden on screen before the title does: Warning.",
+      "It takes no focus itself. Its actions and its close button are buttons, each a stop of the Tab key.",
+      "The close button has an accessible name, Dismiss, and its icon is hidden from assistive technology. Once the alert is dismissed, the focus moves to what came after it."
+    ]
+  },
+  "forcedColors": [
+    "A tint is a background, which forced colors take away. The bar of a tinted alert is a real border at its inline start, and the edge of the outlined one a real border on every side: forced colors keep both in the system's colors, so the alert stays apart from the page.",
+    "Its kind stays without its color: each status kind draws an icon of its own, and its title says it. The icon takes the system's text color, `CanvasText`: an SVG keeps a color it is given in forced colors, so an icon given its kind's color needs `CanvasText` set there, and one drawn as a mask its background, where every background is the page's.",
+    "The close button keeps its focus ring, an outline."
+  ],
+  "motion": [
+    "Nothing moves while it stands. An alert that appears or is dismissed may fade in `motion.duration.base`, only with `prefers-reduced-motion: no-preference`: with less motion it comes and goes at once."
+  ],
+  "content": [
+    "The title says what happened, or what to know, in a few words in sentence case, without a period: Payment failed, Your card expires soon.",
+    "The description says what it means and what to do, in a sentence or two: Check the card's number and try again.",
+    "An action says what it does: Update card, not OK. One or two at most.",
+    "Choose the kind by what the message means, never for its color: danger for what failed, warning for what needs attention soon, success for what went well, info for what to know, and neutral or outline for a message with no status."
+  ],
+  "notes": [
+    "It is the callout, `.ws-callout`, as a component: the same tints, bars and label colors, from the status group of the component tier, which `.ws-callout` reads too. A callout's note is the info kind and its tip the success kind. The callout is the prose's, with an uppercase label that names its kind; an alert's title says what happened.",
+    "The kinds are those of the badge: a tint in each status color, the neutral one on the raised color, and the outlined neutral one. An alert on a solid fill is left out: a solid fill in a status color is as loud as a primary button, and on Dawn's gold the page's color reads at 2.05:1. An outline in a status color is left out too.",
+    "There is no primary kind: in both themes the success kind is in the hue of the interactive color, so a primary alert would repeat it, and a message is not a control.",
+    "The warning's bar in the light theme is Dawn's gold, at 2.05:1 on the page and 1.92:1 on its tint, under the 3:1 of a graphic. It never carries the kind alone: the title and the icon are set in the text color in the light theme, as every status kind's are there, since the status hues miss 4.5:1 as text on Dawn, and the icon is the warning's own.",
+    "The neutral kind's bar is `color.text-secondary`: the faint color of a rule misses 3:1 on the raised color in the dark theme.",
+    "The corners at the bar's side are square, so the bar runs straight, and the other two are `radius.lg`, as the callout's are. The outlined alert's four corners are `radius.lg`, and its edge is `color.border`, as a card's, decorative: its words carry it.",
+    "Its icons are `size.icon`, 16 px, the icon of the system's text, and the callout's: Lucide's at that size. The callout draws its own four, a light bulb for a tip, which is advice, where an alert's success is a result.",
+    "An alert without a title has its description alone, and one without an icon starts with its title. A gallery shows each kind with every part, actions apart: they are buttons, held to the button spec."
+  ],
+  "gallery": [
+    "alert.success.rest",
+    "alert.info.rest",
+    "alert.warning.rest",
+    "alert.danger.rest",
+    "alert.neutral.rest",
+    "alert.outline.rest"
+  ]
+}

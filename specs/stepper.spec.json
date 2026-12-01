@@ -1,0 +1,304 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "stepper",
+  "title": "Stepper",
+  "status": "draft",
+  "summary": "The steps of a form of several pages, in a row above it: each a number in a circle before its title, the current one on the brand fill and a done one with a tick.",
+  "use": [
+    "Where the reader is in a form of a few pages, and how many are left: Contact, Tickets, Review.",
+    "A way back to a step already done, to change an answer."
+  ],
+  "notFor": [
+    "Views of one thing that the reader switches between in any order: that is tabs.",
+    "Where a page is in a site: that is the path above its title, or the navigation.",
+    "How much of a task that takes time is done: that is a progress bar."
+  ],
+  "parts": {
+    "root": "The steps: an ordered list, in a row that wraps.",
+    "item": "A step: its circle and its title, a button where the step can be gone to.",
+    "indicator": "The circle before the title, with the step's number, or a tick once the step is done.",
+    "icon": "The tick of a done step, in its circle.",
+    "title": "The step's name, in the mono label face."
+  },
+  "variants": {
+    "row": "The one look: the steps in a row, each a number in a circle before its title, with no line between them."
+  },
+  "sizes": {
+    "md": "Every stepper: a circle of `size.step`, 24 px, and a title in the label style, whatever the size of the form's fields."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "A step not reached yet, nor under the pointer or focused.",
+    "hover": "The pointer is on a step that can be gone to.",
+    "focus": "A step has the keyboard's focus, as `:focus-visible` says.",
+    "current": "The step the reader is on: `aria-current` is step.",
+    "done": "A step the reader has finished: a tick takes the place of its number."
+  },
+  "icons": {
+    "done": "check"
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "column-gap",
+      "token": "space.24"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "column-gap",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "width",
+      "token": "size.step"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "height",
+      "token": "size.step"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "background-color",
+      "value": "transparent"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "border-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "border-color",
+      "token": "color.field-border"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "border-radius",
+      "token": "radius.full"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "font-family",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "font-size",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "indicator",
+      "property": "font-weight",
+      "token": "font.weight.bold"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "font-family",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "font-size",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "title",
+      "property": "font-weight",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "indicator",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "title",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "item",
+      "property": "outline-offset",
+      "value": "3px"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "indicator",
+      "property": "background-color",
+      "token": "color.brand-fill"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "indicator",
+      "property": "border-color",
+      "token": "color.brand-fill"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "indicator",
+      "property": "color",
+      "token": "color.on-brand"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "title",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "title",
+      "property": "font-weight",
+      "token": "font.weight.semibold"
+    },
+    {
+      "variant": "*",
+      "state": "done",
+      "part": "indicator",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "done",
+      "part": "icon",
+      "property": "width",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "done",
+      "part": "icon",
+      "property": "height",
+      "token": "size.icon"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to each step that can be gone to: a done step, or every step where the steps can be taken in any order. A step that cannot be gone to yet is not a stop."
+    },
+    {
+      "keys": ["Enter", "Space"],
+      "effect": "Goes to the step with the focus."
+    }
+  ],
+  "aria": {
+    "pattern": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-ol-element",
+    "rules": [
+      "The steps are an ordered list, `ol`, in a `nav` named for what they are the steps of by `aria-label`: Registration steps.",
+      "The current step has `aria-current` step, and is marked by more than its color: its title is semibold.",
+      "A done step says so in its name, with text hidden on screen after its title: Contact, done. The tick is hidden from assistive technology.",
+      "A step that can be gone to is a button, or a link to its page. A step that cannot is text, never a disabled button."
+    ]
+  },
+  "forcedColors": [
+    "The circle's edge is a real border, which forced colors keep in the system's colors.",
+    "The current step's circle takes the system's colors of a selection, its fill and edge in `Highlight` and its number in `HighlightText`, kept as they are with `forced-color-adjust: none`: forced colors would paint the brand fill in the page's color, and the current step would look like the others. Its title stays semibold.",
+    "A done step's tick takes the color of its text, `CanvasText`, or `ButtonText` in a button: an icon drawn as an SVG in `currentcolor` does so by itself, and one drawn as a mask needs its background set in forced colors.",
+    "The focus ring is an outline, which forced colors keep."
+  ],
+  "motion": ["Nothing moves: a step's circle and title change at once when the reader moves on."],
+  "content": [
+    "Each title names its step in a word or two in sentence case: Contact, Tickets, Review.",
+    "The number is the step's place, from 1. A done step's tick takes its place.",
+    "A few steps, each a page of the form. Steps that do not fit a phone's width wrap to a second row; more than five is a form to split."
+  ],
+  "notes": [
+    "The current step takes the brand color, as the system marks where you are: its number in `color.on-brand` on `color.brand-fill`, as the mode of the status line, so its circle reads at 3:1 or more on the page. Not the interactive color: the current step is where the reader is, not something to press.",
+    "A done step is the state `done`, which the closed list gained with it: `checked` is a choice the reader makes, and `selected` an item chosen in a list, which a reader of a stepper's spec would not look for.",
+    "One size: the circle is `size.step`, the system's one measure for a step's number, and the tick in it `size.icon`. A stepper stands above a form, at one size whatever the size of its fields.",
+    "No line joins the steps: they stand in a row with `space.24` between them, which wraps on a narrow screen. A line between the steps, steps in a column and a description under a title keep working in an implementation but are not specified.",
+    "An example's steps are its own: the step the helper measures is the first, so a gallery's current example makes its first step the current one, its done example its first step done and its second the current one, and its other examples have no step current yet."
+  ],
+  "gallery": [
+    "stepper.row.rest",
+    "stepper.row.hover",
+    "stepper.row.focus",
+    "stepper.row.current",
+    "stepper.row.done"
+  ]
+}

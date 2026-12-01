@@ -2,6 +2,8 @@
  * A callout: a bar in the status color, a label with an icon, then text.
  * The status is never carried by color alone. On the light theme the label and icon take the
  * text color, because the status hues miss AA as text there, and the hue stays on the bar.
+ * Its colors are the status group of the component tier, which the alert's spec reads too: a
+ * note is its info kind and a tip its success kind.
  *
  *   <aside class="ws-callout ws-callout--warning">
  *     <p class="ws-callout__title">Warning</p>
@@ -9,9 +11,9 @@
  *   </aside>
  */
 .ws-callout {
-  --ws-callout-tone: var(--ws-color-note);
-  --ws-callout-label: var(--ws-color-note-text);
-  --ws-callout-tint: var(--ws-color-note-tint);
+  --ws-callout-tone: var(--ws-status-info-border-rest);
+  --ws-callout-label: var(--ws-status-info-text-rest);
+  --ws-callout-tint: var(--ws-status-info-bg-rest);
   --ws-callout-icon: var(--ws-icon-note);
 
   margin: var(--ws-space-20) 0 0;
@@ -23,23 +25,23 @@
 }
 
 .ws-callout--tip {
-  --ws-callout-tone: var(--ws-color-tip);
-  --ws-callout-label: var(--ws-color-tip-text);
-  --ws-callout-tint: var(--ws-color-tip-tint);
+  --ws-callout-tone: var(--ws-status-success-border-rest);
+  --ws-callout-label: var(--ws-status-success-text-rest);
+  --ws-callout-tint: var(--ws-status-success-bg-rest);
   --ws-callout-icon: var(--ws-icon-tip);
 }
 
 .ws-callout--warning {
-  --ws-callout-tone: var(--ws-color-warning);
-  --ws-callout-label: var(--ws-color-warning-text);
-  --ws-callout-tint: var(--ws-color-warning-tint);
+  --ws-callout-tone: var(--ws-status-warning-border-rest);
+  --ws-callout-label: var(--ws-status-warning-text-rest);
+  --ws-callout-tint: var(--ws-status-warning-bg-rest);
   --ws-callout-icon: var(--ws-icon-warning);
 }
 
 .ws-callout--danger {
-  --ws-callout-tone: var(--ws-color-danger);
-  --ws-callout-label: var(--ws-color-danger-text);
-  --ws-callout-tint: var(--ws-color-danger-tint);
+  --ws-callout-tone: var(--ws-status-danger-border-rest);
+  --ws-callout-label: var(--ws-status-danger-text-rest);
+  --ws-callout-tint: var(--ws-status-danger-bg-rest);
   --ws-callout-icon: var(--ws-icon-danger);
 }
 

@@ -86,6 +86,12 @@
       "use": "The required mark of a field on a panel"
     },
     {
+      "foreground": "color.brand-fill",
+      "background": "color.bg",
+      "min": 3,
+      "use": "The circle of the current step"
+    },
+    {
       "foreground": "color.on-brand",
       "background": "color.brand-fill",
       "min": 4.5,
@@ -157,6 +163,24 @@
       }
     },
     { "foreground": "color.danger", "background": "color.bg", "min": 3, "use": "Danger: bar" },
+    {
+      "foreground": "status.warning.border.rest",
+      "background": "color.bg",
+      "min": 3,
+      "use": "The bar of a warning callout or alert",
+      "below": {
+        "light": "Dawn gold cannot reach 3:1 on a light page. The bar never carries the kind alone: the callout's label, the alert's title and the icon are set in the text color, and the icon is the warning's own."
+      }
+    },
+    {
+      "foreground": "status.warning.border.rest",
+      "background": "status.warning.bg.rest",
+      "min": 3,
+      "use": "The bar of a warning callout or alert, on its tint",
+      "below": {
+        "light": "Dawn gold cannot reach 3:1 on its own tint either. The bar never carries the kind alone: the callout's label, the alert's title and the icon are set in the text color, and the icon is the warning's own."
+      }
+    },
     {
       "foreground": "color.danger",
       "background": "color.surface",

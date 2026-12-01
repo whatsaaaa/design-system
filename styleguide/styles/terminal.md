@@ -101,15 +101,15 @@ The key hints are declared on the controls they press, with `data-ws-key`, and t
 
 ## Small pieces
 
-| Class                                           | What it is                                        |
-| ----------------------------------------------- | ------------------------------------------------- |
-| `ws-kbd`                                        | A key cap                                         |
-| `ws-tag`                                        | A tag on a tint of the interactive color          |
-| `ws-tag`, with `--outline`                      | An outlined tag, for a plain list such as a stack |
-| `ws-state`, with `--active` or `--experimental` | A state as a dot with its word                    |
-| `ws-arrow`                                      | An arrow after a link that leaves the site        |
-| `ws-cursor`                                     | The block cursor                                  |
-| `ws-visually-hidden`                            | Text only assistive technology reads              |
+| Class                                           | What it is                                                  |
+| ----------------------------------------------- | ----------------------------------------------------------- |
+| `ws-kbd`                                        | A key cap, as the [key cap](/components/kbd) spec draws one |
+| `ws-tag`                                        | A tag on a tint of the interactive color                    |
+| `ws-tag`, with `--outline`                      | An outlined tag, for a plain list such as a stack           |
+| `ws-state`, with `--active` or `--experimental` | A state as a dot with its word                              |
+| `ws-arrow`                                      | An arrow after a link that leaves the site                  |
+| `ws-cursor`                                     | The block cursor                                            |
+| `ws-visually-hidden`                            | Text only assistive technology reads                        |
 
 ## In the docs theme
 

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { type Page, expect, test } from '@playwright/test'
 import {
   type Failure,
@@ -42,18 +43,21 @@ test.afterEach(() => page.context().close())
 
 test('the specs it checks are the published ones', () => {
   expect(specNames()).toEqual([
+    'alert',
     'badge',
     'button',
     'card',
     'checkbox',
     'checkbox-group',
     'input',
+    'kbd',
     'modal',
     'number-field',
     'radio-group',
     'select',
     'select-menu',
     'slider',
+    'stepper',
     'switch',
     'table',
     'tabs',
@@ -66,18 +70,21 @@ test('the specs it checks are the published ones', () => {
 
 /** How many values each spec's gallery has compared at least, in both themes. */
 const leastChecks: Record<string, number> = {
+  alert: 300,
   badge: 400,
   button: 800,
   card: 60,
   checkbox: 300,
   'checkbox-group': 500,
   input: 300,
+  kbd: 25,
   modal: 50,
   'number-field': 850,
   'radio-group': 300,
   select: 1100,
   'select-menu': 1100,
   slider: 150,
+  stepper: 175,
   switch: 450,
   table: 350,
   tabs: 200,
@@ -121,6 +128,35 @@ test("the system's segmented control meets the toggle group spec at md, but for 
     [],
   )
   expect(checks).toBeGreaterThan(80)
+})
+
+test("the system's key cap meets the key cap spec", async () => {
+  await page.goto(`${ORIGIN}/keys.html`)
+  await expectSpec(page, 'kbd')
+  const { checks } = await checkSpec(page, 'kbd')
+  expect(checks).toBeGreaterThan(50)
+})
+
+test("the system's key cap is the key cap spec's size with terminal.css alone", async () => {
+  // a page that takes the key caps from terminal.css, without base.css and its border box: the
+  // spec's height and least width, 1.125rem, are of the border box, edge included, so a cap of
+  // one character is 18 px square
+  await page.setContent('<p>Press <kbd class="ws-kbd">t</kbd> to switch the theme.</p>')
+  for (const sheet of ['tokens.css', 'css/terminal.css'])
+    await page.addStyleTag({ path: fileURLToPath(new URL(`../../dist/${sheet}`, import.meta.url)) })
+  expect(await page.locator('.ws-kbd').boundingBox()).toMatchObject({ width: 18, height: 18 })
+})
+
+test('keys pressed together in prose are a cap each, side by side, in no cap of their own', async () => {
+  // as the key cap spec writes them: a cap each, inside one kbd around them all
+  await page.goto(`${ORIGIN}/keys.html`)
+  const together = page.locator('.ws-prose kbd:has(.ws-kbd)')
+  expect(await together.evaluate((element) => getComputedStyle(element).borderStyle)).toBe('none')
+  const [ctrl, k] = await together
+    .locator('.ws-kbd')
+    .evaluateAll((caps) => caps.map((cap) => cap.getBoundingClientRect().toJSON() as DOMRect))
+  expect(k!.top).toBe(ctrl!.top)
+  expect(k!.left).toBeGreaterThan(ctrl!.right)
 })
 
 test('a gallery on a screen of two device pixels to a CSS pixel passes', async ({ browser }) => {
@@ -681,6 +717,102 @@ test('a disabled switch that is on, with the thumb of one that is off, fails', a
   expect(failures[0]!.message).toMatch(
     /^switch\.list\.disabled: thumb background-color is rgb\(.+\), and choice\.indicator\.icon\.disabled/,
   )
+})
+
+test("an alert's bar that forced colors take away fails", async () => {
+  // the bar as a fill along the alert's start, which forced colors paint in the page's color, in
+  // place of the spec's border at its inline start
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .alert:not([data-variant='outline']) { border-inline-start-style: none !important; }
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'alert')
+  const tinted = ['success', 'info', 'warning', 'danger', 'neutral'].map(
+    (kind) => `alert.${kind}.rest`,
+  )
+  expect(where(failures)).toEqual(
+    ['dark', 'light'].flatMap((theme) => tinted.map((id) => ['forced-colors', theme, id])),
+  )
+  expect(failures[0]!.message).toMatch(
+    /^alert\.success\.rest: root loses its border-inline-start in forced colors: border-inline-start 0px none /,
+  )
+})
+
+test('a current step that looks the same as one at rest in forced colors fails', async () => {
+  // the brand fill left to the system's colors, which paint it as the page, and the title's
+  // weight kept as at rest: only the number is left, the same as every step's
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .stepper__item[aria-current='step'] [data-slot='indicator'] {
+        forced-color-adjust: auto !important;
+        border-color: var(--ws-color-brand-fill) !important;
+        background-color: var(--ws-color-brand-fill) !important;
+        color: var(--ws-color-on-brand) !important;
+      }
+      .stepper__item[aria-current='step'] [data-slot='title'] {
+        font-weight: var(--ws-text-label-font-weight) !important;
+      }
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'stepper')
+  expect(where(failures)).toEqual([
+    ['forced-colors', 'dark', 'stepper.row.current'],
+    ['forced-colors', 'light', 'stepper.row.current'],
+  ])
+  expect(failures[0]!.message).toBe(
+    'stepper.row.current looks the same as stepper.row.rest in forced colors: indicator, title',
+  )
+})
+
+test('a key cap in a sans face in capitals, with a ring for its edge, fails', async () => {
+  // a key cap as a component library draws one by default: a medium sans face in capitals, and
+  // its edge an inset ring, a shadow, which forced colors drop
+  await page.addStyleTag({
+    content: `.kbd {
+      border: 0;
+      box-shadow: inset 0 0 0 1px var(--ws-color-border-strong);
+      font-family: var(--ws-font-family-sans);
+      font-weight: var(--ws-font-weight-medium);
+      text-transform: uppercase;
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'kbd')
+  const messages = failures.map(({ message }) => message.replace(/( is | in forced colors).*/, ''))
+  expect(new Set(messages)).toEqual(
+    new Set([
+      'kbd.outline.rest: root border-style',
+      'kbd.outline.rest: root border-width',
+      'kbd.outline.rest: root border-color',
+      'kbd.outline.rest: root box-shadow',
+      'kbd.outline.rest: root font-family',
+      'kbd.outline.rest: root font-weight',
+      'kbd.outline.rest: root text-transform',
+      'kbd.outline.rest: root loses its border',
+    ]),
+  )
+})
+
+test('a key cap and an alert that keep a ring beside their edge fail', async () => {
+  // a component library's ring left on where the system's edge was added to it: a second edge
+  await page.addStyleTag({
+    content: `.kbd, .alert { box-shadow: inset 0 0 0 1px var(--ws-color-border-strong); }`,
+  })
+  const ids = {
+    kbd: ['kbd.outline.rest'],
+    alert: ['success', 'info', 'warning', 'danger', 'neutral', 'outline'].map(
+      (kind) => `alert.${kind}.rest`,
+    ),
+  }
+  for (const [name, shown] of Object.entries(ids)) {
+    const { failures } = await checkSpec(page, name)
+    expect(where(failures)).toEqual(
+      ['dark', 'light'].flatMap((theme) => shown.map((id) => ['tokens', theme, id])),
+    )
+    expect(new Set(failures.map(({ message }) => message.replace(/ is .*/, '')))).toEqual(
+      new Set(shown.map((id) => `${id}: root box-shadow`)),
+    )
+  }
 })
 
 test('a selected row that looks the same as the one at rest in forced colors fails', async () => {

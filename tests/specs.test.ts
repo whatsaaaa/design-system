@@ -330,18 +330,21 @@ describe('the component pages', () => {
 describe('the specs and the component tier', () => {
   it('has a spec for each component it ships', () => {
     expect(all.map((spec) => spec.component)).toEqual([
+      'alert',
       'badge',
       'button',
       'card',
       'checkbox',
       'checkbox-group',
       'input',
+      'kbd',
       'modal',
       'number-field',
       'radio-group',
       'select',
       'select-menu',
       'slider',
+      'stepper',
       'switch',
       'table',
       'tabs',
