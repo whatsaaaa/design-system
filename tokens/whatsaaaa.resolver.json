@@ -34,6 +34,9 @@
           "$ref": "components/range.tokens.json"
         },
         {
+          "$ref": "components/status.tokens.json"
+        },
+        {
           "$ref": "components/table.tokens.json"
         },
         {

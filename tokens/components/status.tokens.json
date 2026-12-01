@@ -1,0 +1,40 @@
+{
+  "status": {
+    "$description": "A message about the page in a status color: the system's callout, `.ws-callout`, and every implementation's alert, and later a banner and a toast. Each kind is a tint of its color, a bar at its start in the color itself and a label in the color of its text. A tip of the callout is the success kind, and a note the info kind.",
+    "success": {
+      "$type": "color",
+      "$description": "Something went well, or a tip: on the tint of a tip.",
+      "bg": { "rest": { "$value": "{color.tip-tint}" } },
+      "text": { "rest": { "$value": "{color.tip-text}" } },
+      "border": { "rest": { "$value": "{color.tip}" } }
+    },
+    "info": {
+      "$type": "color",
+      "$description": "Something to know, or a note: on the tint of a note.",
+      "bg": { "rest": { "$value": "{color.note-tint}" } },
+      "text": { "rest": { "$value": "{color.note-text}" } },
+      "border": { "rest": { "$value": "{color.note}" } }
+    },
+    "warning": {
+      "$type": "color",
+      "$description": "Something that needs attention soon: on the tint of a warning. Its bar misses 3:1 on the light page, so its label and icon carry it.",
+      "bg": { "rest": { "$value": "{color.warning-tint}" } },
+      "text": { "rest": { "$value": "{color.warning-text}" } },
+      "border": { "rest": { "$value": "{color.warning}" } }
+    },
+    "danger": {
+      "$type": "color",
+      "$description": "Something that failed, or cannot be undone: on the tint of danger.",
+      "bg": { "rest": { "$value": "{color.danger-tint}" } },
+      "text": { "rest": { "$value": "{color.danger-text}" } },
+      "border": { "rest": { "$value": "{color.danger}" } }
+    },
+    "neutral": {
+      "$type": "color",
+      "$description": "A message with no status: on the raised color, its bar in the secondary text color.",
+      "bg": { "rest": { "$value": "{color.raised}" } },
+      "text": { "rest": { "$value": "{color.text}" } },
+      "border": { "rest": { "$value": "{color.text-secondary}" } }
+    }
+  }
+}

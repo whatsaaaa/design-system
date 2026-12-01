@@ -8,9 +8,10 @@
  * - tokens: each property of each part of each example is the token's value, resolved next to
  *   the part, so a part of the page held in the other theme is measured in it;
  * - forced colors: each part with an edge keeps a border or an outline, each part with a line on
- *   one side, such as a separator's block-end border, keeps a border on that side, each icon its
- *   spec gives a system color is drawn in one where it is an SVG, and a checked, indeterminate,
- *   current, selected or pressed example still looks unlike the example of its kind at rest.
+ *   one side, such as a separator's block-end border or an alert's bar at its inline start, keeps
+ *   a border on that side, each icon its spec gives a system color is drawn in one where it is an
+ *   SVG, and a checked, indeterminate, current, done, selected or pressed example still looks
+ *   unlike the example of its kind at rest.
  *
  * A state a pointer or the keyboard causes is forced as the gallery contract says, with
  * `data-demo`, never with the pointer: the helper adds `data-demo="hover"` to the example of a
@@ -71,17 +72,19 @@ interface SpecReport {
 const demoStates = ['hover', 'active', 'focus']
 
 /** The states that the forced-colors check compares with rest. */
-const markedStates = ['checked', 'indeterminate', 'current', 'selected', 'pressed']
+const markedStates = ['checked', 'indeterminate', 'current', 'done', 'selected', 'pressed']
 
 /**
  * The icons each spec's `forcedColors` gives a system color, by its component: "The error icon
  * takes the system's text color" of the input, "The icons take the system's text color" of a
  * select, a step button's icon in "the system's color of a button's text", a checked box's tick in
- * the mark's `HighlightText` and a toggle's icon in a button's text color or `HighlightText`. The
+ * the mark's `HighlightText`, a toggle's icon in a button's text color or `HighlightText`, an
+ * alert's icon in the system's text color and a done step's tick in the color of its text. The
  * forced-colors check holds these alone, so an icon a spec says nothing of there, such as a tab's
  * or a checkbox's error icon, keeps the color it has.
  */
 const systemColorIcons: Record<string, string[]> = {
+  alert: ['icon'],
   badge: ['leading-icon', 'trailing-icon'],
   button: ['leading-icon', 'trailing-icon'],
   checkbox: ['icon'],
@@ -90,6 +93,7 @@ const systemColorIcons: Record<string, string[]> = {
   'number-field': ['decrement-icon', 'increment-icon', 'error-icon'],
   select: ['leading-icon', 'trailing-icon'],
   'select-menu': ['leading-icon', 'trailing-icon', 'search-icon'],
+  stepper: ['icon'],
   textarea: ['error-icon'],
   'toggle-group': ['leading-icon'],
 }
@@ -280,17 +284,22 @@ function tokenFailure(id: string, { part, property, row }: Expectation, result: 
 }
 
 /**
- * An edge a part has by the spec: a border on every side, an outline, or the border of its block
- * end, the line of a separator. The block end is the one side the spec format gives a line of its
- * own: a side the schema adds later is added here in the same change.
+ * An edge a part has by the spec: a border on every side, an outline, the border of its block end,
+ * the line of a separator, or the border of its inline start, the bar of an alert. These are the
+ * sides the spec format gives a line of their own: a side the schema adds later is added here in
+ * the same change.
  */
-type Edge = 'border' | 'outline' | 'border-block-end'
+type Edge = 'border' | 'outline' | OneSide
+
+/** A side the spec format gives a line of its own. */
+type OneSide = 'border-block-end' | 'border-inline-start'
+const oneSides: OneSide[] = ['border-block-end', 'border-inline-start']
 
 /**
  * The edges an example's parts have by the spec: a border where its width is more than none, an
- * outline where the outline's is, and a border on the block end where that side's is, read from
- * the values just measured. A focus ring is the outline, and a line on one side stays its own edge
- * beside it.
+ * outline where the outline's is, and a border on the block end or the inline start where that
+ * side's is, read from the values just measured. A focus ring is the outline, and a line on one
+ * side stays its own edge beside it.
  */
 function edgesOf(expected: Expectation[], results: Measured[]): { part: string; edge: Edge }[] {
   // of the rows of a property, the one that holds where the example is
@@ -313,14 +322,14 @@ function edgesOf(expected: Expectation[], results: Measured[]): { part: string; 
     if (has(part, 'outline')) edges.push('outline')
     else if (has(part, 'border')) edges.push('border')
     // a border on every side covers each side, so a part with one has no side of its own to check
-    if (!has(part, 'border') && has(part, 'border-block-end')) edges.push('border-block-end')
+    if (!has(part, 'border')) edges.push(...oneSides.filter((side) => has(part, side)))
     return edges.map((edge) => ({ part, edge }))
   })
 }
 
 /**
- * In forced colors, each checked, indeterminate, current, selected or pressed example still looks
- * unlike the example of its kind and size at rest: an image of at least one part its state changes
+ * In forced colors, each checked, indeterminate, current, done, selected or pressed example still
+ * looks unlike the example of its kind and size at rest: an image of at least one part its state changes
  * differs. Of a part at another size or place than at rest, such as the bar under another tab,
  * the closest elements around it in the two that are at one size and place are compared, such
  * as the row of tabs, and not the panel under it, which is another tab's at rest. Where the state
@@ -539,6 +548,7 @@ function measureInPage(examples: { id: string; measures: Measure[] }[]): Measure
     'color',
     'border-color',
     'border-block-end-color',
+    'border-inline-start-color',
     'outline-color',
   ]
   const probe = document.createElement('ws-spec-probe')
@@ -665,7 +675,8 @@ function measureInPage(examples: { id: string; measures: Measure[] }[]): Measure
 /**
  * In forced colors, each part with an edge by the spec draws one: a border on every side, or an
  * outline, in a color that is not the page's. A focus ring has to stay an outline, and a line on
- * one side, such as a separator's, a border on that side: an outline would draw a box.
+ * one side, such as a separator's or an alert's bar, a border on that side: an outline would draw
+ * a box.
  */
 function edgesInPage(
   edges: { id: string; element: number; part: string; target: Target; edge: Edge }[],
@@ -708,7 +719,7 @@ function edgesInPage(
     if (!element) continue
     const style = getComputedStyle(element, target.pseudo)
     const loses = `${id}: ${part} loses its ${edge} in forced colors: `
-    if (edge === 'border-block-end') {
+    if (edge === 'border-block-end' || edge === 'border-inline-start') {
       // a line on one side: that side's border
       if (!line(style, edge, element))
         failures.push({

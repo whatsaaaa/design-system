@@ -1,0 +1,156 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "kbd",
+  "title": "Key cap",
+  "status": "draft",
+  "summary": "A key of the keyboard, as text: the system's key cap, `.ws-kbd`, a mono character in the text color inside an edge of the strong border color.",
+  "use": [
+    "The key that presses a control, in a hint next to it: t, before theme in the status line.",
+    "A key in running text or in a list of shortcuts: press Esc to close."
+  ],
+  "notFor": [
+    "Code, a command or a value: that is inline code.",
+    "A short word that describes something: that is a badge.",
+    "The control a key presses: the key cap only says the key, and a hint that does something is a button around it."
+  ],
+  "parts": {
+    "root": "The cap: the edge, and the character or the short name of the key in it: t, Esc."
+  },
+  "variants": {
+    "outline": "The one look, `.ws-kbd`: a character in the mono face, in the text color, inside an edge of the strong border color."
+  },
+  "sizes": {
+    "md": "Every key cap, `.ws-kbd`: 18 px tall, its character at 11 px, in a hint or in a line of text."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "Always: a key cap is not interactive. A hint that presses a control is a button around it, with a button's states."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "height",
+      "value": "1.125rem"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "min-width",
+      "value": "1.125rem"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "padding-inline",
+      "token": "space.4"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "background-color",
+      "value": "transparent"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-color",
+      "token": "color.border-strong"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "border-radius",
+      "token": "radius.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "font-family",
+      "token": "font.family.mono"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "font-size",
+      "token": "font.size.11"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "font-weight",
+      "token": "font.weight.regular"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "line-height",
+      "value": "1"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "root",
+      "property": "text-transform",
+      "value": "none"
+    }
+  ],
+  "keyboard": [],
+  "aria": {
+    "pattern": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-kbd-element",
+    "rules": [
+      "A key cap is a `kbd` element with no role, and assistive technology reads its text where it stands. Name a key by its word where it has one, Esc or Enter, so it is read as a word.",
+      "A key drawn as a symbol, such as ⌘ or ⇧, has its name for assistive technology too, Command or Shift, in text hidden on screen beside it.",
+      "Keys pressed together are a cap each, inside one `kbd` around them all: Ctrl and K.",
+      "It takes no focus."
+    ]
+  },
+  "forcedColors": [
+    "The edge is a real border, which forced colors keep in the system's text color, so the cap keeps its shape.",
+    "The character takes the system's text color, as all text does."
+  ],
+  "motion": ["Nothing moves: a key cap has no state to change into."],
+  "content": [
+    "One key to a cap, by the character it types, in lower case as it is typed: t, k. A key that types nothing by its short name: Esc, Enter, Tab.",
+    "Keys pressed together are a cap each, side by side, in the order they are pressed."
+  ],
+  "notes": [
+    "It is `.ws-kbd` as a component: the spec is that class, and a browser test holds `.ws-kbd` to it, so the system's key cap and every implementation's draw alike.",
+    "One size: a key cap stands in a hint or a line of text at the size of 11 px, and does not grow with a control. A larger cap is left out until a page needs one.",
+    "Its height and its least width are 1.125rem, values the system has no measure for: square for one character, and wider for a short name, with `space.4` on each side.",
+    "Its edge is `color.border-strong`, the key cap's own role, decorative: the character carries the key, as a card's edge frames its content, so it is not held to 3:1.",
+    "Its text is regular and keeps its case. A cap on a fill, a cap in a color and a cap in the capitals of a keyboard's printed keys are left out."
+  ],
+  "gallery": ["kbd.outline.rest"]
+}

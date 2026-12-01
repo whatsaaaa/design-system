@@ -103,7 +103,7 @@ A table scrolls inside its own frame, so a wide one never widens the page. Heads
 
 ## Callouts
 
-A callout has a bar in the status color, a label and an icon. The status is never carried by color alone. On the light theme the label and icon take the text color and the hue stays on the bar.
+A callout has a bar in the status color, a label and an icon. The status is never carried by color alone. On the light theme the label and icon take the text color and the hue stays on the bar. Its colors are the status group of the component tier, which the [alert](/components/alert) reads too: a note is its info kind and a tip its success kind.
 
 ::: tip
 Use `hideAndClear` for data that only makes sense while the field shows.
