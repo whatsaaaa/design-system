@@ -1,0 +1,278 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "slideover",
+  "title": "Slideover",
+  "status": "draft",
+  "summary": "A window along a side of the screen, which waits for a longer task than a modal holds, or shows the whole of one item: the modal's window of the terminal frame, with its header bar, body and footer, over the page dimmed in its own color.",
+  "use": [
+    "A task the page waits for that is too long for a modal, such as editing a registration with all its fields.",
+    "The whole of one item from a list, read beside the list it came from: the details of one registration."
+  ],
+  "notFor": [
+    "A short task or a confirmation: that is a modal, centered over the page.",
+    "A form of many steps, or one the reader comes back to: that is a page of its own.",
+    "A few details or controls of one control: that is a popover, which leaves the page as it is.",
+    "A message that does not need an answer: that is an alert, or a toast."
+  ],
+  "parts": {
+    "overlay": "The page behind, dimmed in its own color.",
+    "content": "The window: a panel of the overlay, along the side of the screen it comes from, as tall as the screen less a margin.",
+    "header": "The window's bar: the title, its description and the close button, on the page color.",
+    "title": "The name of the task or the item, as a minor heading.",
+    "description": "A sentence under the title that says what the task is, or what the item is.",
+    "close": "The close button, at the end of the header: a square ghost button with an icon.",
+    "body": "What the task needs or the item holds: text, or the fields of a form. It scrolls when it is taller than the window.",
+    "footer": "The actions, at the end of the window."
+  },
+  "variants": {
+    "window": "The one look: a window of the terminal frame, along the end of the screen or its start."
+  },
+  "sizes": {
+    "md": "Every slideover: at most 32rem wide, and 2rem narrower than the screen."
+  },
+  "defaultSize": "md",
+  "states": {
+    "open": "It is shown: the window over the dimmed page, along its side, with the focus in it."
+  },
+  "icons": {
+    "close": "x"
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "overlay",
+      "property": "background-color",
+      "value": "color-mix(in srgb, var(--ws-color-bg) 80%, transparent)"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "background-color",
+      "token": "overlay.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-width",
+      "token": "overlay.border-width"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-color",
+      "token": "overlay.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-radius",
+      "token": "overlay.window.radius"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "max-width",
+      "value": "32rem"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "header",
+      "property": "background-color",
+      "token": "color.bg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "header",
+      "property": "min-height",
+      "token": "size.tab-bar"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "header",
+      "property": "padding-inline",
+      "token": "overlay.window.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "header",
+      "property": "border-block-end-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "header",
+      "property": "border-block-end-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "header",
+      "property": "border-block-end-color",
+      "token": "color.border"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "font-family",
+      "token": "text.h4"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "font-size",
+      "token": "text.h4"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "font-weight",
+      "token": "text.h4"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "close",
+      "property": "width",
+      "token": "control.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "close",
+      "property": "height",
+      "token": "control.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "body",
+      "property": "padding-inline",
+      "token": "overlay.window.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "body",
+      "property": "padding-block",
+      "token": "overlay.window.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "footer",
+      "property": "padding-inline",
+      "token": "overlay.window.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "footer",
+      "property": "padding-block",
+      "token": "space.12"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "footer",
+      "property": "column-gap",
+      "token": "space.12"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to the next or the previous control in the window, and from the last back to the first: the focus stays in the window while it is open."
+    },
+    {
+      "keys": ["Escape"],
+      "effect": "Closes the window, as its close button does."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "rules": [
+      "The window is a dialog with `aria-modal` true, as a modal's is. Its title is its accessible name, by `aria-labelledby`, and its description its description, by `aria-describedby`.",
+      "When it opens, the focus moves into it: to its first field, or to its close button where it only shows an item. When it closes, the focus goes back to the control that opened it.",
+      "The page behind is inert while it is open: neither the pointer nor assistive technology reaches it.",
+      "The close button has an accessible name, Close, and its icon is hidden from assistive technology."
+    ]
+  },
+  "forcedColors": [
+    "The window's edge is a real border, which forced colors keep, so the window stands apart from the page behind, which forced colors paint in the same color as the window.",
+    "The header's line under it is a border too. The close button keeps its focus ring, an outline, and its icon takes the system's text color."
+  ],
+  "motion": [
+    "The dimmed page fades in `motion.duration.slow`, with `motion.easing.out`, and fades out with `motion.easing.in`.",
+    "The window slides in from its side of the screen in `motion.duration.slow`, with `motion.easing.out`, and slides back out with `motion.easing.in`, only with `prefers-reduced-motion: no-preference`. With less motion it fades in and out where it stands."
+  ],
+  "content": [
+    "The title names the task, a verb and its object in sentence case, or the item: Edit registration, Jelena Petrović.",
+    "The description says what the task does, or what the item is: A registration for the conference in Novi Sad, paid on May 12.",
+    "The actions say what they do, the same verb as the title: Save, not OK. Cancel stands before the action that saves."
+  ],
+  "notes": [
+    "It is the modal's window along a side: the same rows, from `overlay.window`, the same header, body and footer, and the same keys and rules. A modal holds a short task in the middle of the page, a slideover a longer one at its side, beside what it came from.",
+    "It stands `space.16` in from the screen's edges, so its four corners are the window's, `overlay.window.radius`, and its edge is whole on every side, as a window of the terminal frame is. From the screen's compact width down it is the whole width of the screen less that margin.",
+    "It comes in from the end of the screen, the right in a left-to-right page, or from its start. The side is where it stands, not a kind: both draw alike. A sheet from the bottom of the screen is a drawer, which the system does not specify.",
+    "The width is a value, `32rem`, the modal's, until the system has a measure for windows. Its padding is `overlay.window.padding` from 64rem up, and `space.16` below it, as the modal's is; a gallery's test runs at a desktop width, so the state table holds the wide window.",
+    "A gallery draws the slideover open in place, its dimmed page as a box around the window inside the example, not over the whole page, so that a test finds it by the example's id."
+  ],
+  "gallery": ["slideover.window.open"]
+}

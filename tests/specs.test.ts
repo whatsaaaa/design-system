@@ -340,16 +340,20 @@ describe('the specs and the component tier', () => {
       'kbd',
       'modal',
       'number-field',
+      'popover',
       'radio-group',
       'select',
       'select-menu',
+      'slideover',
       'slider',
       'stepper',
       'switch',
       'table',
       'tabs',
       'textarea',
+      'toast',
       'toggle-group',
+      'tooltip',
     ])
   })
 

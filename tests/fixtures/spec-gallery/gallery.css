@@ -1,10 +1,11 @@
 /*
  * A gallery of plain HTML that meets the alert, badge, button, card, checkbox, checkbox group,
- * input, key cap, modal, number field, radio group, select, select menu, slider, stepper,
- * switch, table, tabs, text area and toggle group specs, as an implementation's would: every
- * value from a component token or a role, by name. A hover, the press of the pointer or the
- * focus is drawn by the pointer or the keyboard, or by data-demo on the example, as the gallery
- * contract says. An open list or modal is drawn in place.
+ * input, key cap, modal, number field, popover, radio group, select, select menu, slider,
+ * slideover, stepper, switch, table, tabs, text area, toast, toggle group and tooltip specs, as
+ * an implementation's would: every value from a component token or a role, by name. A hover,
+ * the press of the pointer or the focus is drawn by the pointer or the keyboard, or by data-demo
+ * on the example, as the gallery contract says. An open list, modal, popover, tooltip or
+ * slideover is drawn in place, and a toast in the page's flow.
  */
 body {
   margin: 0;
@@ -2161,4 +2162,219 @@ svg {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* the popover, open in place under its trigger: the surface in the overlay's edge */
+
+.popover-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  row-gap: var(--ws-space-8);
+}
+
+.popover {
+  box-sizing: border-box;
+  max-width: calc(100vw - 2rem);
+  padding: var(--ws-overlay-panel-padding);
+  border: var(--ws-overlay-border-width) solid var(--ws-overlay-border-rest);
+  border-radius: var(--ws-overlay-panel-radius);
+  background-color: var(--ws-overlay-bg-rest);
+  color: var(--ws-color-text);
+
+  & h3 {
+    margin: 0;
+    font-family: var(--ws-text-label-font-family);
+    font-size: var(--ws-text-label-font-size);
+    font-weight: var(--ws-font-weight-semibold);
+    line-height: var(--ws-text-label-line-height);
+  }
+
+  & p {
+    margin: var(--ws-space-4) 0 0;
+    color: var(--ws-color-text-secondary);
+    font-size: var(--ws-text-body-sm-font-size);
+    line-height: var(--ws-text-body-sm-line-height);
+  }
+}
+
+/* the tooltip, open in place beside its trigger: a line of words, and the keys of a shortcut */
+
+.tooltip-demo {
+  display: flex;
+  align-items: center;
+  column-gap: var(--ws-space-8);
+}
+
+.button.tooltip-demo__trigger {
+  justify-content: center;
+  width: var(--ws-control-height-md);
+  padding-inline: 0;
+}
+
+.tooltip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--ws-space-8);
+  max-width: 20rem;
+  padding: var(--ws-overlay-tip-padding-block) var(--ws-overlay-tip-padding-inline);
+  border: var(--ws-overlay-border-width) solid var(--ws-overlay-border-rest);
+  border-radius: var(--ws-overlay-tip-radius);
+  background-color: var(--ws-overlay-bg-rest);
+}
+
+.tooltip [data-slot='text'] {
+  color: var(--ws-color-text);
+  font-family: var(--ws-text-label-sm-font-family);
+  font-size: var(--ws-text-label-sm-font-size);
+  line-height: var(--ws-text-label-sm-line-height);
+}
+
+.tooltip [data-slot='kbds'] {
+  display: inline-flex;
+  column-gap: var(--ws-space-2);
+}
+
+/* the slideover, open in place: the modal's window along the end of its dimmed page */
+
+.slideover-demo {
+  flex-basis: 100%;
+}
+
+.slideover__overlay {
+  place-items: stretch end;
+  min-height: 24rem;
+  padding: var(--ws-space-16);
+}
+
+.slideover__body {
+  flex: 1;
+}
+
+/* the toast, in the page's flow: the overlay's panel, with the bar of its kind inside the edge */
+
+.toasts {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  row-gap: var(--ws-space-12);
+  max-width: 24rem;
+}
+
+.toast {
+  --toast-bar: var(--ws-status-info-border-rest);
+  --toast-label: var(--ws-status-info-text-rest);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: start;
+  column-gap: var(--ws-space-8);
+  overflow: hidden;
+  padding: var(--ws-overlay-toast-padding-block) var(--ws-overlay-toast-padding-inline);
+  border: var(--ws-overlay-border-width) solid var(--ws-overlay-border-rest);
+  border-radius: var(--ws-overlay-toast-radius);
+  background-color: var(--ws-overlay-bg-rest);
+  color: var(--ws-color-text);
+}
+
+.toast[data-variant='success'] {
+  --toast-bar: var(--ws-status-success-border-rest);
+  --toast-label: var(--ws-status-success-text-rest);
+}
+
+.toast[data-variant='warning'] {
+  --toast-bar: var(--ws-status-warning-border-rest);
+  --toast-label: var(--ws-status-warning-text-rest);
+}
+
+.toast[data-variant='danger'] {
+  --toast-bar: var(--ws-status-danger-border-rest);
+  --toast-label: var(--ws-status-danger-text-rest);
+}
+
+.toast[data-variant='neutral'] {
+  --toast-bar: var(--ws-status-neutral-border-rest);
+  --toast-label: var(--ws-status-neutral-text-rest);
+}
+
+/* along the start, inside the edge, so the edge stays whole */
+.toast [data-slot='bar'] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ws-border-width-thick);
+  background-color: var(--toast-bar);
+}
+
+/* the icon stands on the middle of the title's first line */
+.toast [data-slot='icon'] {
+  width: var(--ws-size-icon);
+  height: var(--ws-size-icon);
+  margin-block-start: calc(
+    (var(--ws-text-label-font-size) * var(--ws-text-label-line-height) - var(--ws-size-icon)) / 2
+  );
+  color: var(--toast-label);
+}
+
+.toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast [data-slot='title'] {
+  margin: 0;
+  color: var(--toast-label);
+  font-family: var(--ws-text-label-font-family);
+  font-size: var(--ws-text-label-font-size);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-text-label-line-height);
+}
+
+.toast [data-slot='description'] {
+  margin: var(--ws-space-4) 0 0;
+  color: var(--ws-color-text);
+  font-family: var(--ws-text-body-sm-font-family);
+  font-size: var(--ws-text-body-sm-font-size);
+  line-height: var(--ws-text-body-sm-line-height);
+}
+
+.toast [data-slot='actions'] {
+  display: flex;
+  gap: var(--ws-space-8);
+  margin-block-start: var(--ws-space-12);
+}
+
+/* a square ghost button, as an alert's close button */
+.toast [data-slot='close'] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ws-control-height-sm);
+  height: var(--ws-control-height-sm);
+  margin: calc(-1 * var(--ws-space-6)) calc(-1 * var(--ws-space-8)) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ws-control-radius);
+  background: none;
+  color: var(--ws-color-text-secondary);
+  cursor: pointer;
+}
+
+.toast [data-slot='close'] svg {
+  width: var(--ws-control-icon-size-sm);
+  height: var(--ws-control-icon-size-sm);
+}
+
+.toast [data-slot='close']:focus-visible {
+  outline: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  outline-offset: calc(-1 * var(--ws-border-width-medium));
+}
+
+/* an SVG keeps a color of its own in forced colors: the icon takes the system's text color */
+@media (forced-colors: active) {
+  .toast [data-slot='icon'] {
+    color: CanvasText;
+  }
 }

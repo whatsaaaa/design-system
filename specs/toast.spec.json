@@ -1,0 +1,364 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "toast",
+  "title": "Toast",
+  "status": "draft",
+  "summary": "A short message about what just happened, which comes over the page at its edge and goes by itself: an alert on a panel of the overlay, the surface in its edge, with a bar of its status color at its start inside the edge, an icon and a title in the color of the status.",
+  "use": [
+    "The outcome of an action the reader just took, where they took it: Registration saved, Link copied.",
+    "Something that happened while the reader was elsewhere on the page, which they do not have to answer: The export is ready."
+  ],
+  "notFor": [
+    "A message about the page that stays until it no longer holds: that is an alert, in the page.",
+    "A message that needs an answer before the reader goes on: that is a modal.",
+    "An error in a field: that is the field's error, under it.",
+    "The only way to reach a result or an action: a toast goes by itself, so what the reader needs stays on the page too."
+  ],
+  "parts": {
+    "root": "The panel: the surface in the overlay's edge, and the room around what it says.",
+    "bar": "A line of the status color along its start, inside the edge, as an alert's bar.",
+    "icon": "The icon before the title: each status kind's own, which says its kind without its color, or one the message chooses for a neutral toast.",
+    "title": "What happened, in a few words, in the mono label face.",
+    "description": "A sentence under the title, or the whole message where there is no title.",
+    "actions": "Buttons for what to do about it, after the description, drawn as the button spec says: Undo.",
+    "close": "The button that dismisses it, at the end: a square ghost button with an icon, as an alert's."
+  },
+  "variants": {
+    "success": "Something that went well: Registration saved. In the status color of a tip, as an alert's.",
+    "info": "Something to know: The export is ready. In the status color of a note.",
+    "warning": "Something that needs attention soon: Your session ends in five minutes.",
+    "danger": "Something that failed: The payment did not go through.",
+    "neutral": "A message with no status, its bar in the secondary text color: Link copied."
+  },
+  "sizes": {
+    "md": "Every toast: as wide as the column the toasts stand in at the edge of the screen, at most 24rem."
+  },
+  "defaultSize": "md",
+  "states": {
+    "open": "It is shown, over the page at its edge, until it goes by itself or the reader dismisses it. Its actions and its close button are buttons, with a button's states."
+  },
+  "icons": {
+    "success": "circle-check",
+    "info": "info",
+    "warning": "triangle-alert",
+    "danger": "octagon-alert",
+    "close": "x"
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "background-color",
+      "token": "overlay.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "border-width",
+      "token": "overlay.border-width"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "border-color",
+      "token": "overlay.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "border-radius",
+      "token": "overlay.toast.radius"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "padding-block",
+      "token": "overlay.toast.padding-block"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "padding-inline",
+      "token": "overlay.toast.padding-inline"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "root",
+      "property": "column-gap",
+      "token": "space.8"
+    },
+    {
+      "variant": "success",
+      "state": "open",
+      "part": "bar",
+      "property": "background-color",
+      "token": "status.success.border.rest"
+    },
+    {
+      "variant": "info",
+      "state": "open",
+      "part": "bar",
+      "property": "background-color",
+      "token": "status.info.border.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "open",
+      "part": "bar",
+      "property": "background-color",
+      "token": "status.warning.border.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "open",
+      "part": "bar",
+      "property": "background-color",
+      "token": "status.danger.border.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "open",
+      "part": "bar",
+      "property": "background-color",
+      "token": "status.neutral.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "bar",
+      "property": "width",
+      "token": "border-width.thick"
+    },
+    {
+      "variant": "success",
+      "state": "open",
+      "part": "icon",
+      "property": "color",
+      "token": "status.success.text.rest"
+    },
+    {
+      "variant": "info",
+      "state": "open",
+      "part": "icon",
+      "property": "color",
+      "token": "status.info.text.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "open",
+      "part": "icon",
+      "property": "color",
+      "token": "status.warning.text.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "open",
+      "part": "icon",
+      "property": "color",
+      "token": "status.danger.text.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "open",
+      "part": "icon",
+      "property": "color",
+      "token": "status.neutral.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "icon",
+      "property": "width",
+      "token": "size.icon"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "icon",
+      "property": "height",
+      "token": "size.icon"
+    },
+    {
+      "variant": "success",
+      "state": "open",
+      "part": "title",
+      "property": "color",
+      "token": "status.success.text.rest"
+    },
+    {
+      "variant": "info",
+      "state": "open",
+      "part": "title",
+      "property": "color",
+      "token": "status.info.text.rest"
+    },
+    {
+      "variant": "warning",
+      "state": "open",
+      "part": "title",
+      "property": "color",
+      "token": "status.warning.text.rest"
+    },
+    {
+      "variant": "danger",
+      "state": "open",
+      "part": "title",
+      "property": "color",
+      "token": "status.danger.text.rest"
+    },
+    {
+      "variant": "neutral",
+      "state": "open",
+      "part": "title",
+      "property": "color",
+      "token": "status.neutral.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "font-family",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "font-size",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "font-weight",
+      "token": "font.weight.semibold"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "title",
+      "property": "line-height",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "font-family",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "description",
+      "property": "line-height",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "close",
+      "property": "width",
+      "token": "control.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "close",
+      "property": "height",
+      "token": "control.height.sm"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to its actions and its close button, each a stop of the Tab key, where the toasts stand in the order of the page."
+    },
+    {
+      "keys": ["Escape"],
+      "effect": "Dismisses the toast the focus is in."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/",
+    "rules": [
+      "The toasts appear in one region of the page, a live region that is there before the first toast comes, so each one is read out as it comes without taking the focus: with the role `status` for success, info and neutral, and `alert` for danger and warning.",
+      "Its kind is in its words, never in its color alone: the title says what happened. The icon repeats the kind and is hidden from assistive technology; where the words do not say the kind, text hidden on screen before the title does: Warning.",
+      "It takes no focus itself. A toast that goes by itself waits while the pointer is on it or the focus is in it, and one that holds an action stays until it is dismissed, as a reader may not reach the action in time.",
+      "The close button has an accessible name, Dismiss, and its icon is hidden from assistive technology. Once a toast the focus was in goes, the focus moves to the control that was focused before it, or to the next toast."
+    ]
+  },
+  "forcedColors": [
+    "The panel's edge is a real border on every side, which forced colors keep in the system's colors, so the toast stands apart from the page under it, which forced colors paint in the same color as the panel.",
+    "The bar is a fill, which forced colors take away, and the title takes the system's text color: its kind stays without its color, as each status kind draws an icon of its own and its title says it. The icon takes the system's text color, `CanvasText`: an SVG keeps a color it is given in forced colors, so an icon given its kind's color needs `CanvasText` set there.",
+    "The close button and the actions keep their focus rings, outlines."
+  ],
+  "motion": [
+    "A toast slides in from the edge of the screen it stands at in `motion.duration.base`, with `motion.easing.out`, and fades out as it goes, with `motion.easing.in`. The toasts under it move to their new places in `motion.duration.base`, with `motion.easing.standard`.",
+    "With `prefers-reduced-motion: reduce` nothing slides: a toast fades in and out where it stands, and the others take their new places at once."
+  ],
+  "content": [
+    "The title says what happened in a few words in sentence case, without a period: Registration saved, Payment failed.",
+    "The description says what it means or what to do, in a sentence at most: Marko Jovanović is registered for Novi Sad.",
+    "An action undoes what happened, or goes to it, and says so: Undo, View registration. One at most.",
+    "Choose the kind by what the message means, never for its color, as for an alert: danger for what failed, warning for what needs attention soon, success for what went well, info for what to know, and neutral for a message with no status."
+  ],
+  "notes": [
+    "It is the alert on a panel of the overlay: the same kinds, icons, title and description, from the status group of the component tier, with the overlay's fill and edge for its tint, as a toast lies over whatever the page has under it.",
+    "The edge is the overlay's, `overlay.border.rest`, on every side, at 3:1 or more on the panel and on the page in both themes. A status tint is left out as its fill: the overlay's edge on the tint of a tip is 2.85:1 in the dark theme. The bar is inside the edge, so the edge stays whole.",
+    "The kind's color is in its bar, its icon and its title, which read on the overlay's fill as on the alert's tint. The warning's bar in the light theme is Dawn's gold, at 2.15:1 on the panel, under the 3:1 of a graphic. It never carries the kind alone: the title and the icon say it, in the text color in the light theme, as every status kind's are there.",
+    "Its corners are an alert's, `radius.lg`, and its padding an alert's, `space.14` and `space.16`, from `overlay.toast`. Its icons are `size.icon`, as an alert's.",
+    "There is no outlined kind, as every toast is in an edge, and no bar of the time left: a toast that goes by itself waits while the reader is on it, which a bar would not show.",
+    "Where the toasts stand, at a corner or the middle of an edge of the screen, how many show at once, and how long each stays are the page's, not a kind. A gallery draws each toast in place, in the page's flow inside its example, so that a test finds it by the example's id, and shows each kind with every part, actions apart: they are buttons, held to the button spec."
+  ],
+  "gallery": [
+    "toast.success.open",
+    "toast.info.open",
+    "toast.warning.open",
+    "toast.danger.open",
+    "toast.neutral.open"
+  ]
+}

@@ -9,8 +9,8 @@
     "A confirmation of an action that cannot be undone: Delete registration."
   ],
   "notFor": [
-    "A message that does not need an answer: that is an alert, or a status line in the page.",
-    "A long task or a form of many fields: that is a page of its own.",
+    "A message that does not need an answer: that is an alert or a status line in the page, or a toast after an action.",
+    "A long task or a form of many fields: that is a slideover, at the side of the page, and a form of many steps a page of its own.",
     "A choice from a list: that is a select, whose list is a panel of the overlay too."
   ],
   "parts": {

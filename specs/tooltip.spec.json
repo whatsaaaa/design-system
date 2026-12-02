@@ -1,0 +1,169 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "tooltip",
+  "title": "Tooltip",
+  "status": "draft",
+  "summary": "A few words that name a control or say what it does, shown next to it while the pointer is on it or the focus in it: a small tip of the overlay, the surface in its edge, with the keys of a shortcut after the words.",
+  "use": [
+    "The name of a control that shows only an icon: Copy link, next to a button with a copy icon.",
+    "The keys of a control's shortcut, after its name: Search, then Ctrl K."
+  ],
+  "notFor": [
+    "What the reader needs to do a task, such as a field's rules: that is the field's help, under it, as a tooltip is not seen on a touch screen.",
+    "More than a few words, a link or a control: that is a popover.",
+    "A message after an action: that is a toast."
+  ],
+  "parts": {
+    "content": "The tip: the surface in the overlay's edge, with a line of room around its words.",
+    "text": "The words, in the small label face.",
+    "kbds": "The keys of the control's shortcut, after the words, each a key cap as the key cap spec draws it."
+  },
+  "variants": {
+    "tip": "The one look: a tip of the overlay beside its trigger."
+  },
+  "sizes": {
+    "md": "Every tooltip: as wide as its words, and at most 20rem."
+  },
+  "defaultSize": "md",
+  "states": {
+    "open": "It is shown, next to its trigger, while the pointer is on the trigger or on the tip, or the focus is on the trigger."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "background-color",
+      "token": "overlay.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-width",
+      "token": "overlay.border-width"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-color",
+      "token": "overlay.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-radius",
+      "token": "overlay.tip.radius"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-block",
+      "token": "overlay.tip.padding-block"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "token": "overlay.tip.padding-inline"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "column-gap",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "max-width",
+      "value": "20rem"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "text",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "text",
+      "property": "font-family",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "text",
+      "property": "font-size",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "text",
+      "property": "line-height",
+      "token": "text.label-sm"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "The focus coming to its trigger shows the tooltip, and the focus leaving it hides it."
+    },
+    {
+      "keys": ["Escape"],
+      "effect": "Hides the tooltip, with the focus kept on its trigger."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
+    "rules": [
+      "The tip has the role `tooltip`. It names its trigger where the trigger has no words of its own, such as a button with an icon alone, by `aria-labelledby`, and describes it otherwise, by `aria-describedby`.",
+      "It takes no focus and holds nothing that can: a link or a control in it could not be reached. The focus stays on its trigger.",
+      "It stays while the pointer moves from the trigger onto it, and until the pointer or the focus leaves them both, or Escape hides it, so a reader who zooms can read it whole.",
+      "The keys of a shortcut are part of its words: assistive technology reads them after the name."
+    ]
+  },
+  "forcedColors": [
+    "The tip's edge is a real border, which forced colors keep in the system's colors, so the tooltip stands apart from the page under it, which forced colors paint in the same color as the tip.",
+    "Its words take the system's text color, and each key cap keeps its own edge, as the key cap spec says."
+  ],
+  "motion": [
+    "The tip fades in `motion.duration.fast`, with `motion.easing.out`, and fades out with `motion.easing.in`. Nothing moves: with less motion it fades all the same."
+  ],
+  "content": [
+    "The name of the control, or what it does, in a word or a few, in sentence case and without a period: Copy link, Delete registration.",
+    "The same words as the control's accessible name, where the tip gives it one: the tip shows what assistive technology reads.",
+    "The keys of a shortcut as the key cap spec writes them, each in a cap of its own, after the name: Ctrl K."
+  ],
+  "notes": [
+    "A tooltip has no arrow toward its trigger: the system draws no shape outside an edge, and the tip stands next to its trigger, a little apart from it.",
+    "Its corners are a tag's, `radius.sm`, and its room a line's, `space.4` above and below and `space.8` at the sides, from `overlay.tip`. Its words are in `text.label-sm`, the mono face of the side navigation and tags, as it names a control.",
+    "It shows after a short wait on a pointer, so a pointer passing over a row of buttons does not flash a tip at each, and at once on a focus. A gallery draws it open in place, beside its trigger and inside the example, so that a test finds it by the example's id.",
+    "It is not a way to say what a reader needs: a touch screen has no pointer to rest on a control, and it shows nothing there."
+  ],
+  "gallery": ["tooltip.tip.open"]
+}
