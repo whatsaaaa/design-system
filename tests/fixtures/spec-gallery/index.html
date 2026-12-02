@@ -9,24 +9,24 @@
   </head>
   <body>
     <!--
-      A gallery that meets the alert, badge, button, card, checkbox, checkbox group, input,
-      key cap, modal, number field, radio group, select, select menu, slider, stepper, switch,
-      table, tabs, text area and toggle group specs, marked as the gallery contract says: each
-      example with its id in data-spec, each part with its name in data-slot. Each input with
-      an error, and each input at rest in a size other than the default, shows twice: with its
-      icons and without them. A number field draws its two step buttons in every example. A
-      disabled checkbox shows twice: unchecked, and checked with its fill, and so does a
-      disabled switch, off and on. A checkbox group's checked example checks its first option,
-      and its disabled one its second. A toggle group's pressed example presses its first
-      toggle, and every other example its second. A slider holds 40. A badge in the success
-      and the outline kinds shows twice, with an icon and without one, and a card twice, whole
-      and with only its body. An open list and an open modal are drawn in place, inside their
-      examples. A table's selected example checks its first row's checkbox, a row of tabs'
-      current example makes its first tab the current one, and a stepper's current example its
-      first step, its done example its first step done and its second current, and its other
-      examples none. An alert shows every part, and its danger kind its actions too. A key cap
-      is in a line of text. The last fields and a badge are in a part of the page held in the
-      light theme.
+      A gallery that meets the alert, badge, button, card, checkbox, checkbox group, input, key
+      cap, modal, number field, popover, radio group, select, select menu, slider, slideover,
+      stepper, switch, table, tabs, text area, toast, toggle group and tooltip specs, marked as
+      the gallery contract says: each example with its id in data-spec, each part with its name in
+      data-slot. Each input with an error, and each input at rest in a size other than the
+      default, shows twice: with its icons and without them. A number field draws its two step
+      buttons in every example. A disabled checkbox shows twice: unchecked, and checked with its
+      fill, and so does a disabled switch, off and on. A checkbox group's checked example checks
+      its first option, and its disabled one its second. A toggle group's pressed example presses
+      its first toggle, and every other example its second. A slider holds 40. A badge in the
+      success and the outline kinds shows twice, with an icon and without one, and a card twice,
+      whole and with only its body. An open list, modal, popover, tooltip and slideover are drawn
+      in place, inside their examples, and a toast in the page's flow. A table's selected example
+      checks its first row's checkbox, a row of tabs' current example makes its first tab the
+      current one, and a stepper's current example its first step, its done example its first step
+      done and its second current, and its other examples none. An alert shows every part, and its
+      danger kind its actions too. A key cap is in a line of text. The last fields and a badge are
+      in a part of the page held in the light theme.
     -->
     <section>
       <h2>primary</h2>
@@ -6574,6 +6574,179 @@ Please seat us together, near the stage.</textarea>
         Press <kbd class="kbd" data-slot="root" data-spec="kbd.outline.rest">t</kbd> to switch the
         theme.
       </p>
+    </section>
+    <section>
+      <h2>popover</h2>
+      <div class="popover-demo" data-spec="popover.panel.open">
+        <button
+          type="button"
+          class="button"
+          data-variant="secondary"
+          aria-expanded="true"
+          aria-controls="popover-1"
+        >
+          <span>Jelena Petrović</span>
+        </button>
+        <div
+          id="popover-1"
+          class="popover"
+          data-slot="content"
+          role="dialog"
+          aria-labelledby="popover-1-title"
+        >
+          <h3 id="popover-1-title">Registration details</h3>
+          <p>All three days in Novi Sad, paid on May 12.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>tooltip</h2>
+      <div class="tooltip-demo" data-spec="tooltip.tip.open">
+        <button
+          type="button"
+          class="button tooltip-demo__trigger"
+          data-variant="ghost"
+          aria-labelledby="tooltip-1"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </button>
+        <div id="tooltip-1" class="tooltip" data-slot="content" role="tooltip">
+          <span data-slot="text">Search registrations</span
+          ><span data-slot="kbds"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>slideover</h2>
+      <div class="slideover-demo" data-spec="slideover.window.open">
+        <div class="modal__overlay slideover__overlay" data-slot="overlay">
+          <div
+            class="modal slideover"
+            data-slot="content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="slideover-1-title"
+            aria-describedby="slideover-1-description"
+          >
+            <div class="modal__header" data-slot="header">
+              <div class="modal__heading">
+                <h3 id="slideover-1-title" data-slot="title">Edit registration</h3>
+                <p id="slideover-1-description" data-slot="description">
+                  Jelena Petrović, for the conference in Novi Sad.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="button modal__close"
+                data-variant="ghost"
+                data-slot="close"
+                aria-label="Close"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              </button>
+            </div>
+            <div class="modal__body slideover__body" data-slot="body">
+              <p>
+                The ticket covers all three days. A change of name goes to the registration desk in
+                Novi Sad the same day.
+              </p>
+            </div>
+            <div class="modal__footer" data-slot="footer">
+              <button type="button" class="button" data-variant="secondary">
+                <span>Cancel</span>
+              </button>
+              <button type="button" class="button" data-variant="primary">
+                <span>Save</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>toast</h2>
+      <div class="toasts" role="region" aria-label="Notifications">
+        <div class="toast" data-slot="root" data-variant="success" data-spec="toast.success.open">
+          <span data-slot="bar"></span>
+          <svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <div class="toast__content">
+            <p data-slot="title">Registration saved</p>
+            <p data-slot="description">Marko Jovanović is registered.</p>
+            <div data-slot="actions">
+              <button type="button" class="button" data-variant="secondary">
+                <span>Undo</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" data-slot="close" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="toast" data-slot="root" data-variant="info" data-spec="toast.info.open">
+          <span data-slot="bar"></span>
+          <svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <div class="toast__content">
+            <p data-slot="title">The export is ready</p>
+            <p data-slot="description">A file with every registration for Serbia.</p>
+          </div>
+          <button type="button" data-slot="close" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="toast" data-slot="root" data-variant="warning" data-spec="toast.warning.open">
+          <span data-slot="bar"></span>
+          <svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"
+            />
+          </svg>
+          <div class="toast__content">
+            <p data-slot="title">Your session ends soon</p>
+            <p data-slot="description">Save the registration within five minutes.</p>
+          </div>
+          <button type="button" data-slot="close" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="toast" data-slot="root" data-variant="danger" data-spec="toast.danger.open">
+          <span data-slot="bar"></span>
+          <svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 16h.01M12 8v4M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"
+            />
+          </svg>
+          <div class="toast__content">
+            <p data-slot="title">Payment failed</p>
+            <p data-slot="description">The card was declined. Try another one.</p>
+          </div>
+          <button type="button" data-slot="close" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="toast" data-slot="root" data-variant="neutral" data-spec="toast.neutral.open">
+          <span data-slot="bar"></span>
+          <svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <div class="toast__content">
+            <p data-slot="title">Link copied</p>
+            <p data-slot="description">Send it to anyone registering with you.</p>
+          </div>
+          <button type="button" data-slot="close" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
     </section>
     <script>
       // an indeterminate box is set by script, as HTML has no attribute for it

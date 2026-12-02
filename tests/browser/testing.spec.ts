@@ -53,16 +53,20 @@ test('the specs it checks are the published ones', () => {
     'kbd',
     'modal',
     'number-field',
+    'popover',
     'radio-group',
     'select',
     'select-menu',
+    'slideover',
     'slider',
     'stepper',
     'switch',
     'table',
     'tabs',
     'textarea',
+    'toast',
     'toggle-group',
+    'tooltip',
   ])
   expect(loadSpec('button').component).toBe('button')
   expect(() => loadSpec('../package')).toThrow(/no spec named/)
@@ -80,16 +84,20 @@ const leastChecks: Record<string, number> = {
   kbd: 25,
   modal: 50,
   'number-field': 850,
+  popover: 15,
   'radio-group': 300,
   select: 1100,
   'select-menu': 1100,
+  slideover: 50,
   slider: 150,
   stepper: 175,
   switch: 450,
   table: 350,
   tabs: 200,
   textarea: 500,
+  toast: 250,
   'toggle-group': 200,
+  tooltip: 25,
 }
 
 for (const name of specNames()) {
@@ -813,6 +821,69 @@ test('a key cap and an alert that keep a ring beside their edge fail', async () 
       new Set(shown.map((id) => `${id}: root box-shadow`)),
     )
   }
+})
+
+test('an overlay drawn with a ring of the divider color, in place of its edge, fails', async () => {
+  // a popover, a tooltip, a slideover and a toast as a component library draws them: a ring, a
+  // box shadow, in the divider color in place of the border, under 3:1 on the panel and on the
+  // page, which forced colors drop
+  await page.addStyleTag({
+    content: `.popover, .tooltip, .slideover, .toast {
+      border: 0;
+      box-shadow: 0 0 0 var(--ws-border-width-thin) var(--ws-color-border);
+    }`,
+  })
+  const ids = {
+    popover: { part: 'content', shown: ['popover.panel.open'] },
+    tooltip: { part: 'content', shown: ['tooltip.tip.open'] },
+    slideover: { part: 'content', shown: ['slideover.window.open'] },
+    toast: {
+      part: 'root',
+      shown: ['success', 'info', 'warning', 'danger', 'neutral'].map(
+        (kind) => `toast.${kind}.open`,
+      ),
+    },
+  }
+  for (const [name, { part, shown }] of Object.entries(ids)) {
+    const { failures } = await checkSpec(page, name)
+    expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
+      new Set(
+        ['dark', 'light'].flatMap((theme) =>
+          shown.flatMap((id) =>
+            ['tokens', 'forced-colors'].map((check) => `${check} ${theme} ${id}`),
+          ),
+        ),
+      ),
+    )
+    const messages = failures.map(({ message }) => message)
+    for (const id of shown) {
+      for (const property of ['box-shadow', 'border-style', 'border-width', 'border-color'])
+        expect(messages).toContainEqual(expect.stringMatching(`^${id}: ${part} ${property} is `))
+      expect(messages).toContainEqual(expect.stringMatching(`^${id}: ${part} loses its border`))
+    }
+  }
+})
+
+test("a toast's icon that keeps its kind's color in forced colors fails", async () => {
+  // the icon in the color of its kind, as on the page: an SVG given a color keeps it in forced
+  // colors, where the spec says it takes the system's text color
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .toast [data-slot='icon'] { color: var(--toast-label); }
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'toast')
+  const shown = ['success', 'info', 'warning', 'danger', 'neutral'].map(
+    (kind) => `toast.${kind}.open`,
+  )
+  expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
+    new Set(
+      ['dark', 'light'].flatMap((theme) => shown.map((id) => `forced-colors ${theme} ${id}`)),
+    ),
+  )
+  expect(failures[0]!.message).toMatch(
+    /^toast\.success\.open: icon keeps rgb\(\d+, \d+, \d+\) in forced colors, where an icon takes a system color$/,
+  )
 })
 
 test('a selected row that looks the same as the one at rest in forced colors fails', async () => {

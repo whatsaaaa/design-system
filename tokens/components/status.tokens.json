@@ -1,6 +1,6 @@
 {
   "status": {
-    "$description": "A message about the page in a status color: the system's callout, `.ws-callout`, and every implementation's alert, and later a banner and a toast. Each kind is a tint of its color, a bar at its start in the color itself and a label in the color of its text. A tip of the callout is the success kind, and a note the info kind.",
+    "$description": "A message about the page in a status color: the system's callout, `.ws-callout`, and every implementation's alert and toast, and later a banner. Each kind is a tint of its color, a bar at its start in the color itself and a label in the color of its text. A tip of the callout is the success kind, and a note the info kind.",
     "success": {
       "$type": "color",
       "$description": "Something went well, or a tip: on the tint of a tip.",

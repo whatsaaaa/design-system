@@ -13,7 +13,7 @@
     "A message that needs an answer before the reader goes on: that is a modal.",
     "A short status next to what it describes: that is a badge.",
     "A note in the prose of a document: that is a callout, `.ws-callout`, whose label names its kind.",
-    "A message that comes and goes by itself after an action: that is a toast, which the system does not specify yet."
+    "A message that comes and goes by itself after an action: that is a toast."
   ],
   "parts": {
     "root": "The box: the tint of its kind with the bar at its start, or the edge of the outlined one, and the room around what it says.",

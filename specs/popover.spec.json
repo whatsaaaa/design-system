@@ -1,0 +1,138 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "popover",
+  "title": "Popover",
+  "status": "draft",
+  "summary": "A panel of the overlay next to the control that opened it, which holds more about it, or a few controls of its own, while the page stays as it is: the surface in the overlay's edge, with a card's corners.",
+  "use": [
+    "More about something on the page, shown where it is: the details of a registration next to its name.",
+    "A few controls that belong to one other control, such as the filters of a column or a short form to rename an item, which close once they are done with."
+  ],
+  "notFor": [
+    "A label of a few words for a control: that is a tooltip.",
+    "A task the page waits for, or a confirmation: that is a modal.",
+    "A choice from a list of options: that is a select or a select menu, whose list is a panel of the overlay too.",
+    "A message after an action: that is a toast."
+  ],
+  "parts": {
+    "content": "The panel: the surface in the overlay's edge, next to the control that opened it, with room around what it holds."
+  },
+  "variants": {
+    "panel": "The one look: a panel of the overlay beside its trigger."
+  },
+  "sizes": {
+    "md": "Every popover: as wide as what it holds."
+  },
+  "defaultSize": "md",
+  "states": {
+    "open": "It is shown, next to its trigger, until the reader closes it, chooses outside it or moves the focus out of it."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "background-color",
+      "token": "overlay.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-width",
+      "token": "overlay.border-width"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-color",
+      "token": "overlay.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-radius",
+      "token": "overlay.panel.radius"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "token": "overlay.panel.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-block",
+      "token": "overlay.panel.padding"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "effect": "On its trigger, a button, opens the popover, or closes it when it is open."
+    },
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus through the controls in the popover, which follow its trigger in the order of the page. The focus moving on out of it closes it."
+    },
+    {
+      "keys": ["Escape"],
+      "effect": "Closes the popover, and the focus goes back to its trigger."
+    }
+  ],
+  "aria": {
+    "pattern": "https://html.spec.whatwg.org/multipage/popover.html",
+    "rules": [
+      "The trigger is a button with `aria-expanded`, which says whether the popover is open, and `aria-controls`, which names it.",
+      "A popover that holds controls is a dialog that is not modal, named by its heading or by `aria-label`: Registration details. The page behind stays as it is, and both the pointer and assistive technology reach it.",
+      "When it opens, the focus stays on its trigger, or moves to its first control where the reader opened it to use them, such as a short form. When it closes, the focus goes back to its trigger.",
+      "A popover is never opened by the pointer resting on its trigger alone: what it holds can be reached by the keyboard and on a touch screen, which a tooltip's few words cannot."
+    ]
+  },
+  "forcedColors": [
+    "The panel's edge is a real border, which forced colors keep in the system's colors, so the popover stands apart from the page under it, which forced colors paint in the same color as the panel.",
+    "The controls in it keep their own edges and focus rings, as their specs say."
+  ],
+  "motion": [
+    "The panel fades in `motion.duration.base`, with `motion.easing.out`, and fades out with `motion.easing.in`.",
+    "It also slides a little away from its trigger as it comes, only with `prefers-reduced-motion: no-preference`. With less motion it only fades."
+  ],
+  "content": [
+    "It holds what belongs to its trigger, and no more: the details of one registration, or the two fields that rename it. A task of its own is a modal, or a page.",
+    "A heading, where it has one, says what it holds in a few words in sentence case, without a period: Registration details.",
+    "An action says what it does, as a button's label: Save name, not OK."
+  ],
+  "notes": [
+    "A popover has no arrow toward its trigger: the system draws no shape outside an edge, and the panel stands next to its trigger, a little apart from it, so the two read as one.",
+    "Its corners are a card's, `radius.lg`, between a list's and a window's, and its padding `space.16`, from `overlay.panel`: what it holds starts inside it, as a card's body does. An implementation that lays its own content edge to edge, such as a calendar, keeps the padding around it.",
+    "Its width is what it holds, and never more than the screen less `space.16` on each side.",
+    "A gallery draws the popover open in place, with its trigger, inside the example and not in a layer at the end of the page, so that a test finds it by the example's id."
+  ],
+  "gallery": ["popover.panel.open"]
+}

@@ -182,6 +182,69 @@
       }
     },
     {
+      "foreground": "status.success.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The title and the icon of a toast of the success kind, on the overlay"
+    },
+    {
+      "foreground": "status.info.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The title and the icon of a toast of the info kind, on the overlay"
+    },
+    {
+      "foreground": "status.warning.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The title and the icon of a toast of the warning kind, on the overlay"
+    },
+    {
+      "foreground": "status.danger.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The title and the icon of a toast of the danger kind, on the overlay"
+    },
+    {
+      "foreground": "status.neutral.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The title and the icon of a toast of the neutral kind, on the overlay"
+    },
+    {
+      "foreground": "status.success.border.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The bar of a toast of the success kind, on the overlay"
+    },
+    {
+      "foreground": "status.info.border.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The bar of a toast of the info kind, on the overlay"
+    },
+    {
+      "foreground": "status.warning.border.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The bar of a toast of the warning kind, on the overlay",
+      "below": {
+        "light": "Dawn gold cannot reach 3:1 on the overlay either. The bar never carries the kind alone: the toast keeps the overlay's edge on every side, and its title and the icon, the warning's own, are set in the text color."
+      }
+    },
+    {
+      "foreground": "status.danger.border.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The bar of a toast of the danger kind, on the overlay"
+    },
+    {
+      "foreground": "status.neutral.border.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The bar of a toast of the neutral kind, on the overlay"
+    },
+    {
       "foreground": "color.danger",
       "background": "color.surface",
       "min": 3,

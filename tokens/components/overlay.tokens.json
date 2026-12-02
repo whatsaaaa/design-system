@@ -1,6 +1,6 @@
 {
   "overlay": {
-    "$description": "What a select's list and a modal's window share: a panel on the surface color in an edge, with no shadow, as the system draws edges and no shadows. The list sits close to its field, the window holds a task, so each has its own radius and padding.",
+    "$description": "What every panel over the page shares, a select's list, a modal's and a slideover's window, a popover, a tooltip and a toast: the surface color in an edge, with no shadow, as the system draws edges and no shadows. Each sits at its own distance from what it belongs to, so each shape has its own radius and padding.",
     "bg": { "rest": { "$type": "color", "$value": "{color.surface}" } },
     "border": {
       "rest": {
@@ -18,9 +18,29 @@
     },
     "window": {
       "$type": "dimension",
-      "$description": "The window of a modal: the frame's window's corners, and room around its header, body and footer.",
+      "$description": "The window of a modal and of a slideover: the frame's window's corners, and room around its header, body and footer.",
       "radius": { "$value": "{radius.xl}" },
       "padding": { "$value": "{space.20}" }
+    },
+    "panel": {
+      "$type": "dimension",
+      "$description": "The panel of a popover: a card's corners, and room around what it holds, a little less than a window's.",
+      "radius": { "$value": "{radius.lg}" },
+      "padding": { "$value": "{space.16}" }
+    },
+    "tip": {
+      "$type": "dimension",
+      "$description": "The tip of a tooltip: a tag's corners, and a line of room around a few words.",
+      "radius": { "$value": "{radius.sm}" },
+      "padding-block": { "$value": "{space.4}" },
+      "padding-inline": { "$value": "{space.8}" }
+    },
+    "toast": {
+      "$type": "dimension",
+      "$description": "The message of a toast: an alert's corners, and an alert's room around what it says.",
+      "radius": { "$value": "{radius.lg}" },
+      "padding-block": { "$value": "{space.14}" },
+      "padding-inline": { "$value": "{space.16}" }
     }
   }
 }
