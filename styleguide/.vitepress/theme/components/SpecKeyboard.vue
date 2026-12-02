@@ -33,6 +33,7 @@ const spec = computed(() => data[props.of]!)
       </tbody>
     </table>
   </div>
+  <p v-else>It has no keys of its own.</p>
   <p>
     It follows <a :href="spec.aria.pattern">{{ spec.aria.pattern.replace(/^https:\/\//, '') }}</a>:
   </p>

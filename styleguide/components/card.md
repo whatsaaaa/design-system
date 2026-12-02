@@ -38,7 +38,7 @@ What each part takes. A card names no component token: each row names a role or 
 
 ## Keyboard and assistive technology
 
-A card takes no focus and has no keys: what is in it has its own.
+<SpecKeyboard of="card" />
 
 <SpecList of="card" list="aria" />
 
