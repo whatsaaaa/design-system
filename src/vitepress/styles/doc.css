@@ -230,10 +230,14 @@
   top: calc(0.375rem - var(--ws-caption) - var(--ws-border-width-thin));
 }
 
-/* custom blocks: a bar in the status color, a label with an icon, then text */
+/*
+ * custom blocks: a bar in the status color, a label with an icon, then text.
+ * Like .ws-callout they read the status group of the component tier: a note is its info kind,
+ * a tip its success kind and a caution its danger kind.
+ */
 .vp-doc .custom-block {
-  --ws-callout-tone: var(--ws-color-note);
-  --ws-callout-label: var(--ws-color-note-text);
+  --ws-callout-tone: var(--ws-status-info-border-rest);
+  --ws-callout-label: var(--ws-status-info-text-rest);
   --ws-callout-icon: var(--ws-icon-note);
 
   margin: var(--ws-space-20) 0 0;
@@ -246,20 +250,20 @@
 }
 
 .vp-doc .custom-block.tip {
-  --ws-callout-tone: var(--ws-color-tip);
-  --ws-callout-label: var(--ws-color-tip-text);
+  --ws-callout-tone: var(--ws-status-success-border-rest);
+  --ws-callout-label: var(--ws-status-success-text-rest);
   --ws-callout-icon: var(--ws-icon-tip);
 }
 
 .vp-doc .custom-block.warning {
-  --ws-callout-tone: var(--ws-color-warning);
-  --ws-callout-label: var(--ws-color-warning-text);
+  --ws-callout-tone: var(--ws-status-warning-border-rest);
+  --ws-callout-label: var(--ws-status-warning-text-rest);
   --ws-callout-icon: var(--ws-icon-warning);
 }
 
 .vp-doc .custom-block:is(.danger, .caution) {
-  --ws-callout-tone: var(--ws-color-danger);
-  --ws-callout-label: var(--ws-color-danger-text);
+  --ws-callout-tone: var(--ws-status-danger-border-rest);
+  --ws-callout-label: var(--ws-status-danger-text-rest);
   --ws-callout-icon: var(--ws-icon-danger);
 }
 
