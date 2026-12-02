@@ -40,7 +40,7 @@ What each part takes, at every size, and a row of every kind holds for each of t
 
 ## Keyboard and assistive technology
 
-A badge takes no focus and has no keys.
+<SpecKeyboard of="badge" />
 
 <SpecList of="badge" list="aria" />
 
