@@ -12,7 +12,7 @@ const spec = computed(() => data[props.of]!)
 </script>
 
 <template>
-  <div class="ws-table">
+  <div v-if="spec.keyboard.length" class="ws-table">
     <table>
       <thead>
         <tr>
