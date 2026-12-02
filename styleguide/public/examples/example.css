@@ -300,8 +300,13 @@ body {
   mask: var(--ws-icon-check) center / contain no-repeat;
 }
 
+.steps__item--done .steps__number {
+  color: var(--ws-color-text);
+}
+
 .steps__item--current {
   color: var(--ws-color-text);
+  font-weight: var(--ws-font-weight-semibold);
 }
 
 .steps__item--current .steps__number {
@@ -509,6 +514,13 @@ body {
 
   .number-field__step[aria-disabled='true'] {
     color: GrayText;
+  }
+
+  .steps__item--current .steps__number {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
   }
 }
 
