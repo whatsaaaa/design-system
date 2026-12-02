@@ -23,6 +23,17 @@ const token = (page: Page, name: string, selector = 'body') =>
       return value
     }, name)
 
+/** The value of a system color, such as `Highlight`, as the browser computes it. */
+const systemColor = (page: Page, name: string) =>
+  page.evaluate((keyword) => {
+    const probe = document.createElement('span')
+    probe.style.color = keyword
+    document.body.append(probe)
+    const value = getComputedStyle(probe).color
+    probe.remove()
+    return value
+  }, name)
+
 /** The email in the review list of the form example. */
 const email = (page: Page) =>
   page.locator('.ws-pairs dd', { hasText: 'milica.djordjevic@example.com' })
@@ -155,18 +166,33 @@ test('the pressed segment takes the selection colors in forced colors', async ({
   await page.emulateMedia({ forcedColors: 'active' })
   await open(page, FORM)
   const pressed = '.ws-segmented [aria-pressed="true"]'
-  const highlight = await page.evaluate(() => {
-    const probe = document.createElement('span')
-    probe.style.color = 'Highlight'
-    document.body.append(probe)
-    return getComputedStyle(probe).color
-  })
+  const highlight = await systemColor(page, 'Highlight')
   expect(await style(page, pressed, 'background-color')).toBe(highlight)
   // no ring of the brand's color is left inside it
   expect(await style(page, pressed, 'box-shadow')).toBe('none')
   expect(await style(page, '.ws-segmented [aria-pressed="false"]', 'background-color')).not.toBe(
     highlight,
   )
+})
+
+test('the current step takes the selection colors in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await open(page, FORM)
+  const current = '.steps__item--current .steps__number'
+  const highlight = await systemColor(page, 'Highlight')
+  expect(await style(page, current, 'background-color')).toBe(highlight)
+  expect(await style(page, current, 'border-top-color')).toBe(highlight)
+  expect(await style(page, current, 'color')).toBe(await systemColor(page, 'HighlightText'))
+  // a step ahead keeps the page's colors, so the current one does not look like it
+  expect(
+    await style(
+      page,
+      '.steps__item:not(.steps__item--current, .steps__item--done) .steps__number',
+      'background-color',
+    ),
+  ).not.toBe(highlight)
+  // its title stays semibold
+  expect(await style(page, '.steps__item--current', 'font-weight')).toBe('600')
 })
 
 test('amounts line up at the right edge in figures of one width, under a total', async ({
