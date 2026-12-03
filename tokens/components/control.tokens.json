@@ -1,6 +1,6 @@
 {
   "control": {
-    "$description": "Every one-line control: a button, a text field, a select's trigger, a segmented control, a link tab. Five sizes, xs to xl; md is the default.",
+    "$description": "Every one-line control: a button, a text field, a select's trigger, a segmented control, a link tab, an accordion's trigger. Five sizes, xs to xl; md is the default.",
     "height": {
       "$type": "dimension",
       "$description": "28, 32, 40, 44 and 48 px; md is the system's control height.",

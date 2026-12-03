@@ -15,6 +15,7 @@ const files: Record<string, string> = {
   '/tags.html': 'tests/fixtures/spec-gallery/tags.html',
   '/segmented.html': 'tests/fixtures/spec-gallery/segmented.html',
   '/keys.html': 'tests/fixtures/spec-gallery/keys.html',
+  '/crumbs.html': 'tests/fixtures/spec-gallery/crumbs.html',
   '/index.css': 'dist/index.css',
 }
 

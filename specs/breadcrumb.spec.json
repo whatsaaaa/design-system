@@ -1,0 +1,211 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "breadcrumb",
+  "title": "Breadcrumb",
+  "status": "draft",
+  "summary": "Where a page is in its site, as the path of pages above it: the system's path, `.ws-crumb`, its parts in the mono caption face with a drawn slash between two, each a link to its page, and the current one, the page itself, in the text color over a line of the brand color.",
+  "use": [
+    "The path above a page title, from the top of the site down to the page: writing, form-builder, conditions.",
+    "A way up to a page above this one, in a site whose pages nest."
+  ],
+  "notFor": [
+    "The pages a reader moves between at the top of a site: that is the frame's tab bar.",
+    "Views of one thing switched in place: that is tabs.",
+    "The steps of a form of several pages: that is a stepper.",
+    "The pages of a long list of records: that is pagination."
+  ],
+  "parts": {
+    "root": "The path: a navigation landmark around its parts, in order, in a line that wraps between two parts.",
+    "link": "A part: a link to a page above this one, or the current page, its label in the mono caption face.",
+    "separator": "The slash between two parts, in the faint text color: a part of neither link."
+  },
+  "variants": {
+    "slash": "The one look, `.ws-crumb`: the parts in the mono caption face in the secondary text color, a slash between two, and the current part in the text color over a line of the brand color, as the system marks where you are."
+  },
+  "sizes": {
+    "md": "Every path, `.ws-crumb`: its parts in the caption style, 12 px, above a page title or in a bar, whatever the size of the controls around it."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "A part that is a link to a page above this one, not under the pointer or focused.",
+    "hover": "The pointer is on a part that is a link, not the current one.",
+    "focus": "A link has the keyboard's focus, as `:focus-visible` says.",
+    "current": "The part of the page itself, last in the path: `aria-current` is page."
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "link",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "link",
+      "property": "font-family",
+      "token": "text.caption"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "link",
+      "property": "font-size",
+      "token": "text.caption"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "link",
+      "property": "font-weight",
+      "token": "text.caption"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "link",
+      "property": "line-height",
+      "token": "text.caption"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "link",
+      "property": "text-decoration-line",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "separator",
+      "property": "color",
+      "token": "color.text-faint"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "separator",
+      "property": "font-family",
+      "token": "text.caption"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "separator",
+      "property": "font-size",
+      "token": "text.caption"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "link",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "link",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "link",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "link",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "link",
+      "property": "outline-offset",
+      "value": "3px"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "link",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "link",
+      "property": "border-block-end-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "link",
+      "property": "border-block-end-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "current",
+      "part": "link",
+      "property": "border-block-end-color",
+      "token": "color.brand"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to each part that is a link, in the order of the path. The current part is a stop only where it is a link too."
+    },
+    {
+      "keys": ["Enter"],
+      "effect": "Follows the link with the focus to its page."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+    "rules": [
+      "The path is a navigation landmark, `nav`, named by `aria-label`: Breadcrumb. Its parts are an ordered list, `ol`, an item each, in order from the top of the site down.",
+      "Each part above the page is a link to its page. The current part is the page itself, with `aria-current` page: a link to it, or its name as text.",
+      "The current part is marked by more than its color: the line of the brand color under it.",
+      "The slash is drawn and hidden from assistive technology, `aria-hidden` true or generated content with no text for it: the list keeps the parts apart. It is no part of a link, so a link's name is its page's alone.",
+      "The system's path above a page title, `.ws-crumb` in a line of text with no links, draws the same slash and has assistive technology read a comma in its place, so its parts come out as words of their own."
+    ]
+  },
+  "forcedColors": [
+    "The current part's line is a real border, which forced colors keep in the system's text color, so the current part stays apart from the others without its color.",
+    "The labels take the system's colors for links and text, and the slash the system's text color, as all text does.",
+    "The focus ring is an outline, which forced colors keep."
+  ],
+  "motion": [
+    "Nothing moves: a link changes color at once under the pointer, with or without `prefers-reduced-motion`."
+  ],
+  "content": [
+    "Each part is its page's name, as short as the site's own navigation has it, in its case there: writing, form-builder, conditions.",
+    "The path starts at the top of the site, or at the top of the section that a page's tab bar already names, and ends at the page itself.",
+    "A path too long for its line wraps between two parts, and keeps each part whole."
+  ],
+  "notes": [
+    "It is `.ws-crumb` as a component: the spec is that class, and a browser test holds `.ws-crumb` to it, so the system's path and every implementation's draw alike. `.ws-crumb` in a line of text with no links, as above a page title, is the path at rest, and the same class on an ordered list in a `nav` draws a path of links, with its current part marked.",
+    "The slash has `space.4` on each side, as `.ws-crumb` draws it: the spec format has no margin, so the state table does not hold it, and an implementation keeps the same room between a part and a slash.",
+    "The current part takes the brand color, as the system marks where you are, as the tabs' bar and the current step do: its label in `color.text` and a line of `color.brand`, `border-width.medium`, under it, which reads at 3:1 or more on the page in both themes. Not the interactive color: the current part is where the reader is, not something to press.",
+    "One size: a path stands above a page title or in a bar in the caption style, at one size whatever the size of the controls around it.",
+    "No icon: a part is its page's name. An icon before a part, a part that holds a menu of the pages beside it, and a path cut short with an ellipsis keep working in an implementation but are not specified.",
+    "The breadcrumb names no component token: each state of a part is a role that names its use already, the secondary text color for idle navigation, the text color for the current page and the brand color for a marker of where you are, as the tabs have no group of their own.",
+    "An example's parts are its own: the part the helper measures is the first, so a gallery's current example makes its first part the current one, and every other example its last, so a part at rest stands in a row as tall as a current one's."
+  ],
+  "gallery": [
+    "breadcrumb.slash.rest",
+    "breadcrumb.slash.hover",
+    "breadcrumb.slash.focus",
+    "breadcrumb.slash.current"
+  ]
+}
