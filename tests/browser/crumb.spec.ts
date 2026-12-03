@@ -1,5 +1,6 @@
 import { type Page, expect, test } from '@playwright/test'
 import { open } from './pages.ts'
+import { ORIGIN, gallery } from './spec-gallery.ts'
 
 /**
  * The path above a page title, as assistive technology reads it. Its parts stand in the markup
@@ -36,5 +37,23 @@ test.describe('the path above a page title', () => {
     expect(await spoken(page, '.WsCrumb')).toMatch(
       apart(['docs', 'sample: form-builder', 'conditions']),
     )
+  })
+
+  test('names each link of a path of links by its page alone, with the slashes left out', async ({
+    browser,
+  }) => {
+    const { context, page } = await gallery(browser)
+    await page.goto(`${ORIGIN}/crumbs.html`)
+    // a list keeps the parts apart, so the slash reads as nothing, in a link's name or between two
+    const path = page.getByRole('navigation', { name: 'Breadcrumb' }).first()
+    await expect(path.getByRole('listitem')).toHaveCount(3)
+    const names = await path
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => link.textContent))
+    expect(names).toEqual(['writing', 'form-builder', 'conditions'])
+    for (const [index, name] of names.entries())
+      await expect(path.getByRole('link').nth(index)).toHaveAccessibleName(name!)
+    expect(await spoken(page, '.ws-crumb')).toBe('writingform-builderconditions')
+    await context.close()
   })
 })

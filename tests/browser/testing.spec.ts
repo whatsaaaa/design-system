@@ -44,8 +44,10 @@ test.afterEach(() => page.context().close())
 
 test('the specs it checks are the published ones', () => {
   expect(specNames()).toEqual([
+    'accordion',
     'alert',
     'badge',
+    'breadcrumb',
     'button',
     'card',
     'checkbox',
@@ -76,8 +78,10 @@ test('the specs it checks are the published ones', () => {
 
 /** How many values each spec's gallery has compared at least, in both themes. */
 const leastChecks: Record<string, number> = {
+  accordion: 550,
   alert: 300,
   badge: 400,
+  breadcrumb: 75,
   button: 800,
   card: 60,
   checkbox: 300,
@@ -168,6 +172,41 @@ test('keys pressed together in prose are a cap each, side by side, in no cap of 
     .evaluateAll((caps) => caps.map((cap) => cap.getBoundingClientRect().toJSON() as DOMRect))
   expect(k!.top).toBe(ctrl!.top)
   expect(k!.left).toBeGreaterThan(ctrl!.right)
+})
+
+/** The system's path draws the slash as the generated content before each part but the first. */
+const crumbParts = { parts: { separator: 'item::before' } }
+
+test("the system's path meets the breadcrumb spec, at rest and current", async () => {
+  await page.goto(`${ORIGIN}/crumbs.html`)
+  const { failures, checks } = await checkSpec(page, 'breadcrumb', crumbParts)
+  // the page has the examples .ws-crumb draws by its own markup: the pointer and the keyboard
+  // draw the others on the system's class, as the next test does, so they fail coverage alone
+  expect(failures.filter(({ check }) => check !== 'coverage')).toEqual([])
+  const shown = ['rest', 'current'].map((state) => `breadcrumb.slash.${state}`)
+  expect(failures.filter(({ id }) => id && shown.includes(id))).toEqual([])
+  expect(checks).toBeGreaterThan(90)
+})
+
+test("the system's path draws a link under the pointer and with the focus as the breadcrumb spec says", async () => {
+  await page.goto(`${ORIGIN}/crumbs.html`)
+  // the first path at rest, marked as each state in turn while the pointer or the keyboard draws it
+  const path = page.locator('nav').first()
+  const link = path.locator('a').first()
+  for (const state of ['focus', 'hover']) {
+    const id = `breadcrumb.slash.${state}`
+    await path.evaluate((element, id) => element.setAttribute('data-spec', id), id)
+    if (state === 'hover') {
+      await link.blur()
+      await link.hover()
+    } else {
+      await page.keyboard.press('Tab')
+      await expect(link).toBeFocused()
+    }
+    const { failures } = await checkSpec(page, 'breadcrumb', crumbParts)
+    expect(failures.filter((failure) => failure.id === id)).toEqual([])
+    expect(failures.filter(({ check }) => check !== 'coverage')).toEqual([])
+  }
 })
 
 test('a gallery on a screen of two device pixels to a CSS pixel passes', async ({ browser }) => {
@@ -548,6 +587,7 @@ test('a part that loses its edge in forced colors fails', async () => {
 
 /** Each part the specs give a line on one side, as `border-block-end`, by its spec. */
 const oneSided: [string, string][] = [
+  ['accordion', 'item'],
   ['card', 'header'],
   ['card', 'body'],
   ['dropdown-menu', 'separator'],
@@ -561,7 +601,7 @@ const oneSided: [string, string][] = [
 ]
 
 for (const [name, part] of oneSided)
-  test(`a ${name}'s ${part} that loses its line on one side in forced colors fails`, async () => {
+  test(`${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}'s ${part} that loses its line on one side in forced colors fails`, async () => {
     // the line kept everywhere but in forced colors, where it is gone
     await page.addStyleTag({
       content: `@media (forced-colors: active) {
@@ -1106,3 +1146,40 @@ for (const [tabs, equal] of [
         ['forced-colors', 'light', 'tabs.link.current'],
       ])
     })
+
+test('a current part of a path marked by its color alone fails, and looks the same as one at rest in forced colors', async () => {
+  // the line of the brand color under the current part left out: only the text color is left,
+  // which forced colors replace with the same color as every other link's
+  await page.addStyleTag({
+    content: `.crumbs a[aria-current='page'] { border-block-end: 0 !important; }`,
+  })
+  const { failures } = await checkSpec(page, 'breadcrumb')
+  expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
+    new Set(
+      ['dark', 'light'].flatMap((theme) =>
+        ['tokens', 'forced-colors'].map((check) => `${check} ${theme} breadcrumb.slash.current`),
+      ),
+    ),
+  )
+  expect(failures.map(({ message }) => message)).toContain(
+    'breadcrumb.slash.current looks the same as breadcrumb.slash.rest in forced colors: link',
+  )
+})
+
+test("an accordion's chevron that keeps its color in forced colors fails", async () => {
+  // the chevron in the secondary text color, as on the page: an SVG given a color keeps it in
+  // forced colors, where the spec says the icons take the system's text color
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .accordion [data-slot='trailing-icon'] path { stroke: var(--ws-color-text-secondary); }
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'accordion')
+  expect(failures.length).toBeGreaterThan(0)
+  expect(new Set(failures.map(({ check }) => check))).toEqual(new Set(['forced-colors']))
+  expect(failures.map(({ message }) => message)).toContainEqual(
+    expect.stringMatching(
+      /^accordion\.plain\.rest: trailing-icon keeps rgb\(\d+, \d+, \d+\) in forced colors, where an icon takes a system color$/,
+    ),
+  )
+})

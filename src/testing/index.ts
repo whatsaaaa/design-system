@@ -79,11 +79,13 @@ const markedStates = ['checked', 'indeterminate', 'current', 'done', 'selected',
  * takes the system's text color" of the input, "The icons take the system's text color" of a
  * select, a step button's icon in "the system's color of a button's text", a checked box's tick in
  * the mark's `HighlightText`, a toggle's icon in a button's text color or `HighlightText`, an
- * alert's and a toast's icon in the system's text color, a menu's icons and tick in it too, and a
- * done step's tick in the color of its text. The forced-colors check holds these alone, so an icon
- * a spec says nothing of there, such as a tab's or a checkbox's error icon, keeps the color it has.
+ * alert's and a toast's icon in the system's text color, a menu's icons and tick in it too, an
+ * accordion's icons in it as well, and a done step's tick in the color of its text. The
+ * forced-colors check holds these alone, so an icon a spec says nothing of there, such as a tab's
+ * or a checkbox's error icon, keeps the color it has.
  */
 const systemColorIcons: Record<string, string[]> = {
+  accordion: ['leading-icon', 'trailing-icon'],
   alert: ['icon'],
   badge: ['leading-icon', 'trailing-icon'],
   button: ['leading-icon', 'trailing-icon'],

@@ -1,0 +1,725 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "accordion",
+  "title": "Accordion",
+  "status": "draft",
+  "summary": "Sections of one page stacked under their titles, each opened and closed in place: a row of mono labels at the control's height, a line under each, and the open one's text under its title.",
+  "use": [
+    "Questions and their answers, a few of which a reader opens: Where is the event? How do I get a ticket?",
+    "Sections of a long form or page that a reader needs one or two of at a time, such as the details of an order."
+  ],
+  "notFor": [
+    "Views of one thing that a reader switches between, one at a time: that is tabs.",
+    "A list of actions behind a button: that is a dropdown menu.",
+    "Text a reader needs to read whole: leave it open, as prose under its headings.",
+    "The pages of a site, in a side navigation: that is the navigation."
+  ],
+  "parts": {
+    "root": "The items, one under another.",
+    "item": "An item: its trigger and, while it is open, its content, with a line along its foot.",
+    "trigger": "The row that opens and closes the item, a button the width of the item: its label, and an icon before it and the chevron after it.",
+    "leading-icon": "An icon before the label.",
+    "label": "The item's title.",
+    "trailing-icon": "The chevron at the end of the row, which points down while the item is closed and up while it is open.",
+    "content": "The item's text under its trigger, while the item is open."
+  },
+  "variants": {
+    "plain": "The one look: the items one under another with a line between two, no frame and no fill, each trigger a row of a mono label at the control's height."
+  },
+  "sizes": {
+    "xs": "A dense list, such as in a side panel: 28 px rows, a small label.",
+    "sm": "A tight list: 32 px rows, a small label.",
+    "md": "Every accordion of a page: 40 px rows, the control height.",
+    "lg": "A larger list: 44 px rows.",
+    "xl": "The largest list: 48 px rows."
+  },
+  "defaultSize": "md",
+  "states": {
+    "rest": "An item that is closed, not under the pointer, focused or disabled.",
+    "hover": "The pointer is on the trigger of an item that can be opened or closed.",
+    "focus": "A trigger has the keyboard's focus, as `:focus-visible` says.",
+    "open": "An item whose content shows under its trigger: `aria-expanded` is true.",
+    "disabled": "An item that cannot be opened or closed now."
+  },
+  "icons": {
+    "chevron": "chevron-down"
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "border-block-end-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "border-block-end-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "item",
+      "property": "border-block-end-color",
+      "token": "color.border"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "background-color",
+      "value": "transparent"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-family",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-weight",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "text-align",
+      "value": "start"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "color",
+      "token": "color.text-secondary"
+    },
+    {
+      "variant": "*",
+      "state": "hover",
+      "part": "trigger",
+      "property": "background-color",
+      "token": "color.raised"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "trigger",
+      "property": "outline-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "trigger",
+      "property": "outline-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "trigger",
+      "property": "outline-width",
+      "token": "border-width.medium"
+    },
+    {
+      "variant": "*",
+      "state": "focus",
+      "part": "trigger",
+      "property": "outline-offset",
+      "value": "calc(-1 * var(--ws-border-width-medium))"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "color",
+      "token": "color.text"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "font-family",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "font-size",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "font-weight",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "line-height",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-block",
+      "value": "0 var(--ws-space-12)"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "trigger",
+      "property": "color",
+      "token": "color.text-faint"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "leading-icon",
+      "property": "color",
+      "token": "color.text-faint"
+    },
+    {
+      "variant": "*",
+      "state": "disabled",
+      "part": "trailing-icon",
+      "property": "color",
+      "token": "color.text-faint"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "min-height",
+      "size": "xs",
+      "token": "control.height.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-inline",
+      "size": "xs",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-block",
+      "size": "xs",
+      "token": "space.4"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "column-gap",
+      "size": "xs",
+      "token": "control.gap.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-size",
+      "size": "xs",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "line-height",
+      "size": "xs",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "width",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "height",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "min-height",
+      "size": "sm",
+      "token": "control.height.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-inline",
+      "size": "sm",
+      "token": "space.10"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-block",
+      "size": "sm",
+      "token": "space.4"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "column-gap",
+      "size": "sm",
+      "token": "control.gap.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-size",
+      "size": "sm",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "line-height",
+      "size": "sm",
+      "token": "text.label-sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "width",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "height",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "min-height",
+      "size": "md",
+      "token": "control.height.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-inline",
+      "size": "md",
+      "token": "space.14"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-block",
+      "size": "md",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "column-gap",
+      "size": "md",
+      "token": "control.gap.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-size",
+      "size": "md",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "line-height",
+      "size": "md",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "width",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "height",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "min-height",
+      "size": "lg",
+      "token": "control.height.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-inline",
+      "size": "lg",
+      "token": "space.16"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-block",
+      "size": "lg",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "column-gap",
+      "size": "lg",
+      "token": "control.gap.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-size",
+      "size": "lg",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "line-height",
+      "size": "lg",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "width",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "height",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "min-height",
+      "size": "xl",
+      "token": "control.height.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-inline",
+      "size": "xl",
+      "token": "space.16"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "padding-block",
+      "size": "xl",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "column-gap",
+      "size": "xl",
+      "token": "control.gap.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "font-size",
+      "size": "xl",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trigger",
+      "property": "line-height",
+      "size": "xl",
+      "token": "text.label"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "width",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "leading-icon",
+      "property": "height",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "width",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "rest",
+      "part": "trailing-icon",
+      "property": "height",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "size": "xs",
+      "token": "space.8"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "size": "sm",
+      "token": "space.10"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "size": "md",
+      "token": "space.14"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "size": "lg",
+      "token": "space.16"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "padding-inline",
+      "size": "xl",
+      "token": "space.16"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "effect": "Opens the item whose trigger has the focus, or closes it if it is open."
+    },
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Moves the focus to the next or the previous trigger, and into an open item's content where something in it takes the focus. A disabled trigger is passed over."
+    },
+    {
+      "keys": ["ArrowDown", "ArrowUp"],
+      "effect": "Moves the focus to the next or the previous trigger, from the last back to the first. A disabled trigger is passed over."
+    },
+    {
+      "keys": ["Home", "End"],
+      "effect": "Moves the focus to the first or the last trigger."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+    "rules": [
+      "Each trigger is a `button` inside a heading, at the level the page's outline gives it, with `aria-expanded` true while its item is open and `aria-controls` naming its content.",
+      "The content of an open item is a `region` named by its trigger, `aria-labelledby`, where the page has a few items, and hidden from everyone while the item is closed.",
+      "A disabled item's trigger is a disabled button, or has `aria-disabled` true where it keeps the focus.",
+      "The icons are hidden from assistive technology: the trigger's label and `aria-expanded` say what it is and whether it is open.",
+      "An open item is marked by more than its color: its content shows, and its chevron points up."
+    ]
+  },
+  "forcedColors": [
+    "The line along each item's foot is a real border, which forced colors keep in the system's text color.",
+    "An open item stays apart from the others without its color: its content shows under its trigger, and its chevron points up.",
+    "The labels take the system's color of a button's text, and a disabled item's `GrayText`. The icons take the same color as their label: an SVG keeps a color it is given in forced colors, so an icon given the secondary text color needs `ButtonText` set there, or `GrayText` in a disabled item.",
+    "The focus ring is an outline, inside the trigger, which forced colors keep."
+  ],
+  "motion": [
+    "An item opens by growing to its content's height, and closes by shrinking, in `motion.duration.base` with `motion.easing.standard`, and the chevron turns half a turn in the same time, only with `prefers-reduced-motion: no-preference`. With less motion the content shows and hides at once, and the chevron turns at once.",
+    "The fill under the pointer comes and goes at once."
+  ],
+  "content": [
+    "A label is a question or a noun or two in sentence case that names what the item holds: Where is the event?, Tickets, Refunds.",
+    "Keep a label to one line where it can be. A longer one wraps, and the row grows with it.",
+    "The content is text or a few controls. An item that holds a whole page is a page of its own."
+  ],
+  "notes": [
+    "The trigger is the control's row: its least height `control.height`, its gap and its icons the control's at each size, its label the label style, small at xs and sm, as the tabs' labels are. It keeps its padding inline at each size as the tabs do, and the content takes the same, so the text under it starts where the label does.",
+    "The line between two items is `color.border`, decorative, as a table's lines are: an item's label and its trigger's row carry it. It is a border along each item's foot, so forced colors keep it. The last item has no line under it, as nothing lies under it to keep apart.",
+    "A trigger under the pointer is raised, `color.raised`, as everything under the pointer is, across the item's width with no corners, as a table's row is.",
+    "The content's room is the trigger's padding inline, none above, as the trigger's own room is there, and `space.12` below, before the line.",
+    "The accordion names no component token: each state is a role that names its use already, and its measures are the control's, as the tabs have no group of their own.",
+    "The chevron points down while closed and turns half a turn while open. The spec format has no transform, so the state table does not hold the turn.",
+    "One item open at a time, or several, as the page needs: an item that opens closes another only in an accordion that says so.",
+    "An example's items are its own: the item the helper measures is the first, so a gallery's open example opens its first item, its disabled example disables its first item, and every other example has none open."
+  ],
+  "gallery": [
+    "accordion.plain.rest",
+    "accordion.plain.hover",
+    "accordion.plain.focus",
+    "accordion.plain.open",
+    "accordion.plain.disabled",
+    "accordion.plain.rest.xs",
+    "accordion.plain.rest.sm",
+    "accordion.plain.rest.lg",
+    "accordion.plain.rest.xl",
+    "accordion.plain.open.xs",
+    "accordion.plain.open.sm",
+    "accordion.plain.open.lg",
+    "accordion.plain.open.xl"
+  ]
+}

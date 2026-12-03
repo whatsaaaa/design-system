@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The system's path</title>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <!--
+      The system's own path of links, .ws-crumb on an ordered list in a navigation landmark, as
+      the breadcrumb spec's gallery marks its examples at rest, its last part the current one, and
+      current, its first part the current one. The slash is the generated content before each
+      part but the first. The second set is in a part of the page held in the light theme, and the
+      third in prose, whose lists have numbers, an indent and room between their items, and whose
+      links are underlined in the interactive color, none of which the path keeps.
+    -->
+    <nav aria-label="Breadcrumb" data-spec="breadcrumb.slash.rest" data-slot="root">
+      <ol class="ws-crumb">
+        <li data-slot="item"><a href="#writing" data-slot="link">writing</a></li>
+        <li data-slot="item"><a href="#form-builder" data-slot="link">form-builder</a></li>
+        <li data-slot="item">
+          <a href="#conditions" data-slot="link" aria-current="page">conditions</a>
+        </li>
+      </ol>
+    </nav>
+    <nav aria-label="Breadcrumb" data-spec="breadcrumb.slash.current" data-slot="root">
+      <ol class="ws-crumb">
+        <li data-slot="item">
+          <a href="#writing" data-slot="link" aria-current="page">writing</a>
+        </li>
+        <li data-slot="item"><a href="#form-builder" data-slot="link">form-builder</a></li>
+        <li data-slot="item"><a href="#conditions" data-slot="link">conditions</a></li>
+      </ol>
+    </nav>
+    <div data-theme="light">
+      <nav aria-label="Breadcrumb" data-spec="breadcrumb.slash.rest" data-slot="root">
+        <ol class="ws-crumb">
+          <li data-slot="item"><a href="#home" data-slot="link">Home</a></li>
+          <li data-slot="item"><a href="#serbia" data-slot="link">Serbia</a></li>
+          <li data-slot="item">
+            <a href="#novi-sad" data-slot="link" aria-current="page">Novi Sad</a>
+          </li>
+        </ol>
+      </nav>
+      <nav aria-label="Breadcrumb" data-spec="breadcrumb.slash.current" data-slot="root">
+        <ol class="ws-crumb">
+          <li data-slot="item">
+            <a href="#home" data-slot="link" aria-current="page">Home</a>
+          </li>
+          <li data-slot="item"><a href="#serbia" data-slot="link">Serbia</a></li>
+          <li data-slot="item"><a href="#novi-sad" data-slot="link">Novi Sad</a></li>
+        </ol>
+      </nav>
+    </div>
+    <article class="ws-prose">
+      <nav aria-label="Breadcrumb" data-spec="breadcrumb.slash.rest" data-slot="root">
+        <ol class="ws-crumb">
+          <li data-slot="item"><a href="#writing" data-slot="link">writing</a></li>
+          <li data-slot="item"><a href="#form-builder" data-slot="link">form-builder</a></li>
+          <li data-slot="item">
+            <a href="#conditions" data-slot="link" aria-current="page">conditions</a>
+          </li>
+        </ol>
+      </nav>
+      <h1>Conditions</h1>
+    </article>
+  </body>
+</html>

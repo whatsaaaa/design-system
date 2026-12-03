@@ -1,11 +1,12 @@
 /*
- * A gallery of plain HTML that meets the alert, badge, button, card, checkbox, checkbox group,
- * input, key cap, modal, number field, popover, radio group, select, select menu, slider,
- * slideover, stepper, switch, table, tabs, text area, toast, toggle group and tooltip specs, as
- * an implementation's would: every value from a component token or a role, by name. A hover,
- * the press of the pointer or the focus is drawn by the pointer or the keyboard, or by data-demo
- * on the example, as the gallery contract says. An open list, modal, popover, tooltip or
- * slideover is drawn in place, and a toast in the page's flow.
+ * A gallery of plain HTML that meets the accordion, alert, badge, breadcrumb, button, card,
+ * checkbox, checkbox group, dropdown menu, input, key cap, modal, number field, popover, radio
+ * group, select, select menu, slider, slideover, stepper, switch, table, tabs, text area, toast,
+ * toggle group and tooltip specs, as an implementation's would: every value from a component
+ * token or a role, by name. A hover, the press of the pointer or the focus is drawn by the
+ * pointer or the keyboard, or by data-demo on the example, as the gallery contract says. An open
+ * list, modal, popover, tooltip, slideover or dropdown menu is drawn in place, an open accordion
+ * item in its place in the list, and a toast in the page's flow.
  */
 body {
   margin: 0;
@@ -2531,5 +2532,196 @@ svg {
 
   .menu__item[aria-disabled='true'] {
     color: GrayText;
+  }
+}
+
+/*
+ * the breadcrumb: a path of links in the caption face, a slash between two as an element of its
+ * own, and the current part over a line of the brand color, which makes its row as tall
+ */
+
+.crumbs {
+  flex-basis: 100%;
+  font-family: var(--ws-text-caption-font-family);
+  font-size: var(--ws-text-caption-font-size);
+  font-weight: var(--ws-text-caption-font-weight);
+  line-height: var(--ws-text-caption-line-height);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumbs li {
+  display: flex;
+}
+
+.crumbs__separator {
+  margin-inline: var(--ws-space-4);
+  color: var(--ws-color-text-faint);
+}
+
+.crumbs a {
+  color: var(--ws-color-text-secondary);
+  text-decoration: none;
+}
+
+.crumbs a:not([aria-current='page']):is(:hover, [data-demo~='hover'] .crumbs__item:first-child a) {
+  color: var(--ws-color-text);
+}
+
+.crumbs a:is(:focus-visible, [data-demo~='focus'] .crumbs__item:first-child a) {
+  outline: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  outline-offset: 3px;
+}
+
+.crumbs a[aria-current='page'] {
+  border-block-end: var(--ws-border-width-medium) solid var(--ws-color-brand);
+  color: var(--ws-color-text);
+}
+
+/* the accordion: rows of mono labels at the control's height, a line under each but the last */
+
+.accordion {
+  --accordion-height: var(--ws-control-height-md);
+  --accordion-padding-inline: var(--ws-space-14);
+  --accordion-padding-block: var(--ws-space-8);
+  --accordion-gap: var(--ws-control-gap-md);
+  --accordion-icon: var(--ws-control-icon-size-md);
+  --accordion-font-size: var(--ws-text-label-font-size);
+  --accordion-line-height: var(--ws-text-label-line-height);
+
+  flex-basis: 100%;
+}
+
+.accordion[data-size='xs'] {
+  --accordion-height: var(--ws-control-height-xs);
+  --accordion-padding-inline: var(--ws-space-8);
+  --accordion-padding-block: var(--ws-space-4);
+  --accordion-gap: var(--ws-control-gap-xs);
+  --accordion-icon: var(--ws-control-icon-size-xs);
+  --accordion-font-size: var(--ws-text-label-sm-font-size);
+  --accordion-line-height: var(--ws-text-label-sm-line-height);
+}
+
+.accordion[data-size='sm'] {
+  --accordion-height: var(--ws-control-height-sm);
+  --accordion-padding-inline: var(--ws-space-10);
+  --accordion-padding-block: var(--ws-space-4);
+  --accordion-gap: var(--ws-control-gap-sm);
+  --accordion-icon: var(--ws-control-icon-size-sm);
+  --accordion-font-size: var(--ws-text-label-sm-font-size);
+  --accordion-line-height: var(--ws-text-label-sm-line-height);
+}
+
+.accordion[data-size='lg'] {
+  --accordion-height: var(--ws-control-height-lg);
+  --accordion-padding-inline: var(--ws-space-16);
+  --accordion-gap: var(--ws-control-gap-lg);
+  --accordion-icon: var(--ws-control-icon-size-lg);
+}
+
+.accordion[data-size='xl'] {
+  --accordion-height: var(--ws-control-height-xl);
+  --accordion-padding-inline: var(--ws-space-16);
+  --accordion-gap: var(--ws-control-gap-xl);
+  --accordion-icon: var(--ws-control-icon-size-xl);
+}
+
+.accordion__item {
+  border-block-end: var(--ws-border-width-thin) solid var(--ws-color-border);
+}
+
+.accordion__item:last-child {
+  border-block-end: 0;
+}
+
+.accordion__header {
+  margin: 0;
+  font: inherit;
+}
+
+.accordion__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--accordion-height);
+  padding-block: var(--accordion-padding-block);
+  padding-inline: var(--accordion-padding-inline);
+  column-gap: var(--accordion-gap);
+  border: 0;
+  background-color: transparent;
+  color: var(--ws-color-text);
+  font-family: var(--ws-text-label-font-family);
+  font-size: var(--accordion-font-size);
+  font-weight: var(--ws-text-label-font-weight);
+  line-height: var(--accordion-line-height);
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordion__trigger svg {
+  width: var(--accordion-icon);
+  height: var(--accordion-icon);
+  color: var(--ws-color-text-secondary);
+}
+
+.accordion__trigger [data-slot='label'] {
+  flex: 1;
+}
+
+.accordion__trigger:enabled:is(:hover, [data-demo~='hover'] .accordion__item:first-child *) {
+  background-color: var(--ws-color-raised);
+}
+
+/* the ring inside the row, so it covers neither the line nor the row next to it */
+.accordion__trigger:is(:focus-visible, [data-demo~='focus'] .accordion__item:first-child *) {
+  outline: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  outline-offset: calc(-1 * var(--ws-border-width-medium));
+}
+
+.accordion__trigger:disabled {
+  cursor: not-allowed;
+}
+
+.accordion__trigger:disabled,
+.accordion__trigger:disabled svg {
+  color: var(--ws-color-text-faint);
+}
+
+.accordion__trigger[aria-expanded='true'] [data-slot='trailing-icon'] {
+  transform: rotate(180deg);
+}
+
+.accordion__content {
+  padding-block: 0 var(--ws-space-12);
+  padding-inline: var(--accordion-padding-inline);
+  color: var(--ws-color-text);
+  font-family: var(--ws-text-body-sm-font-family);
+  font-size: var(--ws-text-body-sm-font-size);
+  font-weight: var(--ws-text-body-sm-font-weight);
+  line-height: var(--ws-text-body-sm-line-height);
+}
+
+/* an SVG keeps a color of its own, so the icons take their label's system color */
+@media (forced-colors: active) {
+  .accordion__trigger svg {
+    color: ButtonText;
+  }
+
+  .accordion__trigger:disabled svg {
+    color: GrayText;
+  }
+}
+
+/* the chevron turns as the item opens, only for a reader who has not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .accordion [data-slot='trailing-icon'] {
+    transition: transform var(--ws-motion-duration-base) var(--ws-motion-easing-standard);
   }
 }

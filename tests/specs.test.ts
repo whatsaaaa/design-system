@@ -333,8 +333,10 @@ describe('the component pages', () => {
 describe('the specs and the component tier', () => {
   it('has a spec for each component it ships', () => {
     expect(all.map((spec) => spec.component)).toEqual([
+      'accordion',
       'alert',
       'badge',
+      'breadcrumb',
       'button',
       'card',
       'checkbox',

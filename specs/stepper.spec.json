@@ -10,7 +10,7 @@
   ],
   "notFor": [
     "Views of one thing that the reader switches between in any order: that is tabs.",
-    "Where a page is in a site: that is the path above its title, or the navigation.",
+    "Where a page is in a site: that is a breadcrumb, the path above its title, or the navigation.",
     "How much of a task that takes time is done: that is a progress bar."
   ],
   "parts": {

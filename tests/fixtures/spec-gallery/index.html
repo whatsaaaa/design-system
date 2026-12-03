@@ -9,10 +9,10 @@
   </head>
   <body>
     <!--
-      A gallery that meets the alert, badge, button, card, checkbox, checkbox group, dropdown
-      menu, input, key cap, modal, number field, popover, radio group, select, select menu,
-      slider, slideover, stepper, switch, table, tabs, text area, toast, toggle group and tooltip
-      specs, marked as the gallery contract says: each example with its id in data-spec, each
+      A gallery that meets the accordion, alert, badge, breadcrumb, button, card, checkbox,
+      checkbox group, dropdown menu, input, key cap, modal, number field, popover, radio group,
+      select, select menu, slider, slideover, stepper, switch, table, tabs, text area, toast,
+      toggle group and tooltip specs, marked as the gallery contract says: each example with its id in data-spec, each
       part with its name in data-slot. Each input with an error, and each input at rest in a size
       other than the default, shows twice: with its icons and without them. A number field draws
       its two step buttons in every example. A disabled checkbox shows twice: unchecked, and
@@ -26,7 +26,10 @@
       checked item and a disabled one. A table's selected example checks its first row's
       checkbox, a row of tabs' current example makes its first tab the current one, and a
       stepper's current example its first step, its done example its first step done and its
-      second current, and its other examples none. An alert shows every part, and its danger kind
+      second current, and its other examples none. A breadcrumb's current example makes its
+      first part the current one, and every other example its last, with a slash between two
+      parts as an element of its own. An accordion's open example opens its first item, its
+      disabled example disables it, and its other examples open none. An alert shows every part, and its danger kind
       its actions too. A key cap is in a line of text. The last fields and a badge are in a part
       of the page held in the light theme.
     -->
@@ -7376,6 +7379,1277 @@ Please seat us together, near the stage.</textarea>
                 <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /></svg
               ><span class="menu__label">Delete</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>breadcrumb</h2>
+      <nav
+        class="crumbs"
+        aria-label="Breadcrumb"
+        data-spec="breadcrumb.slash.rest"
+        data-slot="root"
+      >
+        <ol>
+          <li class="crumbs__item"><a href="#home" data-slot="link">Home</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item"><a href="#serbia" data-slot="link">Serbia</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item">
+            <a href="#novi-sad" data-slot="link" aria-current="page">Novi Sad</a>
+          </li>
+        </ol>
+      </nav>
+      <nav
+        class="crumbs"
+        aria-label="Breadcrumb"
+        data-spec="breadcrumb.slash.hover"
+        data-slot="root"
+        data-demo="hover"
+      >
+        <ol>
+          <li class="crumbs__item"><a href="#home" data-slot="link">Home</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item"><a href="#serbia" data-slot="link">Serbia</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item">
+            <a href="#novi-sad" data-slot="link" aria-current="page">Novi Sad</a>
+          </li>
+        </ol>
+      </nav>
+      <nav
+        class="crumbs"
+        aria-label="Breadcrumb"
+        data-spec="breadcrumb.slash.focus"
+        data-slot="root"
+        data-demo="focus"
+      >
+        <ol>
+          <li class="crumbs__item"><a href="#home" data-slot="link">Home</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item"><a href="#serbia" data-slot="link">Serbia</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item">
+            <a href="#novi-sad" data-slot="link" aria-current="page">Novi Sad</a>
+          </li>
+        </ol>
+      </nav>
+      <nav
+        class="crumbs"
+        aria-label="Breadcrumb"
+        data-spec="breadcrumb.slash.current"
+        data-slot="root"
+      >
+        <ol>
+          <li class="crumbs__item">
+            <a href="#home" data-slot="link" aria-current="page">Home</a>
+          </li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item"><a href="#serbia" data-slot="link">Serbia</a></li>
+          <li
+            class="crumbs__separator"
+            data-slot="separator"
+            role="presentation"
+            aria-hidden="true"
+          >
+            /
+          </li>
+          <li class="crumbs__item"><a href="#novi-sad" data-slot="link">Novi Sad</a></li>
+        </ol>
+      </nav>
+    </section>
+    <section>
+      <h2>accordion</h2>
+      <div class="accordion" data-spec="accordion.plain.rest" data-slot="root">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-1-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-1-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-1-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-1-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-1-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-1-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-1-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-1-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-1-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-1-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-1-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-1-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.hover" data-slot="root" data-demo="hover">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-2-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-2-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-2-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-2-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-2-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-2-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-2-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-2-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-2-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-2-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-2-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-2-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.focus" data-slot="root" data-demo="focus">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-3-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-3-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-3-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-3-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-3-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-3-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-3-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-3-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-3-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-3-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-3-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-3-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.open" data-slot="root">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-4-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="true"
+              aria-controls="accordion-4-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-4-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-4-0-trigger"
+            data-slot="content"
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-4-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-4-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-4-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-4-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-4-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-4-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-4-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-4-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.disabled" data-slot="root">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-5-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-5-0"
+              disabled
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-5-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-5-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-5-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-5-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-5-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-5-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-5-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-5-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-5-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-5-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>accordion sizes</h2>
+      <div class="accordion" data-spec="accordion.plain.rest.xs" data-slot="root" data-size="xs">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-6-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-6-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-6-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-6-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-6-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-6-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-6-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-6-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-6-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-6-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-6-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-6-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.open.xs" data-slot="root" data-size="xs">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-7-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="true"
+              aria-controls="accordion-7-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-7-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-7-0-trigger"
+            data-slot="content"
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-7-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-7-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-7-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-7-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-7-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-7-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-7-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-7-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.rest.sm" data-slot="root" data-size="sm">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-8-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-8-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-8-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-8-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-8-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-8-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-8-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-8-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-8-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-8-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-8-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-8-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.open.sm" data-slot="root" data-size="sm">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-9-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="true"
+              aria-controls="accordion-9-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-9-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-9-0-trigger"
+            data-slot="content"
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-9-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-9-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-9-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-9-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-9-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-9-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-9-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-9-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.rest.lg" data-slot="root" data-size="lg">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-10-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-10-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-10-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-10-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-10-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-10-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-10-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-10-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-10-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-10-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-10-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-10-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.open.lg" data-slot="root" data-size="lg">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-11-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="true"
+              aria-controls="accordion-11-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-11-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-11-0-trigger"
+            data-slot="content"
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-11-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-11-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-11-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-11-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-11-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-11-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-11-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-11-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.rest.xl" data-slot="root" data-size="xl">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-12-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-12-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-12-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-12-0-trigger"
+            data-slot="content"
+            hidden
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-12-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-12-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-12-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-12-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-12-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-12-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-12-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-12-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-spec="accordion.plain.open.xl" data-slot="root" data-size="xl">
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-13-0-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="true"
+              aria-controls="accordion-13-0"
+            >
+              <svg data-slot="leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" /></svg
+              ><span data-slot="label">Where is the event?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-13-0"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-13-0-trigger"
+            data-slot="content"
+          >
+            In Novi Sad, Serbia, in the hall of the Matica srpska library.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-13-1-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-13-1"
+            >
+              <span data-slot="label">How do I get a ticket?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-13-1"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-13-1-trigger"
+            data-slot="content"
+            hidden
+          >
+            Register on the event page. Jelena Petrović sends the tickets by email.
+          </div>
+        </div>
+        <div class="accordion__item" data-slot="item">
+          <h3 class="accordion__header">
+            <button
+              type="button"
+              id="accordion-13-2-trigger"
+              class="accordion__trigger"
+              data-slot="trigger"
+              aria-expanded="false"
+              aria-controls="accordion-13-2"
+            >
+              <span data-slot="label">Can I get a refund?</span
+              ><svg data-slot="trailing-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id="accordion-13-2"
+            class="accordion__content"
+            role="region"
+            aria-labelledby="accordion-13-2-trigger"
+            data-slot="content"
+            hidden
+          >
+            Up to a week before the event, in full.
           </div>
         </div>
       </div>
