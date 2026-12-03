@@ -650,7 +650,7 @@
       "The button has `aria-haspopup` set to menu, `aria-expanded`, which says whether the menu is open, and `aria-controls`, which names it. Its name says what the actions are on, where an icon alone shows: Actions for Jelena Petrović.",
       "The list has the role `menu`, named by its button with `aria-labelledby`. An action is a `menuitem`, an item that checks a `menuitemcheckbox` and an item of a group of which one is picked a `menuitemradio`, each with `aria-checked`.",
       "A group with a label has the role `group`, named by its label. The line between two groups has the role `separator`.",
-      "A disabled item has `aria-disabled` true and stays in the list, so the reader hears it is there and cannot be chosen now.",
+      "A disabled item has `aria-disabled` true, and is skipped by the arrow keys.",
       "An item's keys are given in `aria-keyshortcuts`, such as Control+D, and the key caps are hidden from assistive technology, so an item's name is its label. Its icon and its tick are hidden too: the tick's meaning is in `aria-checked`.",
       "When the menu closes, the focus goes back to its button, unless an action moved it on, such as one that opened a modal."
     ]
@@ -670,7 +670,7 @@
     "An item is a verb, or a verb and what it acts on, in sentence case and without a period: Rename, Duplicate registration, Delete.",
     "An item that checks says the setting it turns on: Show cancelled registrations. An item of a group that picks says its value, and the group's label what is picked: Sort by, then Name and Date.",
     "A group's label says what its items share, in a word or two: Export.",
-    "The keys of an item's shortcut as the key cap spec writes them, each in a cap of its own: Ctrl D."
+    "The keys of an item's shortcut as the key cap spec writes them, each in a cap of its own: Ctrl d."
   ],
   "notes": [
     "It is a list of the overlay, as the select's list is: `overlay.list` gives its corners and the room around its groups. Its rows are the `menu` pattern, which the select's list draws too with roles of the same values.",

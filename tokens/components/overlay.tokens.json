@@ -1,6 +1,6 @@
 {
   "overlay": {
-    "$description": "What every panel over the page shares, a select's list, a modal's and a slideover's window, a popover, a tooltip and a toast: the surface color in an edge, with no shadow, as the system draws edges and no shadows. Each sits at its own distance from what it belongs to, so each shape has its own radius and padding.",
+    "$description": "What every panel over the page shares, a select's and a dropdown menu's list, a modal's and a slideover's window, a popover, a tooltip and a toast: the surface color in an edge, with no shadow, as the system draws edges and no shadows. Each sits at its own distance from what it belongs to, so each shape has its own radius and padding.",
     "bg": { "rest": { "$type": "color", "$value": "{color.surface}" } },
     "border": {
       "rest": {
@@ -12,7 +12,7 @@
     "border-width": { "$type": "dimension", "$value": "{border-width.thin}" },
     "list": {
       "$type": "dimension",
-      "$description": "The list of a select and a select menu: a control's corners, and a little room around its options.",
+      "$description": "The list of a select, a select menu and a dropdown menu: a control's corners, and a little room around its options and items.",
       "radius": { "$value": "{radius.md}" },
       "padding": { "$value": "{space.4}" }
     },
