@@ -97,4 +97,40 @@ test.describe('the path above a page title', () => {
     expect(links).toEqual(line)
     await context.close()
   })
+
+  test('draws a link of a path of links in the text color under the pointer in the docs theme, and a link in prose in the interactive color', async ({
+    page,
+  }) => {
+    await open(page, '/docs/sample/conditions')
+    await page
+      .locator('.vp-doc')
+      .first()
+      .evaluate((doc) =>
+        doc.insertAdjacentHTML(
+          'afterbegin',
+          '<nav aria-label="Breadcrumb"><ol class="ws-crumb"><li><a href="#writing">writing</a></li><li><a href="#conditions" aria-current="page">conditions</a></li></ol></nav><p><a href="#plain">a plain link</a></p>',
+        ),
+      )
+    /** A color role as the page resolves it. */
+    const role = (name: string) =>
+      page.evaluate((name) => {
+        const probe = document.body.appendChild(document.createElement('div'))
+        probe.style.color = `var(--ws-color-${name})`
+        const { color } = getComputedStyle(probe)
+        probe.remove()
+        return color
+      }, name)
+    const [text, interactive] = [await role('text'), await role('interactive')]
+    expect(text).not.toBe(interactive)
+    for (const [link, color] of [
+      [
+        page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'writing' }),
+        text,
+      ],
+      [page.getByRole('link', { name: 'a plain link' }), interactive],
+    ] as const) {
+      await link.hover()
+      expect(await link.evaluate((link) => getComputedStyle(link).color)).toBe(color)
+    }
+  })
 })

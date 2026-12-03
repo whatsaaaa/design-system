@@ -43,7 +43,7 @@
   transition: none;
 }
 
-.vp-doc a:hover {
+.vp-doc a:where(:not(.ws-crumb a)):hover {
   color: var(--ws-color-interactive);
 }
 
