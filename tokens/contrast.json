@@ -245,6 +245,36 @@
       "use": "The bar of a toast of the neutral kind, on the overlay"
     },
     {
+      "foreground": "menu.item.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The label of a menu's item, on the overlay"
+    },
+    {
+      "foreground": "menu.item.icon.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The icon of a menu's item, on the overlay"
+    },
+    {
+      "foreground": "menu.label.text.rest",
+      "background": "overlay.bg.rest",
+      "min": 4.5,
+      "use": "The label of a menu's group, on the overlay"
+    },
+    {
+      "foreground": "menu.indicator.icon.rest",
+      "background": "overlay.bg.rest",
+      "min": 3,
+      "use": "The tick of a menu's checked item, on the overlay"
+    },
+    {
+      "foreground": "menu.indicator.icon.rest",
+      "background": "menu.item.bg.hover",
+      "min": 3,
+      "use": "The tick of a menu's checked item, on the fill of the highlighted one"
+    },
+    {
       "foreground": "color.danger",
       "background": "color.surface",
       "min": 3,

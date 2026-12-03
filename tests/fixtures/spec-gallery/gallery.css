@@ -2378,3 +2378,158 @@ svg {
     color: CanvasText;
   }
 }
+
+/* the dropdown menu, open in place under its button: a list of the overlay, and the menu's rows */
+
+.menu-demo {
+  --item-padding-inline: var(--ws-menu-item-padding-inline-md);
+  --item-padding-block: var(--ws-menu-item-padding-block-md);
+  --label-padding-block: var(--ws-menu-label-padding-block-md);
+  --item-gap: var(--ws-control-gap-md);
+  --item-icon-size: var(--ws-control-icon-size-md);
+  --item-font-size: var(--ws-text-body-font-size);
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  row-gap: var(--ws-space-4);
+}
+
+.menu-demo[data-size='xs'] {
+  --item-padding-inline: var(--ws-menu-item-padding-inline-xs);
+  --item-padding-block: var(--ws-menu-item-padding-block-xs);
+  --label-padding-block: var(--ws-menu-label-padding-block-xs);
+  --item-gap: var(--ws-control-gap-xs);
+  --item-icon-size: var(--ws-control-icon-size-xs);
+  --item-font-size: var(--ws-text-body-sm-font-size);
+}
+
+.menu-demo[data-size='sm'] {
+  --item-padding-inline: var(--ws-menu-item-padding-inline-sm);
+  --item-padding-block: var(--ws-menu-item-padding-block-sm);
+  --label-padding-block: var(--ws-menu-label-padding-block-sm);
+  --item-gap: var(--ws-control-gap-sm);
+  --item-icon-size: var(--ws-control-icon-size-sm);
+  --item-font-size: var(--ws-text-body-sm-font-size);
+}
+
+.menu-demo[data-size='lg'] {
+  --item-padding-inline: var(--ws-menu-item-padding-inline-lg);
+  --item-padding-block: var(--ws-menu-item-padding-block-lg);
+  --label-padding-block: var(--ws-menu-label-padding-block-lg);
+  --item-gap: var(--ws-control-gap-lg);
+  --item-icon-size: var(--ws-control-icon-size-lg);
+}
+
+.menu-demo[data-size='xl'] {
+  --item-padding-inline: var(--ws-menu-item-padding-inline-xl);
+  --item-padding-block: var(--ws-menu-item-padding-block-xl);
+  --label-padding-block: var(--ws-menu-label-padding-block-xl);
+  --item-gap: var(--ws-control-gap-xl);
+  --item-icon-size: var(--ws-control-icon-size-xl);
+}
+
+.menu {
+  box-sizing: border-box;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  border: var(--ws-overlay-border-width) solid var(--ws-overlay-border-rest);
+  border-radius: var(--ws-overlay-list-radius);
+  background-color: var(--ws-overlay-bg-rest);
+}
+
+.menu__group {
+  isolation: isolate;
+  padding: var(--ws-overlay-list-padding);
+}
+
+.menu__group-label {
+  padding: var(--label-padding-block) var(--item-padding-inline);
+  color: var(--ws-menu-label-text-rest);
+  font-family: var(--ws-text-overline-font-family);
+  font-size: var(--ws-text-overline-font-size);
+  font-weight: var(--ws-text-overline-font-weight);
+  line-height: var(--ws-text-overline-line-height);
+  letter-spacing: var(--ws-text-overline-letter-spacing);
+  text-transform: uppercase;
+}
+
+.menu__item {
+  position: relative;
+  display: flex;
+  align-items: start;
+  column-gap: var(--item-gap);
+  padding: var(--item-padding-block) var(--item-padding-inline);
+  color: var(--ws-menu-item-text-rest);
+  font-family: var(--ws-font-family-sans);
+  font-size: var(--item-font-size);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.menu__label {
+  flex: 1;
+}
+
+/* an icon, the tick and the keys stand on the middle of the label's line */
+.menu__icon,
+.menu__tick {
+  width: var(--item-icon-size);
+  height: var(--item-icon-size);
+  margin-block: calc((1lh - var(--item-icon-size)) / 2);
+}
+
+.menu__icon {
+  color: var(--ws-menu-item-icon-rest);
+}
+
+.menu__tick {
+  color: var(--ws-menu-indicator-icon-rest);
+}
+
+.menu__kbds {
+  display: inline-flex;
+  align-self: center;
+  column-gap: var(--ws-space-2);
+}
+
+/* the item the pointer or the arrow keys are on, marked by a fill inside its box */
+.menu__item[data-highlighted]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--ws-border-width-thin);
+  border-radius: var(--ws-menu-item-radius);
+  background-color: var(--ws-menu-item-bg-hover);
+}
+
+/* a disabled item is faint, its icon and its keys too */
+.menu__item[aria-disabled='true'] {
+  color: var(--ws-menu-item-text-disabled);
+
+  & :is(.menu__icon, .kbd) {
+    color: inherit;
+  }
+}
+
+/* a border, not a fill: forced colors keep a border and paint a fill as the list */
+.menu__separator {
+  border-block-end: var(--ws-border-width-thin) solid var(--ws-color-border);
+}
+
+/* the highlighted item is outlined in Highlight, as its fill is gone, a disabled one is GrayText,
+   and an SVG keeps a color of its own, so the icons and the tick take the system's text color */
+@media (forced-colors: active) {
+  .menu__item[data-highlighted]::before {
+    border: var(--ws-border-width-thin) solid Highlight;
+  }
+
+  .menu__icon,
+  .menu__tick {
+    color: CanvasText;
+  }
+
+  .menu__item[aria-disabled='true'] {
+    color: GrayText;
+  }
+}

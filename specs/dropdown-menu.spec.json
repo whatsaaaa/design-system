@@ -1,0 +1,690 @@
+{
+  "$schema": "./spec.schema.json",
+  "component": "dropdown-menu",
+  "title": "Dropdown menu",
+  "status": "draft",
+  "summary": "A list of actions that opens from a button, on a list of the overlay: each item a row with its label, and an icon, its keys or a tick where it has one, in groups apart by a line.",
+  "use": [
+    "Actions on one thing that do not all fit beside it, behind one button: Rename, Duplicate and Delete on a registration's row.",
+    "A few settings of a view, each an item that checks, or one of a group that picks: Show cancelled registrations, or Sort by name or by date."
+  ],
+  "notFor": [
+    "A value of a form, chosen from a list: that is a select, or a select menu for a long list.",
+    "One action or two: those are buttons, shown where they act.",
+    "Going to another page: that is a link, or the tabs.",
+    "More than a list of actions, such as a short form: that is a popover."
+  ],
+  "parts": {
+    "content": "The list: a panel of the overlay under its button, as wide as its longest item.",
+    "group": "A group of items, and the room around them.",
+    "group-label": "A group's name, above its items: an overline, which starts where an item's label does.",
+    "item": "An item: its label in the value's type, after its icon where it has one and before its keys or its tick.",
+    "item-highlight": "What marks the item the pointer or the arrow keys are on: a fill under it, inside its box.",
+    "item-icon": "An icon before an item's label.",
+    "item-kbds": "The keys of an item's shortcut, at the end of its row, each a key cap as the key cap spec draws it.",
+    "item-indicator": "The tick at the end of an item that is checked, or that is the one picked of its group.",
+    "item-disabled": "An item that cannot be chosen now, faint, its icon and its keys too.",
+    "separator": "The line between two groups."
+  },
+  "variants": {
+    "list": "The one look: a list of the overlay under its button."
+  },
+  "sizes": {
+    "xs": "A dense row, such as an action in a table's head.",
+    "sm": "A bar or a toolbar.",
+    "md": "Every other menu, as its button is md.",
+    "lg": "Beside the lg controls of a form a page leads to.",
+    "xl": "Beside the xl controls of a landing page."
+  },
+  "defaultSize": "md",
+  "states": {
+    "open": "It is open under its button, on its first item, which is highlighted, as the keyboard opens it."
+  },
+  "icons": {
+    "checked": "check"
+  },
+  "stateTable": [
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "background-color",
+      "token": "overlay.bg.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-width",
+      "token": "overlay.border-width"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-color",
+      "token": "overlay.border.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "border-radius",
+      "token": "overlay.list.radius"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "content",
+      "property": "box-shadow",
+      "value": "none"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group",
+      "property": "padding-inline",
+      "token": "overlay.list.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group",
+      "property": "padding-block",
+      "token": "overlay.list.padding"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "color",
+      "token": "menu.label.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "font-family",
+      "token": "text.overline"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "font-size",
+      "token": "text.overline"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "font-weight",
+      "token": "text.overline"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "text-transform",
+      "value": "uppercase"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "color",
+      "token": "menu.item.text.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "font-family",
+      "token": "font.family.sans"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-highlight",
+      "property": "background-color",
+      "token": "menu.item.bg.hover"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-highlight",
+      "property": "border-radius",
+      "token": "menu.item.radius"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "color",
+      "token": "menu.item.icon.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "color",
+      "token": "menu.indicator.icon.rest"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-disabled",
+      "property": "color",
+      "token": "menu.item.text.disabled"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "separator",
+      "property": "border-block-end-style",
+      "value": "solid"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "separator",
+      "property": "border-block-end-width",
+      "token": "border-width.thin"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "separator",
+      "property": "border-block-end-color",
+      "token": "color.border"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-inline",
+      "size": "xs",
+      "token": "menu.item.padding-inline.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-block",
+      "size": "xs",
+      "token": "menu.label.padding-block.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "font-size",
+      "size": "xs",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "xs",
+      "token": "menu.item.padding-inline.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-block",
+      "size": "xs",
+      "token": "menu.item.padding-block.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "column-gap",
+      "size": "xs",
+      "token": "control.gap.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "width",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "height",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "width",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "height",
+      "size": "xs",
+      "token": "control.icon-size.xs"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-inline",
+      "size": "sm",
+      "token": "menu.item.padding-inline.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-block",
+      "size": "sm",
+      "token": "menu.label.padding-block.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "font-size",
+      "size": "sm",
+      "token": "text.body-sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "sm",
+      "token": "menu.item.padding-inline.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-block",
+      "size": "sm",
+      "token": "menu.item.padding-block.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "column-gap",
+      "size": "sm",
+      "token": "control.gap.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "width",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "height",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "width",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "height",
+      "size": "sm",
+      "token": "control.icon-size.sm"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-inline",
+      "size": "md",
+      "token": "menu.item.padding-inline.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-block",
+      "size": "md",
+      "token": "menu.label.padding-block.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "font-size",
+      "size": "md",
+      "token": "text.body"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "md",
+      "token": "menu.item.padding-inline.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-block",
+      "size": "md",
+      "token": "menu.item.padding-block.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "column-gap",
+      "size": "md",
+      "token": "control.gap.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "width",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "height",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "width",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "height",
+      "size": "md",
+      "token": "control.icon-size.md"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-inline",
+      "size": "lg",
+      "token": "menu.item.padding-inline.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-block",
+      "size": "lg",
+      "token": "menu.label.padding-block.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "font-size",
+      "size": "lg",
+      "token": "text.body"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "lg",
+      "token": "menu.item.padding-inline.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-block",
+      "size": "lg",
+      "token": "menu.item.padding-block.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "column-gap",
+      "size": "lg",
+      "token": "control.gap.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "width",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "height",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "width",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "height",
+      "size": "lg",
+      "token": "control.icon-size.lg"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-inline",
+      "size": "xl",
+      "token": "menu.item.padding-inline.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "group-label",
+      "property": "padding-block",
+      "size": "xl",
+      "token": "menu.label.padding-block.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "font-size",
+      "size": "xl",
+      "token": "text.body"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-inline",
+      "size": "xl",
+      "token": "menu.item.padding-inline.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "padding-block",
+      "size": "xl",
+      "token": "menu.item.padding-block.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item",
+      "property": "column-gap",
+      "size": "xl",
+      "token": "control.gap.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "width",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-icon",
+      "property": "height",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "width",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    },
+    {
+      "variant": "*",
+      "state": "open",
+      "part": "item-indicator",
+      "property": "height",
+      "size": "xl",
+      "token": "control.icon-size.xl"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space", "ArrowDown"],
+      "effect": "On its button, opens the menu with the focus on its first item."
+    },
+    {
+      "keys": ["ArrowUp"],
+      "effect": "On its button, opens the menu with the focus on its last item."
+    },
+    {
+      "keys": ["ArrowDown", "ArrowUp"],
+      "effect": "Moves to the next or the previous item, past a disabled one."
+    },
+    {
+      "keys": ["Home", "End"],
+      "effect": "Moves to the first or the last item."
+    },
+    {
+      "keys": ["A letter"],
+      "effect": "Moves to the next item whose label starts with it."
+    },
+    {
+      "keys": ["Enter"],
+      "effect": "Does the item's action, or checks it or picks it, and closes the menu, with the focus back on its button."
+    },
+    {
+      "keys": ["Space"],
+      "effect": "On an item that checks or picks, checks it or picks it and keeps the menu open. On an action, does it, as Enter."
+    },
+    {
+      "keys": ["Escape"],
+      "effect": "Closes the menu, with the focus back on its button."
+    },
+    {
+      "keys": ["Tab", "Shift+Tab"],
+      "effect": "Closes the menu, and moves the focus on from its button to the next or the previous control."
+    }
+  ],
+  "aria": {
+    "pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+    "rules": [
+      "The button has `aria-haspopup` set to menu, `aria-expanded`, which says whether the menu is open, and `aria-controls`, which names it. Its name says what the actions are on, where an icon alone shows: Actions for Jelena Petrović.",
+      "The list has the role `menu`, named by its button with `aria-labelledby`. An action is a `menuitem`, an item that checks a `menuitemcheckbox` and an item of a group of which one is picked a `menuitemradio`, each with `aria-checked`.",
+      "A group with a label has the role `group`, named by its label. The line between two groups has the role `separator`.",
+      "A disabled item has `aria-disabled` true and stays in the list, so the reader hears it is there and cannot be chosen now.",
+      "An item's keys are given in `aria-keyshortcuts`, such as Control+D, and the key caps are hidden from assistive technology, so an item's name is its label. Its icon and its tick are hidden too: the tick's meaning is in `aria-checked`.",
+      "When the menu closes, the focus goes back to its button, unless an action moved it on, such as one that opened a modal."
+    ]
+  },
+  "forcedColors": [
+    "The list's edge is a real border, which forced colors keep in the system's colors, so the menu stands apart from the page under it, which forced colors paint in the same color as the list.",
+    "The item the pointer or the arrow keys are on is outlined in `Highlight`, as its fill is gone.",
+    "A disabled item takes `GrayText`, so it stays apart from the items that can be chosen.",
+    "The line between two groups is a real border, which forced colors keep in the system's color for text, and the group labels keep the groups apart too.",
+    "The icons and the tick take the system's text color, so a checked or picked item keeps its mark. Each key cap keeps its own edge, as the key cap spec says."
+  ],
+  "motion": [
+    "The list fades in and grows a little from its button in `motion.duration.fast`, with `motion.easing.out`, and goes as it came, with `motion.easing.in`. With `prefers-reduced-motion: reduce` it only fades.",
+    "The fill under the highlighted item moves at once, with the pointer and the keys: it has no transition."
+  ],
+  "content": [
+    "An item is a verb, or a verb and what it acts on, in sentence case and without a period: Rename, Duplicate registration, Delete.",
+    "An item that checks says the setting it turns on: Show cancelled registrations. An item of a group that picks says its value, and the group's label what is picked: Sort by, then Name and Date.",
+    "A group's label says what its items share, in a word or two: Export.",
+    "The keys of an item's shortcut as the key cap spec writes them, each in a cap of its own: Ctrl D."
+  ],
+  "notes": [
+    "It is a list of the overlay, as the select's list is: `overlay.list` gives its corners and the room around its groups. Its rows are the `menu` pattern, which the select's list draws too with roles of the same values.",
+    "The highlighted item and a disabled item are each a part, as the select's highlighted option is: an item is in its state among others in one open menu. A gallery gives each its own slot, or an implementation's map of parts names the slot that draws it, such as a pseudo-element of the item for its fill.",
+    "An item's keys are key caps, as the key cap spec draws them: they stay in their own edge and the text color on the highlighted item's fill, and go faint with a disabled item's label. The line between two groups is `color.border`, decorative, as a table's lines are, and forced colors keep it as a border.",
+    "An item in the danger color is left out: an action that cannot be undone asks in a modal, whose danger button carries it. A submenu, an item's description under its label and an item that is a link are left out of this draft.",
+    "Its width is its longest item's, and never more than the screen less `space.16` on each side.",
+    "A gallery draws the menu open in place, under its button and inside the example, not in a layer at the end of the page, so that a test finds it by the example's id. Its first item is highlighted, as the keyboard opens it. Its examples show a group with a label, an icon, the keys of a shortcut, a separator, a checked item and a disabled one."
+  ],
+  "gallery": [
+    "dropdown-menu.list.open",
+    "dropdown-menu.list.open.xs",
+    "dropdown-menu.list.open.sm",
+    "dropdown-menu.list.open.lg",
+    "dropdown-menu.list.open.xl"
+  ]
+}

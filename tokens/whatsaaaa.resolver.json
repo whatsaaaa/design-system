@@ -28,6 +28,9 @@
           "$ref": "components/field.tokens.json"
         },
         {
+          "$ref": "components/menu.tokens.json"
+        },
+        {
           "$ref": "components/overlay.tokens.json"
         },
         {
