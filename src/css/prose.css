@@ -417,15 +417,23 @@
  *       <li><a href="/writing/form-builder/conditions" aria-current="page">conditions</a></li>
  *     </ol>
  *   </nav>
+ *   <h1>Conditions</h1>
  *
  * Each part is a box of its own, so a line under one makes the row as tall as the line. In
- * prose, the list keeps none of a list's indent, numbers and room.
+ * prose, the list keeps none of a list's indent, numbers and room. A title right after the nav
+ * has the room above it that it has after the line of text. A browser without :has() sets it
+ * right under the path.
  */
 ol.ws-crumb {
   display: flex;
   flex-wrap: wrap;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+nav:has(> ol.ws-crumb) + h1 {
+  margin-top: var(--ws-space-12);
 }
 
 ol.ws-crumb > li {

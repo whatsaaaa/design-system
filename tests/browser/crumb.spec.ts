@@ -56,4 +56,45 @@ test.describe('the path above a page title', () => {
     expect(await spoken(page, '.ws-crumb')).toBe('writingform-builderconditions')
     await context.close()
   })
+
+  test('starts a path of links at the top of prose, with the room above the title the line of text leaves', async ({
+    browser,
+  }) => {
+    const { context, page } = await gallery(browser)
+    await page.goto(`${ORIGIN}/crumbs.html`)
+    // the line of text above a title, as the usage guide writes it, in prose of its own
+    await page
+      .locator('article.ws-prose')
+      .evaluate((article) =>
+        article.insertAdjacentHTML(
+          'afterend',
+          '<article class="ws-prose"><p class="ws-crumb"><span>writing</span><span>form-builder</span><span>conditions</span></p><h1>Conditions</h1></article>',
+        ),
+      )
+    const room = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('div'))
+      probe.style.height = 'var(--ws-space-12)'
+      const { height } = probe.getBoundingClientRect()
+      probe.remove()
+      return height
+    })
+    expect(room).toBe(12)
+    const [links, line] = await page.locator('article.ws-prose').evaluateAll((articles) =>
+      articles.map((article) => {
+        // a top of its own, as in a column of a grid, where a margin inside the article shows
+        article.style.display = 'flow-root'
+        const path = article.firstElementChild!
+        const first = path.querySelector('ol') ?? path
+        return {
+          above: first.getBoundingClientRect().top - article.getBoundingClientRect().top,
+          below:
+            article.querySelector('h1')!.getBoundingClientRect().top -
+            path.getBoundingClientRect().bottom,
+        }
+      }),
+    )
+    expect(line).toEqual({ above: 0, below: room })
+    expect(links).toEqual(line)
+    await context.close()
+  })
 })
