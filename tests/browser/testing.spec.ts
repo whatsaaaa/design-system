@@ -21,6 +21,7 @@ import { ORIGIN, gallery } from './spec-gallery.ts'
 const pseudoParts: Record<string, Record<string, string>> = {
   checkbox: { required: 'label::after' },
   'checkbox-group': { required: 'legend::after' },
+  'dropdown-menu': { 'item-highlight': 'item::before' },
   input: { placeholder: 'root::placeholder', required: 'label::after' },
   'number-field': { placeholder: 'root::placeholder', required: 'label::after' },
   'radio-group': { required: 'legend::after' },
@@ -49,6 +50,7 @@ test('the specs it checks are the published ones', () => {
     'card',
     'checkbox',
     'checkbox-group',
+    'dropdown-menu',
     'input',
     'kbd',
     'modal',
@@ -80,6 +82,7 @@ const leastChecks: Record<string, number> = {
   card: 60,
   checkbox: 300,
   'checkbox-group': 500,
+  'dropdown-menu': 300,
   input: 300,
   kbd: 25,
   modal: 50,
@@ -547,6 +550,7 @@ test('a part that loses its edge in forced colors fails', async () => {
 const oneSided: [string, string][] = [
   ['card', 'header'],
   ['card', 'body'],
+  ['dropdown-menu', 'separator'],
   ['modal', 'header'],
   ['select', 'separator'],
   ['select-menu', 'search'],
@@ -577,19 +581,26 @@ for (const [name, part] of oneSided)
       )
   })
 
-for (const name of ['select', 'select-menu'])
+/** The specs whose list has a separator, with the kind of their examples and its class there. */
+const separated: [string, string, string][] = [
+  ['select', 'outline', '.select__separator'],
+  ['select-menu', 'outline', '.select__separator'],
+  ['dropdown-menu', 'list', '.menu__separator'],
+]
+
+for (const [name, kind, separator] of separated)
   test(`a separator of a ${name}'s list drawn as a fill, which forced colors paint in the list's color, fails`, async () => {
     // the line as a fill of the edge's color, in place of the spec's border, which forced colors
     // keep in the system's color for text
     await page.addStyleTag({
-      content: `.select__separator {
+      content: `${separator} {
         border: none;
         height: var(--ws-border-width-thin);
         background-color: var(--ws-color-border);
       }`,
     })
     const { failures } = await checkSpec(page, name, fixture(name))
-    const open = ['', '.xs', '.sm', '.lg', '.xl'].map((size) => `${name}.outline.open${size}`)
+    const open = ['', '.xs', '.sm', '.lg', '.xl'].map((size) => `${name}.${kind}.open${size}`)
     expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
       new Set(
         ['dark', 'light'].flatMap((theme) =>
@@ -602,7 +613,7 @@ for (const name of ['select', 'select-menu'])
     expect(failures.map(({ message }) => message)).toContainEqual(
       expect.stringMatching(
         new RegExp(
-          `^${name}\\.outline\\.open: separator loses its border-block-end in forced colors: ` +
+          `^${name}\\.${kind}\\.open: separator loses its border-block-end in forced colors: ` +
             'border-block-end 0px none ',
         ),
       ),
@@ -824,11 +835,11 @@ test('a key cap and an alert that keep a ring beside their edge fail', async () 
 })
 
 test('an overlay drawn with a ring of the divider color, in place of its edge, fails', async () => {
-  // a popover, a tooltip, a slideover and a toast as a component library draws them: a ring, a
-  // box shadow, in the divider color in place of the border, under 3:1 on the panel and on the
-  // page, which forced colors drop
+  // a popover, a tooltip, a slideover, a toast and a dropdown menu as a component library draws
+  // them: a ring, a box shadow, in the divider color in place of the border, under 3:1 on the
+  // panel and on the page, which forced colors drop
   await page.addStyleTag({
-    content: `.popover, .tooltip, .slideover, .toast {
+    content: `.popover, .tooltip, .slideover, .toast, .menu {
       border: 0;
       box-shadow: 0 0 0 var(--ws-border-width-thin) var(--ws-color-border);
     }`,
@@ -843,9 +854,13 @@ test('an overlay drawn with a ring of the divider color, in place of its edge, f
         (kind) => `toast.${kind}.open`,
       ),
     },
+    'dropdown-menu': {
+      part: 'content',
+      shown: ['', '.xs', '.sm', '.lg', '.xl'].map((size) => `dropdown-menu.list.open${size}`),
+    },
   }
   for (const [name, { part, shown }] of Object.entries(ids)) {
-    const { failures } = await checkSpec(page, name)
+    const { failures } = await checkSpec(page, name, fixture(name))
     expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
       new Set(
         ['dark', 'light'].flatMap((theme) =>
@@ -884,6 +899,32 @@ test("a toast's icon that keeps its kind's color in forced colors fails", async 
   expect(failures[0]!.message).toMatch(
     /^toast\.success\.open: icon keeps rgb\(\d+, \d+, \d+\) in forced colors, where an icon takes a system color$/,
   )
+})
+
+test("a menu's icon and tick that keep their colors in forced colors fail", async () => {
+  // an item's icon in the secondary text color and the tick of a checked item in the interactive
+  // color, as on the page: an SVG given a color keeps it in forced colors, where the spec says
+  // the icons and the tick take the system's text color, so a checked item keeps its mark
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .menu__icon { color: var(--ws-menu-item-icon-rest); }
+      .menu__tick { color: var(--ws-menu-indicator-icon-rest); }
+    }`,
+  })
+  const { failures } = await checkSpec(page, 'dropdown-menu', fixture('dropdown-menu'))
+  const shown = ['', '.xs', '.sm', '.lg', '.xl'].map((size) => `dropdown-menu.list.open${size}`)
+  expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
+    new Set(
+      ['dark', 'light'].flatMap((theme) => shown.map((id) => `forced-colors ${theme} ${id}`)),
+    ),
+  )
+  const messages = failures.map(({ message }) => message)
+  for (const part of ['item-icon', 'item-indicator'])
+    expect(messages).toContainEqual(
+      expect.stringMatching(
+        `^dropdown-menu\\.list\\.open: ${part} keeps rgb\\(\\d+, \\d+, \\d+\\) in forced colors, where an icon takes a system color$`,
+      ),
+    )
 })
 
 test('a selected row that looks the same as the one at rest in forced colors fails', async () => {

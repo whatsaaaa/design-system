@@ -1,0 +1,68 @@
+{
+  "menu": {
+    "$description": "What the rows of every menu share, a dropdown menu's, and a context menu's, a listbox's, a command palette's and a tree's: an item, its label and its icon, its fill while the pointer or the arrow keys are on it, faint when disabled, its room at each size, a group's label, and the mark of an item that checks or picks. Five sizes, xs to xl; md is the default. The list they lie on is the overlay's, the line between two groups is the border color, decorative, and an item's keys are key caps: roles a spec names directly.",
+    "item": {
+      "$description": "An item: an action, or an option that checks or picks.",
+      "text": {
+        "$type": "color",
+        "$description": "Its label, and faint when it cannot be chosen now, its icon and its keys too.",
+        "rest": { "$value": "{color.text}" },
+        "disabled": { "$value": "{color.text-faint}" }
+      },
+      "bg": {
+        "hover": {
+          "$type": "color",
+          "$description": "The fill inside its box while the pointer or the arrow keys are on it: raised, as everything under the pointer is. An item at rest has no fill of its own.",
+          "$value": "{color.raised}"
+        }
+      },
+      "icon": {
+        "rest": {
+          "$type": "color",
+          "$description": "An icon before its label.",
+          "$value": "{color.text-secondary}"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$description": "The corners of its fill, the same at every size.",
+        "$value": "{radius.sm}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$description": "6, 8, 8, 10 and 12 px, a group's label's too, so the label starts where an item's does.",
+        "xs": { "$value": "{space.6}" },
+        "sm": { "$value": "{space.8}" },
+        "md": { "$value": "{space.8}" },
+        "lg": { "$value": "{space.10}" },
+        "xl": { "$value": "{space.12}" }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$description": "4, 4, 6, 8 and 8 px.",
+        "xs": { "$value": "{space.4}" },
+        "sm": { "$value": "{space.4}" },
+        "md": { "$value": "{space.6}" },
+        "lg": { "$value": "{space.8}" },
+        "xl": { "$value": "{space.8}" }
+      }
+    },
+    "label": {
+      "$description": "A group's name, above its items: an overline in the secondary text color.",
+      "text": { "rest": { "$type": "color", "$value": "{color.text-secondary}" } },
+      "padding-block": {
+        "$type": "dimension",
+        "$description": "4, 4, 6, 6 and 8 px.",
+        "xs": { "$value": "{space.4}" },
+        "sm": { "$value": "{space.4}" },
+        "md": { "$value": "{space.6}" },
+        "lg": { "$value": "{space.6}" },
+        "xl": { "$value": "{space.8}" }
+      }
+    },
+    "indicator": {
+      "$description": "The tick at the end of an item that is checked, or that is the one picked of its group: the interactive color, as a select's chosen option.",
+      "icon": { "rest": { "$type": "color", "$value": "{color.interactive}" } }
+    }
+  }
+}

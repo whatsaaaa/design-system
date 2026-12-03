@@ -26,6 +26,7 @@ export const PAGES = [
   { name: 'components-card', path: '/components/card', shots: 'desktop' },
   { name: 'components-checkbox', path: '/components/checkbox', shots: 'desktop' },
   { name: 'components-checkbox-group', path: '/components/checkbox-group', shots: 'desktop' },
+  { name: 'components-dropdown-menu', path: '/components/dropdown-menu', shots: 'desktop' },
   { name: 'components-input', path: '/components/input', shots: 'desktop' },
   { name: 'components-kbd', path: '/components/kbd', shots: 'desktop' },
   { name: 'components-modal', path: '/components/modal', shots: 'desktop' },

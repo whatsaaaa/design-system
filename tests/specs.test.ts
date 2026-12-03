@@ -166,9 +166,12 @@ describe.each(all.map((spec) => [spec.component, spec] as const))('the %s spec',
     }
     for (const row of expanded(spec))
       expect(spec.gallery, JSON.stringify(row)).toContain(`${name}.${row.variant}.${row.state}`)
+    // of every size at rest, or in its first state where it has no rest, such as a menu that is
+    // only drawn open
+    const shown = 'rest' in spec.states ? 'rest' : Object.keys(spec.states)[0]!
     for (const size of Object.keys(spec.sizes).filter((size) => size !== spec.defaultSize))
       expect(
-        spec.gallery.some((id) => id.endsWith(`.rest.${size}`)),
+        spec.gallery.some((id) => id.endsWith(`.${shown}.${size}`)),
         size,
       ).toBe(true)
     for (const state of Object.keys(spec.states))
@@ -336,6 +339,7 @@ describe('the specs and the component tier', () => {
       'card',
       'checkbox',
       'checkbox-group',
+      'dropdown-menu',
       'input',
       'kbd',
       'modal',

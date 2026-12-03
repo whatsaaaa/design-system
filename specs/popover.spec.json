@@ -12,6 +12,7 @@
     "A label of a few words for a control: that is a tooltip.",
     "A task the page waits for, or a confirmation: that is a modal.",
     "A choice from a list of options: that is a select or a select menu, whose list is a panel of the overlay too.",
+    "A list of actions behind a button: that is a dropdown menu.",
     "A message after an action: that is a toast."
   ],
   "parts": {
