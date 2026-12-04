@@ -1,5 +1,24 @@
 # @whatsaaaa/design-system
 
+## 1.9.0
+
+### Minor Changes
+
+- [#132](https://github.com/whatsaaaa/design-system/pull/132) [`c0356b1`](https://github.com/whatsaaaa/design-system/commit/c0356b19bc00dfd6295b3d1d52bbd275d8068979) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - Three stable specs now give an icon a system color in their forced-colors part, where they said nothing of its color before, so the parity helper checks those icons as it checks the others a spec gives one:
+
+  - The `tabs` spec: a tab's icon takes the system's text color, as its label does, and `GrayText` in a disabled tab.
+  - The `checkbox` and `radio-group` specs: the error icon takes the system's text color, as the error's word does, so both still say it is an error, as the input's error icon does.
+
+  An SVG keeps a color it is given in forced colors, so a gallery that draws one of these icons in a color of the page's there, such as the error's color, now fails the helper's forced-colors check. An icon drawn in `currentcolor` passes as it is. No part, kind, size, state, row or gallery id changes.
+
+  Added with it:
+
+  - The `select`, `select-menu`, `tabs` and `dropdown-menu` specs say that the arrow keys pass over a disabled option, tab or item on purpose, as common component libraries do by default, although the WAI-ARIA Authoring Practices suggest keeping disabled options, tabs and menu items focusable so a screen reader still announces them. Text only: the keys do what they did.
+
+### Patch Changes
+
+- [#129](https://github.com/whatsaaaa/design-system/pull/129) [`832f955`](https://github.com/whatsaaaa/design-system/commit/832f955376795ed689b25cfd48c1278a37d4756b) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - Two rules of the docs theme keep showing in forced colors, such as a Windows contrast theme: the rule under the top bar and the rule between a code group's tabs and its code. The browser paints the first, a fill, in the page's color there, and drops the second, a shadow, so neither could be seen. Each is now a border in the system's color of text, in its place and as thick, so nothing moves. The current tab of a code group was marked by a bar in a color alone, a fill the browser painted in the page's color over the rule, which cut a gap in it: the bar now takes the system's color of a selection, as the current tab of the top bar does. Out of forced colors nothing changes. A site on the docs theme takes this with no change of its own.
+
 ## 1.8.0
 
 ### Minor Changes
