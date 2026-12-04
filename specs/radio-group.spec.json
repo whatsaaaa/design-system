@@ -567,7 +567,8 @@
   "forcedColors": [
     "The edge of each circle is a real border, which forced colors keep in the system's colors, and in `GrayText` when the group is disabled.",
     "The checked circle keeps its fill and its dot: the fill in `Highlight` and the dot in `HighlightText`, with `forced-color-adjust: none`, and in `GrayText` and `Canvas` when the group is disabled. Without them the fill is painted as the page, and no option looks checked.",
-    "The focus ring is an outline, which forced colors keep."
+    "The focus ring is an outline, which forced colors keep.",
+    "The error icon takes the system's text color, as the error's word does, so both still say it is an error."
   ],
   "motion": [
     "The edge and the fill change color in `motion.duration.fast`, with `motion.easing.standard`. With `prefers-reduced-motion: reduce` they change at once.",

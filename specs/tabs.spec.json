@@ -396,7 +396,7 @@
   "keyboard": [
     {
       "keys": ["ArrowLeft", "ArrowRight"],
-      "effect": "Moves the focus to the previous or the next tab, from the last back to the first, and shows its panel. A disabled tab is passed over."
+      "effect": "Moves the focus to the previous or the next tab, from the last back to the first, and shows its panel. A disabled tab is passed over. Passing over a disabled tab is a deliberate choice, as common component libraries do by default, although the WAI-ARIA Authoring Practices suggest keeping disabled tabs focusable in a tab list, so a screen reader still announces them."
     },
     {
       "keys": ["Home", "End"],
@@ -418,7 +418,8 @@
   },
   "forcedColors": [
     "The current tab's bar takes the system's selection color, `Highlight`, kept as it is, as the frame's tab bar keeps its own: forced colors would paint a fill in the page's color, and every tab would look alike.",
-    "The line along the row's foot is a border, which forced colors keep. The focus ring is an outline, inside the tab. A disabled tab's label takes `GrayText`."
+    "The line along the row's foot is a border, which forced colors keep. The focus ring is an outline, inside the tab. A disabled tab's label takes `GrayText`.",
+    "The icon takes the system's text color, as its label does, and `GrayText` in a disabled tab."
   ],
   "motion": [
     "A label changes color in `motion.duration.fast`, with `motion.easing.standard`. With `prefers-reduced-motion: reduce` it changes at once.",

@@ -76,27 +76,29 @@ const markedStates = ['checked', 'indeterminate', 'current', 'done', 'selected',
 
 /**
  * The icons each spec's `forcedColors` gives a system color, by its component: "The error icon
- * takes the system's text color" of the input, "The icons take the system's text color" of a
- * select, a step button's icon in "the system's color of a button's text", a checked box's tick in
- * the mark's `HighlightText`, a toggle's icon in a button's text color or `HighlightText`, an
- * alert's and a toast's icon in the system's text color, a menu's icons and tick in it too, an
- * accordion's icons in it as well, and a done step's tick in the color of its text. The
- * forced-colors check holds these alone, so an icon a spec says nothing of there, such as a tab's
- * or a checkbox's error icon, keeps the color it has.
+ * takes the system's text color" of the input, the checkbox and the radio group, "The icons take
+ * the system's text color" of a select, a tab's icon in it as its label is, a step button's icon in
+ * "the system's color of a button's text", a checked box's tick in the mark's `HighlightText`, a
+ * toggle's icon in a button's text color or `HighlightText`, an alert's and a toast's icon in the
+ * system's text color, a menu's icons and tick in it too, an accordion's icons in it as well, and
+ * a done step's tick in the color of its text. The forced-colors check holds these alone, so an
+ * icon a spec says nothing of there, such as an input's leading icon, keeps the color it has.
  */
 const systemColorIcons: Record<string, string[]> = {
   accordion: ['leading-icon', 'trailing-icon'],
   alert: ['icon'],
   badge: ['leading-icon', 'trailing-icon'],
   button: ['leading-icon', 'trailing-icon'],
-  checkbox: ['icon'],
+  checkbox: ['icon', 'error-icon'],
   'checkbox-group': ['icon'],
   'dropdown-menu': ['item-icon', 'item-indicator'],
   input: ['error-icon'],
   'number-field': ['decrement-icon', 'increment-icon', 'error-icon'],
+  'radio-group': ['error-icon'],
   select: ['leading-icon', 'trailing-icon'],
   'select-menu': ['leading-icon', 'trailing-icon', 'search-icon'],
   stepper: ['icon'],
+  tabs: ['leading-icon'],
   textarea: ['error-icon'],
   toast: ['icon'],
   'toggle-group': ['leading-icon'],

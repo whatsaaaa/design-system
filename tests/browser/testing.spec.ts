@@ -1041,15 +1041,56 @@ test("a step button's icon whose shapes are given a color of their own in forced
   )
 })
 
+test("a checkbox's or a radio group's error icon, or a tab's icon, that keeps a color of the page's in forced colors fails", async () => {
+  // the checkbox and radio group specs give their error icon the system's text color in forced
+  // colors, as the input's, and the tabs spec gives a tab's icon its label's
+  await page.addStyleTag({
+    content: `@media (forced-colors: active) {
+      .choice [data-slot='error-icon'], .tabs [data-slot='leading-icon'] { color: rgb(200, 30, 90); }
+    }`,
+  })
+  const expected: Record<string, { part: string; ids: string[] }> = {
+    checkbox: { part: 'error-icon', ids: ['checkbox.list.invalid'] },
+    'radio-group': { part: 'error-icon', ids: ['radio-group.list.invalid'] },
+    tabs: {
+      part: 'leading-icon',
+      ids: [
+        'rest',
+        'hover',
+        'focus',
+        'current',
+        'disabled',
+        'rest.xs',
+        'rest.sm',
+        'rest.lg',
+        'rest.xl',
+      ].map((state) => `tabs.link.${state}`),
+    },
+  }
+  for (const [name, { part, ids }] of Object.entries(expected)) {
+    const { failures } = await checkSpec(page, name, fixture(name))
+    expect(new Set(where(failures).map((each) => each.join(' '))), name).toEqual(
+      new Set(
+        ['dark', 'light'].flatMap((theme) => ids.map((id) => `forced-colors ${theme} ${id}`)),
+      ),
+    )
+    for (const { message } of failures)
+      expect(message).toMatch(
+        new RegExp(
+          `^${name}\\.[a-z.]+: ${part} keeps rgb\\(200, 30, 90\\) in forced colors, where an icon takes a system color$`,
+        ),
+      )
+  }
+})
+
 test('an icon whose spec gives it no color in forced colors may keep its own there', async () => {
-  // the checkbox, radio group and tabs specs say nothing of the color of an error icon or a tab's
-  // icon in forced colors, so one in a color of the page's is no difference from them
-  const icons = ".choice [data-slot='error-icon'], .tabs [data-slot='leading-icon']"
+  // the input spec says nothing of the color of an icon in its box in forced colors, only of its
+  // error icon, so one in a color of the page's is no difference from it
+  const icons = ".field__control > svg[data-slot='leading-icon']"
   await page.addStyleTag({
     content: `@media (forced-colors: active) { ${icons} { color: rgb(200, 30, 90); } }`,
   })
-  for (const name of ['checkbox', 'radio-group', 'tabs'])
-    expect((await checkSpec(page, name, fixture(name))).failures, name).toEqual([])
+  expect((await checkSpec(page, 'input', fixture('input'))).failures).toEqual([])
   await page.emulateMedia({ forcedColors: 'active' })
   const strokes = await page.evaluate(
     (icons) =>

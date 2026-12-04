@@ -617,7 +617,7 @@
     },
     {
       "keys": ["ArrowDown", "ArrowUp"],
-      "effect": "Moves to the next or the previous item, past a disabled one."
+      "effect": "Moves to the next or the previous item, past a disabled one. Passing over a disabled item is a deliberate choice, as common component libraries do by default, although the WAI-ARIA Authoring Practices suggest keeping disabled items focusable in a menu, so a screen reader still announces them."
     },
     {
       "keys": ["Home", "End"],
