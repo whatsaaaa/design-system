@@ -1041,35 +1041,45 @@ test("a step button's icon whose shapes are given a color of their own in forced
   )
 })
 
-test("a checkbox's or a radio group's error icon, or a tab's icon, that keeps a color of the page's in forced colors fails", async () => {
-  // the checkbox and radio group specs give their error icon the system's text color in forced
-  // colors, as the input's, and the tabs spec gives a tab's icon its label's
-  await page.addStyleTag({
-    content: `@media (forced-colors: active) {
-      .choice [data-slot='error-icon'], .tabs [data-slot='leading-icon'] { color: rgb(200, 30, 90); }
-    }`,
-  })
-  const expected: Record<string, { part: string; ids: string[] }> = {
-    checkbox: { part: 'error-icon', ids: ['checkbox.list.invalid'] },
-    'radio-group': { part: 'error-icon', ids: ['radio-group.list.invalid'] },
-    tabs: {
-      part: 'leading-icon',
-      ids: [
-        'rest',
-        'hover',
-        'focus',
-        'current',
-        'disabled',
-        'rest.xs',
-        'rest.sm',
-        'rest.lg',
-        'rest.xl',
-      ].map((state) => `tabs.link.${state}`),
-    },
-  }
-  for (const [name, { part, ids }] of Object.entries(expected)) {
+/**
+ * The icons the checkbox and radio group specs give the system's text color in forced colors,
+ * their error icon, as the input's, and the one the tabs spec gives its label's, a tab's icon,
+ * with the examples that draw each. A test each, as the check of one spec takes most of the time
+ * a test has.
+ */
+const textColorIcons: Record<string, { icon: string; part: string; ids: string[] }> = {
+  checkbox: { icon: "a checkbox's error icon", part: 'error-icon', ids: ['checkbox.list.invalid'] },
+  'radio-group': {
+    icon: "a radio group's error icon",
+    part: 'error-icon',
+    ids: ['radio-group.list.invalid'],
+  },
+  tabs: {
+    icon: "a tab's icon",
+    part: 'leading-icon',
+    ids: [
+      'rest',
+      'hover',
+      'focus',
+      'current',
+      'disabled',
+      'rest.xs',
+      'rest.sm',
+      'rest.lg',
+      'rest.xl',
+    ].map((state) => `tabs.link.${state}`),
+  },
+}
+
+for (const [name, { icon, part, ids }] of Object.entries(textColorIcons)) {
+  test(`${icon} that keeps a color of the page's in forced colors fails`, async () => {
+    await page.addStyleTag({
+      content: `@media (forced-colors: active) {
+        .choice [data-slot='error-icon'], .tabs [data-slot='leading-icon'] { color: rgb(200, 30, 90); }
+      }`,
+    })
     const { failures } = await checkSpec(page, name, fixture(name))
-    expect(new Set(where(failures).map((each) => each.join(' '))), name).toEqual(
+    expect(new Set(where(failures).map((each) => each.join(' ')))).toEqual(
       new Set(
         ['dark', 'light'].flatMap((theme) => ids.map((id) => `forced-colors ${theme} ${id}`)),
       ),
@@ -1080,8 +1090,8 @@ test("a checkbox's or a radio group's error icon, or a tab's icon, that keeps a 
           `^${name}\\.[a-z.]+: ${part} keeps rgb\\(200, 30, 90\\) in forced colors, where an icon takes a system color$`,
         ),
       )
-  }
-})
+  })
+}
 
 test('an icon whose spec gives it no color in forced colors may keep its own there', async () => {
   // the input spec says nothing of the color of an icon in its box in forced colors, only of its
