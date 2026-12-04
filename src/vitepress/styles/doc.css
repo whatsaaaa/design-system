@@ -208,6 +208,24 @@
   border-radius: 0;
 }
 
+/*
+ * In forced colors the browser drops the rule under the tabs, a shadow, and paints the current
+ * tab's bar, a fill, in the page's color, which cut the rule under that tab. The rule is a
+ * border there, on the same row, and the bar takes the system's color of a selection, as the
+ * current tab of the bar does.
+ */
+@media (forced-colors: active) {
+  .vp-doc .vp-code-group .blocks {
+    margin-top: calc(-1 * var(--ws-border-width-thin));
+    border-top: var(--ws-border-width-thin) solid CanvasText;
+  }
+
+  .vp-doc .vp-code-group input:checked + label::after {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
 .vp-doc .vp-code-group div[class*='language-'] {
   margin: 0;
   padding-top: 0;
