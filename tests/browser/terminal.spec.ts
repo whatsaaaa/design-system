@@ -245,6 +245,98 @@ test.describe('the current tab in forced colors', () => {
       })
 })
 
+test.describe('a rule of the docs theme in forced colors', () => {
+  /** Whether the pixel at an index of an image lies close to a color, as "rgb(r, g, b)". */
+  const near = (rgba: number[], at: number, color: string) => {
+    const rgb = color.match(/\d+/g)!.map(Number)
+    return [0, 1, 2].every((c) => Math.abs(rgba[at + c]! - rgb[c]!) <= 48)
+  }
+
+  for (const [size, viewport] of [
+    ['desktop', DESKTOP],
+    ['phone', PHONE],
+  ] as const) {
+    test(`the rule under the top bar is drawn where it is out of forced colors, on a ${size}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await open(page, '/styles/prose')
+      const line = page.locator('.VPNav .VPNavBar .divider-line')
+      const box = await line.boundingBox()
+      await page.emulateMedia({ forcedColors: 'active' })
+      const [text, canvas] = [await system(page, 'CanvasText'), await system(page, 'Canvas')]
+      expect(text).not.toBe(canvas)
+      // it keeps its place and its height of one pixel, so nothing under it moves
+      expect(await line.boundingBox()).toEqual(box)
+      const { width, height, rgba } = await pixels(line)
+      expect(height).toBe(1)
+      expect(width).toBeGreaterThan(viewport.width / 2)
+      // and it is drawn along all of it in the color of the text, where a fill took the page's
+      for (let x = 0; x < width; x++) expect(near(rgba, x * 4, text), `${x} px`).toBe(true)
+    })
+
+    test(`the rule under a code group's tabs is drawn whole, and the current tab's bar in the color of a selection, on a ${size}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await open(page, '/styles/prose')
+      const group = page.locator('.vp-doc .vp-code-group').first()
+      await group.scrollIntoViewIfNeeded()
+      const code = group.locator('.blocks > .active code')
+      const box = await code.boundingBox()
+      await page.emulateMedia({ forcedColors: 'active' })
+      // once the bar, which the default theme fades to its color, has come to it
+      await group.evaluate((host) =>
+        Promise.all(host.getAnimations({ subtree: true }).map((motion) => motion.finished)),
+      )
+      const [canvas, text] = [await system(page, 'Canvas'), await system(page, 'CanvasText')]
+      expect(text).not.toBe(canvas)
+      // the code stays where it is out of forced colors
+      expect(await code.boundingBox()).toEqual(box)
+
+      const frame = (await group.boundingBox())!
+      const tabs = (await group.locator('.tabs').boundingBox())!
+      const { width, rgba } = await pixels(group)
+      const at = (x: number, y: number) => (y * width + x) * 4
+      const middle = async (label: Locator) => {
+        const { x, width } = (await label.boundingBox())!
+        return Math.round(x + width / 2 - frame.x)
+      }
+      // The rule is the last row of the tabs, out of forced colors a shadow of the code under
+      // them. The frame starts between two pixels, so the row is looked for next to that one:
+      // inside the frame's edges it is drawn from one to the other, no pixel of it in the
+      // page's color, under the current tab neither, whose bar a fill would cut out of it.
+      const last = Math.round(tabs.y + tabs.height - frame.y) - 1
+      const y = [last - 1, last, last + 1].find((y) =>
+        Array.from({ length: width - 2 }, (_, x) => x + 1).every(
+          (x) => !near(rgba, at(x, y), canvas),
+        ),
+      )
+      expect(y, 'a row drawn across the frame').toBeDefined()
+
+      // The current tab's bar, over the rule, keeps the system's color of a selection, as a
+      // style of the page takes it: drawn, the color lets the rule under it through.
+      const current = group.locator('.tabs input:checked + label')
+      const other = group.locator('.tabs input:not(:checked) + label').first()
+      const highlight = await page.evaluate(() => {
+        const probe = document.createElement('span')
+        probe.style.color = 'Highlight'
+        document.body.append(probe)
+        const value = getComputedStyle(probe).color
+        probe.remove()
+        return value
+      })
+      expect(
+        await current.evaluate((label) => getComputedStyle(label, '::after').backgroundColor),
+      ).toBe(highlight)
+      // so on the rule's row the bar shows apart from the rule, and the other tabs have none
+      const [bar, plain] = [at(await middle(current), y!), at(await middle(other), y!)]
+      expect(near(rgba, bar, text) || near(rgba, bar, canvas)).toBe(false)
+      expect(near(rgba, plain, text)).toBe(true)
+    })
+  }
+})
+
 /**
  * The search dialog, open from the bar's search button with its field focused, and with the
  * results of a query, if one is given, once they are there.

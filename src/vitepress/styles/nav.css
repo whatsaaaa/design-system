@@ -35,6 +35,17 @@
   background-color: var(--ws-color-border);
 }
 
+/*
+ * In forced colors the browser paints that fill in the page's color: the rule is a border
+ * there, which keeps its place and its height.
+ */
+@media (forced-colors: active) {
+  .VPNav .VPNavBar .divider-line,
+  .VPNav .VPNavBar.home.top .divider-line {
+    border-top: var(--ws-border-width-thin) solid CanvasText;
+  }
+}
+
 .VPNav .VPNavBar .title,
 .VPNav .VPNavBar .content-body {
   background: none;
