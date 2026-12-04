@@ -2,7 +2,7 @@
 '@whatsaaaa/design-system': minor
 ---
 
-Every icon of a stable spec now follows one rule in forced colors: it takes a system color. Three stable specs said nothing of an icon's color there, and now say it in their forced-colors part, so the parity helper checks them as it checks the others:
+Three stable specs now give an icon a system color in their forced-colors part, where they said nothing of its color before, so the parity helper checks those icons as it checks the others a spec gives one:
 
 - The `tabs` spec: a tab's icon takes the system's text color, as its label does, and `GrayText` in a disabled tab.
 - The `checkbox` and `radio-group` specs: the error icon takes the system's text color, as the error's word does, so both still say it is an error, as the input's error icon does.
