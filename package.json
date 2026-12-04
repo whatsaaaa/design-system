@@ -100,7 +100,7 @@
     "styleguide:compile": "vitepress build styleguide",
     "test": "run-s build test:unit",
     "test:unit": "vitest run",
-    "test:browser": "run-s styleguide:build test:browser:run",
+    "test:browser": "run-s styleguide:build \"test:browser:run {@}\" --",
     "test:browser:run": "playwright test",
     "test:browser:docker": "sh scripts/browser-tests-in-docker.sh",
     "test:browser:update": "sh scripts/browser-tests-in-docker.sh --update-snapshots",
