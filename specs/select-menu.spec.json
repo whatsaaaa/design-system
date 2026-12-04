@@ -1287,7 +1287,7 @@
     },
     {
       "keys": ["ArrowDown", "ArrowUp"],
-      "effect": "Moves to the next or the previous option, past the disabled ones, with the focus kept in the search."
+      "effect": "Moves to the next or the previous option, past the disabled ones, with the focus kept in the search. Passing over a disabled option is a deliberate choice, as common component libraries do by default, although the WAI-ARIA Authoring Practices suggest keeping disabled options focusable in a listbox, so a screen reader still announces them."
     },
     {
       "keys": ["Home", "End"],
