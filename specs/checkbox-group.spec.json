@@ -562,7 +562,8 @@
     "The edge of each box is a real border, which forced colors keep in the system's colors, and in `GrayText` when the group is disabled.",
     "A checked box keeps its fill and its tick: the fill in `Highlight` and the tick in `HighlightText`, with `forced-color-adjust: none`, and in `GrayText` and `Canvas` when the group is disabled. Without them the fill is painted as the page, and no option looks checked.",
     "The tick takes the color of the mark, as a stroke or a mask in `currentcolor`, so it stays on the fill.",
-    "The focus ring is an outline, which forced colors keep."
+    "The focus ring is an outline, which forced colors keep.",
+    "The error icon takes the system's text color, as the error's word does, so both still say it is an error."
   ],
   "motion": [
     "The edge and the fill change color in `motion.duration.fast`, with `motion.easing.standard`. With `prefers-reduced-motion: reduce` they change at once.",

@@ -665,7 +665,7 @@
     },
     {
       "keys": ["ArrowDown", "ArrowUp"],
-      "effect": "Moves the focus to the next or the previous trigger, from the last back to the first. A disabled trigger is passed over."
+      "effect": "Moves the focus to the next or the previous trigger, from the last back to the first. A disabled trigger is passed over. Passing over a disabled trigger is a deliberate choice, as common component libraries do by default, although the WAI-ARIA Authoring Practices suggest keeping disabled items focusable in a group of expandable headers, so a screen reader still announces them."
     },
     {
       "keys": ["Home", "End"],

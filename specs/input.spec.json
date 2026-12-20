@@ -1018,6 +1018,7 @@
   "forcedColors": [
     "The edge is a real border, which forced colors keep in the system's colors, and in `GrayText` when the field is disabled.",
     "The focus ring is an outline, which forced colors keep.",
+    "The leading and trailing icons take the system's text color, as the text beside them does.",
     "The error icon takes the system's text color, as the error's word does, so both still say it is an error."
   ],
   "motion": [

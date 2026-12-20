@@ -1283,6 +1283,7 @@ svg {
 /* an SVG keeps a color of its own in forced colors: the icons take the system's text color */
 @media (forced-colors: active) {
   .select__trigger svg,
+  .select__tick,
   .select__search .select__search-icon {
     color: CanvasText;
   }
