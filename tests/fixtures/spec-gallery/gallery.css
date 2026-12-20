@@ -1343,13 +1343,6 @@ svg {
   color: var(--ws-color-interactive);
 }
 
-/* after the tick's own color, which the rule above for the other icons would not outweigh */
-@media (forced-colors: active) {
-  .select__tick {
-    color: CanvasText;
-  }
-}
-
 /* a border, not a fill: forced colors keep a border and paint a fill as the list */
 .select__separator {
   margin: var(--ws-overlay-list-padding) calc(-1 * var(--ws-overlay-list-padding));
@@ -1359,6 +1352,11 @@ svg {
 @media (forced-colors: active) {
   .select__item[data-highlighted]::before {
     border: var(--ws-border-width-thin) solid Highlight;
+  }
+
+  /* after the tick's own color above, which the rule for the other icons would not outweigh */
+  .select__tick {
+    color: CanvasText;
   }
 }
 

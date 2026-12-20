@@ -1042,16 +1042,44 @@ test("a step button's icon whose shapes are given a color of their own in forced
 })
 
 /**
- * The icons the input, checkbox, checkbox group, radio group, select and select menu specs give
- * the system's text color in forced colors, which the follow-ups to the tabs' one added: an
- * input's leading and trailing icons, a checkbox group's error icon, and the tick of a select's
- * and a select menu's chosen option, with the examples that draw each. A test each, as the check of
- * one spec takes most of the time a test has.
+ * The icons that the specs of the checkbox, the checkbox group, the input, the radio group, the
+ * select, the select menu and the tabs give the system's text color in forced colors: an input's
+ * leading and trailing icons, a checkbox's, a checkbox group's and a radio group's error icon, a
+ * tab's icon, and the tick of a select's and a select menu's chosen option, with the examples that
+ * draw each. A test each, as the check of one spec takes most of the time a test has.
  */
 const textColorIcons: Record<
   string,
   { icon: string; parts: string[]; selector: string; ids: string[] }
 > = {
+  checkbox: {
+    icon: "a checkbox's error icon",
+    parts: ['error-icon'],
+    selector: ".choice [data-slot='error-icon']",
+    ids: ['checkbox.list.invalid'],
+  },
+  'radio-group': {
+    icon: "a radio group's error icon",
+    parts: ['error-icon'],
+    selector: ".choice [data-slot='error-icon']",
+    ids: ['radio-group.list.invalid'],
+  },
+  tabs: {
+    icon: "a tab's icon",
+    parts: ['leading-icon'],
+    selector: ".tabs [data-slot='leading-icon']",
+    ids: [
+      'rest',
+      'hover',
+      'focus',
+      'current',
+      'disabled',
+      'rest.xs',
+      'rest.sm',
+      'rest.lg',
+      'rest.xl',
+    ].map((state) => `tabs.link.${state}`),
+  },
   input: {
     icon: "an input's leading or trailing icon",
     parts: ['leading-icon', 'trailing-icon'],

@@ -2,7 +2,7 @@
 '@whatsaaaa/design-system': minor
 ---
 
-Two more stable specs and one draft give an icon a system color in their forced-colors part, so the parity helper checks those icons as it checks the others a spec gives one:
+One more stable spec and one draft give an icon a system color in their forced-colors part, and the parity helper now holds the tick of a chosen option in the `select` and `select-menu` specs to the rule they already state, so it checks these icons as it checks the others a spec gives one:
 
 - The `input` spec: the leading and trailing icons take the system's text color, as the error icon does.
 - The `checkbox-group` spec, a draft: the error icon takes the system's text color, as the `checkbox` and `radio-group` specs say of theirs.
