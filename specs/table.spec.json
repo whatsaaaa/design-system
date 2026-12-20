@@ -7,7 +7,7 @@
   "use": [
     "Records with the same fields, compared or scanned down a column: the registrations of an event, with their names, tickets and fees.",
     "Choosing some of those records for an action, such as the registrations to export: a table whose rows can be chosen.",
-    "Records with more fields than fit their place, where the columns that choose or act on a record must stay in view while the others scroll under them: a table with pinned columns."
+    "Records with more fields than fit their place, where some columns must stay in view while the others scroll under them, such as the one that chooses a record and the one that acts on it: a table with pinned columns."
   ],
   "notFor": [
     "Laying out a page: that is the page's grid.",
@@ -375,7 +375,7 @@
   "keyboard": [
     {
       "keys": ["Tab", "Shift+Tab"],
-      "effect": "Moves the focus to the next or the previous checkbox, the head's and then each row's, and to the frame of a table that scrolls. A row is not a stop of its own."
+      "effect": "Moves the focus to the next or the previous checkbox, the head's and then each row's, to the action of a row, and to the frame of a table that scrolls. A row is not a stop of its own."
     },
     {
       "keys": ["Space"],
@@ -411,7 +411,7 @@
     "Name each column with a noun in sentence case, which the head sets in upper case: Full name, Ticket, Fee.",
     "Write an amount whole, with its currency and the same number of decimals in every row, and put its column's name at the end of its cell, over the amounts: €420.00.",
     "A table with no rows says why in one line in the secondary text color, in place of its rows: No registrations yet.",
-    "Pin the column that chooses a record at the start and the column that acts on it at the end, and no more: the columns between need room to scroll at the narrowest width."
+    "Pin the columns a reader needs in view while the others scroll, such as the one that chooses a record at the start and the one that acts on it at the end, and leave the columns between room to scroll at the narrowest width."
   ],
   "notes": [
     "A table has one size, the prose table's: cells of small body text with 10 px above and below them and 16 px to their sides. The prose table narrows the cells below 64rem, the system's compact width, and a gallery's test runs at a desktop width, so the state table holds the wide one.",

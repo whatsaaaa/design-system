@@ -1841,7 +1841,7 @@ svg {
   td[data-pinned]::after {
   position: absolute;
   inset: 0;
-  border-block: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  border-block: var(--ws-border-width-medium) solid var(--pinned-ring, var(--ws-color-interactive));
   content: '';
   pointer-events: none;
 }
@@ -1850,14 +1850,16 @@ svg {
   tbody
   tr:has(.table__check):is(:has(:focus-visible), [data-demo~='focus'] *)
   td[data-pinned='start']::after {
-  border-inline-start: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  border-inline-start: var(--ws-border-width-medium) solid
+    var(--pinned-ring, var(--ws-color-interactive));
 }
 
 .table
   tbody
   tr:has(.table__check):is(:has(:focus-visible), [data-demo~='focus'] *)
   td[data-pinned='end']::after {
-  border-inline-end: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  border-inline-end: var(--ws-border-width-medium) solid
+    var(--pinned-ring, var(--ws-color-interactive));
 }
 
 /* a chosen row keeps its mark when the system's colors replace the page's, and the loading line
@@ -1870,6 +1872,22 @@ svg {
     & td {
       color: HighlightText;
     }
+  }
+
+  /* a chosen row's pinned cells are opaque: Highlight over Canvas, where a browser may draw
+     Highlight see-through, and the action in the row's text color */
+  .table tbody tr:has(input:checked) td[data-pinned] {
+    background-color: Highlight;
+    background-image: linear-gradient(Highlight, Highlight), linear-gradient(Canvas, Canvas);
+  }
+
+  .table tbody tr:has(input:checked) .table__action {
+    color: HighlightText;
+  }
+
+  /* the ring's ends are borders in the text color of their cell */
+  .table {
+    --pinned-ring: currentcolor;
   }
 
   .table [aria-busy='true'] thead::after {
