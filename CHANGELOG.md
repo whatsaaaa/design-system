@@ -1,5 +1,40 @@
 # @whatsaaaa/design-system
 
+## 1.10.0
+
+### Minor Changes
+
+- [#135](https://github.com/whatsaaaa/design-system/pull/135) [`c1c84fa`](https://github.com/whatsaaaa/design-system/commit/c1c84fa5a64f05d9846e4675191b2de4435b3439) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - One more stable spec and one draft give an icon a system color in their forced-colors part, and the parity helper now holds the tick of a chosen option in the `select` and `select-menu` specs to the rule they already state, so it checks these icons as it checks the others a spec gives one:
+
+  - The `input` spec: the leading and trailing icons take the system's text color, as the error icon does.
+  - The `checkbox-group` spec, a draft: the error icon takes the system's text color, as the `checkbox` and `radio-group` specs say of theirs.
+  - The `select` and `select-menu` specs already say their icons take the system's text color: the helper now holds the tick of the chosen option to it, as it holds their other icons.
+
+  An SVG keeps a color it is given in forced colors, so a gallery that draws one of these icons in a color of the page's there now fails the helper's forced-colors check. An icon drawn in `currentcolor` passes as it is. No part, kind, size, state, row or gallery id changes.
+
+  Added with it: the `accordion` spec says that the arrow keys pass over a disabled trigger on purpose, as common component libraries do by default, although the WAI-ARIA Authoring Practices suggest keeping disabled items focusable, so a screen reader still announces them. Text only: the keys do what they did.
+
+- [#138](https://github.com/whatsaaaa/design-system/pull/138) [`9fcd30f`](https://github.com/whatsaaaa/design-system/commit/9fcd30fd6cbdde4595ac6342ae21de51885cac8b) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The 16 draft specs turn stable, as ui-vue's gallery passes the parity helper for each of them: the `accordion`, `alert`, `breadcrumb`, `checkbox-group`, `dropdown-menu`, `kbd`, `number-field`, `popover`, `slideover`, `slider`, `stepper`, `switch`, `textarea`, `toast`, `toggle-group` and `tooltip`. Every spec now has the status `stable`, and from this release the [versioning policy](https://github.com/whatsaaaa/design-system/blob/main/docs/versioning.md#draft-and-stable) holds them: removing or renaming one of their parts, kinds, sizes, states or gallery ids waits for the next major. No part, kind, size, state, row or gallery id changes in this release.
+
+  A tier token is promised from the release in which a stable spec reads it, so these 71 tokens of the component tier, which only the drafts read until now, are promised from here on. Each reads as its `--ws-` variable, `choice.thumb.size.md` as `--ws-choice-thumb-size-md`:
+
+  - `choice`, 10: `choice.thumb.size.{xs,sm,md,lg,xl}` and `choice.track.width.{xs,sm,md,lg,xl}`.
+  - `menu`, 22: `menu.indicator.icon.rest`, `menu.item.bg.hover`, `menu.item.icon.rest`, `menu.item.padding-block.{xs,sm,md,lg,xl}`, `menu.item.padding-inline.{xs,sm,md,lg,xl}`, `menu.item.radius`, `menu.item.text.disabled`, `menu.item.text.rest`, `menu.label.padding-block.{xs,sm,md,lg,xl}` and `menu.label.text.rest`.
+  - `overlay`, 8: `overlay.panel.padding`, `overlay.panel.radius`, `overlay.tip.padding-block`, `overlay.tip.padding-inline`, `overlay.tip.radius`, `overlay.toast.padding-block`, `overlay.toast.padding-inline` and `overlay.toast.radius`.
+  - `range`, 16: `range.fill.bg.{rest,disabled}`, `range.thumb.bg.rest`, `range.thumb.border.{rest,disabled}`, `range.thumb.size.{xs,sm,md,lg,xl}`, `range.track.bg.rest` and `range.track.height.{xs,sm,md,lg,xl}`.
+  - `status`, 15: `status.{danger,info,neutral,success,warning}.{bg,border,text}.rest`.
+
+  Only the status changes, so the parity helper checks a gallery exactly as before. The style guide's pages, the usage guide and the README no longer mark them as drafts.
+
+- [#137](https://github.com/whatsaaaa/design-system/pull/137) [`86292e4`](https://github.com/whatsaaaa/design-system/commit/86292e4ef8f9cba16d715ab67607c666f029947a) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The stable `table` spec now covers pinned columns, as an implementation already draws them, so every implementation draws them alike:
+
+  - A new kind, `pinned`: a table whose rows can be chosen, wider than its place, with the column at the start and the column at the end pinned while the columns between scroll under them.
+  - Three new parts: `pinned-th`, `pinned-td` and `ring-end`. A pinned cell is opaque and takes its row's fill in every state, rest, hover and chosen, and a pinned head cell takes the head's fill. A row's focus ring runs whole over its pinned cells, and the first and last pinned cells draw its ends: the state table measures that end, so the parity helper holds a gallery to it.
+  - No line is drawn between a pinned column and the columns that scroll under it: the pinned cell's fill alone is the edge.
+  - In forced colors a chosen row's pinned cells paint `Highlight` over `Canvas`, and the ends of the ring are borders in the text color, or `Highlight`.
+  - The `hover`, `focus` and `selected` rows of the `selectable` kind hold for `pinned` too, and the gallery contract gains four examples, `table.pinned.rest`, `table.pinned.hover`, `table.pinned.focus` and `table.pinned.selected`. A gallery that does not show them fails the parity helper until it does. The `ring-end` part is drawn by the first pinned cell, as `td::after` in a library that draws it so, which the implementation's part map names.
+  - The style guide's table page gains a section on pinned columns.
+
 ## 1.9.0
 
 ### Minor Changes
