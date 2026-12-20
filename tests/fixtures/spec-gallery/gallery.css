@@ -1353,6 +1353,11 @@ svg {
   .select__item[data-highlighted]::before {
     border: var(--ws-border-width-thin) solid Highlight;
   }
+
+  /* after the tick's own color above, which the rule for the other icons would not outweigh */
+  .select__tick {
+    color: CanvasText;
+  }
 }
 
 .select[data-size='xs'] {
