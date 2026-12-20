@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "tooltip",
   "title": "Tooltip",
-  "status": "draft",
+  "status": "stable",
   "summary": "A few words that name a control or say what it does, shown next to it while the pointer is on it or the focus in it: a small tip of the overlay, the surface in its edge, with the keys of a shortcut after the words.",
   "use": [
     "The name of a control that shows only an icon: Copy link, next to a button with a copy icon.",

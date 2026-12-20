@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "checkbox-group",
   "title": "Checkbox group",
-  "status": "draft",
+  "status": "stable",
   "summary": "Several choices from a short list, all of it shown: a legend over boxes beside their labels, the interactive fill and a tick on each one that is checked.",
   "use": [
     "Several choices from a short list whose options all fit on the page, sent with a form: the workshops to attend, the topics of a newsletter.",

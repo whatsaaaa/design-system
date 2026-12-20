@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "alert",
   "title": "Alert",
-  "status": "draft",
+  "status": "stable",
   "summary": "A message about the page in the color of its status: the system's callout, `.ws-callout`, as a component, a tint with a bar of its color at its start, an icon and a title, or a plain message in an edge.",
   "use": [
     "A message the reader needs while on the page, about the page or what they did on it: Payment failed, The export runs at night.",

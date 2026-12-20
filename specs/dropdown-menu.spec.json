@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "dropdown-menu",
   "title": "Dropdown menu",
-  "status": "draft",
+  "status": "stable",
   "summary": "A list of actions that opens from a button, on a list of the overlay: each item a row with its label, and an icon, its keys or a tick where it has one, in groups apart by a line.",
   "use": [
     "Actions on one thing that do not all fit beside it, behind one button: Rename, Duplicate and Delete on a registration's row.",
@@ -676,7 +676,7 @@
     "It is a list of the overlay, as the select's list is: `overlay.list` gives its corners and the room around its groups. Its rows are the `menu` pattern, which the select's list draws too with roles of the same values.",
     "The highlighted item and a disabled item are each a part, as the select's highlighted option is: an item is in its state among others in one open menu. A gallery gives each its own slot, or an implementation's map of parts names the slot that draws it, such as a pseudo-element of the item for its fill.",
     "An item's keys are key caps, as the key cap spec draws them: they stay in their own edge and the text color on the highlighted item's fill, and go faint with a disabled item's label. The line between two groups is `color.border`, decorative, as a table's lines are, and forced colors keep it as a border.",
-    "An item in the danger color is left out: an action that cannot be undone asks in a modal, whose danger button carries it. A submenu, an item's description under its label and an item that is a link are left out of this draft.",
+    "An item in the danger color is left out: an action that cannot be undone asks in a modal, whose danger button carries it. A submenu, an item's description under its label and an item that is a link are left out of this spec.",
     "Its width is its longest item's, and never more than the screen less `space.16` on each side.",
     "A gallery draws the menu open in place, under its button and inside the example, not in a layer at the end of the page, so that a test finds it by the example's id. Its first item is highlighted, as the keyboard opens it. Its examples show a group with a label, an icon, the keys of a shortcut, a separator, a checked item and a disabled one."
   ],

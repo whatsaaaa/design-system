@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "number-field",
   "title": "Number field",
-  "status": "draft",
+  "status": "stable",
   "summary": "A number, in a field with its label above it and its help or its error under it: the input's edge, height and value, with a named button inside the edge on each side that steps the value down or up.",
   "use": [
     "A quantity that is counted, and often changed by one: a number of tickets, of guests, of nights.",

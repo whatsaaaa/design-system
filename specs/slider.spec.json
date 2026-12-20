@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "slider",
   "title": "Slider",
-  "status": "draft",
+  "status": "stable",
   "summary": "A value from a range, set by where a thumb lies on a track: the track in the border color, the part of it up to the value in the interactive fill, and the thumb on the page color with an edge of the interactive color.",
   "use": [
     "A value whose place in a range matters more than its exact number, set by eye: a volume, the most a filter of prices lets through.",

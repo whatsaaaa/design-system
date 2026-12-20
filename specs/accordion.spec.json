@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "accordion",
   "title": "Accordion",
-  "status": "draft",
+  "status": "stable",
   "summary": "Sections of one page stacked under their titles, each opened and closed in place: a row of mono labels at the control's height, a line under each, and the open one's text under its title.",
   "use": [
     "Questions and their answers, a few of which a reader opens: Where is the event? How do I get a ticket?",

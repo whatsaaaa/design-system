@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "toggle-group",
   "title": "Toggle group",
-  "status": "draft",
+  "status": "stable",
   "summary": "Toggle buttons in a row that share their edges, one or more of them pressed: the system's segmented control, `ws-segmented`, as a component, its pressed toggle raised with an edge of the interactive color twice as thick.",
   "use": [
     "A choice of one from a few that takes effect at once and sends nothing, such as the language of a page or the density of a view.",

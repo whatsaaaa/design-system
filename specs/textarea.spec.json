@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "textarea",
   "title": "Text area",
-  "status": "draft",
+  "status": "stable",
   "summary": "Text of several lines, in a field with its label above it and its help or its error under it: the input's edge, value and field, with rows of text in place of its one line and no height of its own.",
   "use": [
     "Text of more than one line: a message, a note to the organizer, a description.",
