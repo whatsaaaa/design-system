@@ -1283,7 +1283,6 @@ svg {
 /* an SVG keeps a color of its own in forced colors: the icons take the system's text color */
 @media (forced-colors: active) {
   .select__trigger svg,
-  .select__tick,
   .select__search .select__search-icon {
     color: CanvasText;
   }
@@ -1342,6 +1341,13 @@ svg {
   height: var(--field-icon-size);
   margin-block: calc((1lh - var(--field-icon-size)) / 2);
   color: var(--ws-color-interactive);
+}
+
+/* after the tick's own color, which the rule above for the other icons would not outweigh */
+@media (forced-colors: active) {
+  .select__tick {
+    color: CanvasText;
+  }
 }
 
 /* a border, not a fill: forced colors keep a border and paint a fill as the list */
