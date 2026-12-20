@@ -56,6 +56,10 @@ In motion:
 
 <SpecList of="table" list="content" />
 
+## Pinned columns
+
+A table wider than its place can pin the columns at its ends, such as the one that chooses a record at the start and the one that acts on it at the end, while the columns between scroll under them. A pinned cell is opaque and takes its row's fill in every state, the head's cell the head's fill. No line marks the edge: the fill alone does. A row's focus ring runs whole over its pinned cells, and the first and last pinned cells draw its ends. The `pinned` examples of the gallery contract show it, with the state table's rows for `pinned-th`, `pinned-td` and `ring-end`.
+
 ## Contrast
 
 The pairs of the colors the states name, measured as WCAG 2 contrast in both themes and rounded down. A disabled state is exempt.

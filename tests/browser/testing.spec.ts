@@ -27,7 +27,7 @@ const pseudoParts: Record<string, Record<string, string>> = {
   'radio-group': { required: 'legend::after' },
   select: { 'item-highlight': 'item::before' },
   'select-menu': { 'item-highlight': 'item::before' },
-  table: { 'loading-bar': 'thead::after' },
+  table: { 'loading-bar': 'thead::after', 'ring-end': 'pinned-td::after' },
   textarea: { placeholder: 'root::placeholder', required: 'label::after' },
 }
 const fixture = (name: string): SpecOptions => ({ parts: pseudoParts[name] ?? {} })
@@ -994,6 +994,40 @@ test('a selected row that looks the same as the one at rest in forced colors fai
   ])
   expect(failures[0]!.message).toBe(
     'table.selectable.selected looks the same as table.selectable.rest in forced colors: tr',
+  )
+})
+
+test("a pinned cell that covers the end of its row's focus ring fails", async () => {
+  // the cells pinned at the ends of a ringed row draw none of its ends, as a pinned cell with a
+  // fill does that lies over the row's own outline
+  await page.addStyleTag({ content: `td[data-pinned]::after { content: none !important; }` })
+  const { failures } = await checkSpec(page, 'table', fixture('table'))
+  // one for each of the three rows of the ring's end, in each theme
+  expect(where(failures)).toEqual(
+    ['dark', 'light'].flatMap((theme) => Array(3).fill(['coverage', theme, '*'])),
+  )
+  for (const { message } of failures)
+    expect(message).toMatch(
+      /^no example draws ring-end where the row ".+" holds: table\.pinned\.focus$/,
+    )
+})
+
+test("a pinned cell that lets its row's fill show through fails, at rest and chosen", async () => {
+  await page.addStyleTag({
+    content: `td[data-pinned] { background-color: transparent !important; }`,
+  })
+  const { failures } = await checkSpec(page, 'table', fixture('table'))
+  expect(where(failures)).toEqual(
+    ['dark', 'light'].flatMap((theme) =>
+      ['rest', 'hover', 'focus', 'selected'].map((state) => [
+        'tokens',
+        theme,
+        `table.pinned.${state}`,
+      ]),
+    ),
+  )
+  expect(failures[0]!.message).toMatch(
+    /^table\.pinned\.rest: pinned-td background-color is rgba\(0, 0, 0, 0\)/,
   )
 })
 

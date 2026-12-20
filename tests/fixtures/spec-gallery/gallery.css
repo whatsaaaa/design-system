@@ -1785,6 +1785,81 @@ svg {
   content: '';
 }
 
+/* pinned columns: a cell that stays in place while the columns between scroll under it, so it is
+   opaque, in its row's fill */
+.table--pinned {
+  max-width: 34rem;
+}
+
+.table--pinned table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.table [data-pinned] {
+  position: sticky;
+  z-index: 1;
+}
+
+.table [data-pinned='start'] {
+  inset-inline-start: 0;
+}
+
+.table [data-pinned='end'] {
+  inset-inline-end: 0;
+}
+
+.table td[data-pinned] {
+  background-color: var(--ws-color-bg);
+}
+
+.table
+  tbody
+  tr:has(.table__check):not(:has(input:checked)):is(:hover, [data-demo~='hover'] *)
+  td[data-pinned] {
+  background-color: var(--ws-table-row-bg-hover);
+}
+
+.table tbody tr:has(input:checked) td[data-pinned] {
+  background-color: var(--ws-table-row-bg-selected);
+}
+
+.table .table__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ws-table-row-text-rest);
+  font: inherit;
+  text-decoration: underline;
+}
+
+/* The row's ring lies under a pinned cell, which hides it: the cell draws the ring's lines above
+   and below itself, and the first and last cell the ends of it. */
+.table
+  tbody
+  tr:has(.table__check):is(:has(:focus-visible), [data-demo~='focus'] *)
+  td[data-pinned]::after {
+  position: absolute;
+  inset: 0;
+  border-block: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+  content: '';
+  pointer-events: none;
+}
+
+.table
+  tbody
+  tr:has(.table__check):is(:has(:focus-visible), [data-demo~='focus'] *)
+  td[data-pinned='start']::after {
+  border-inline-start: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+}
+
+.table
+  tbody
+  tr:has(.table__check):is(:has(:focus-visible), [data-demo~='focus'] *)
+  td[data-pinned='end']::after {
+  border-inline-end: var(--ws-border-width-medium) solid var(--ws-color-interactive);
+}
+
 /* a chosen row keeps its mark when the system's colors replace the page's, and the loading line
    takes the text color */
 @media (forced-colors: active) {

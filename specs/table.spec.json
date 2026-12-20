@@ -3,10 +3,11 @@
   "component": "table",
   "title": "Table",
   "status": "stable",
-  "summary": "Records with the same fields, a row each, read across: the table of the system's prose, in a frame with the large radius that it scrolls in, its head on the surface as an overline, and rows that can be chosen when the task needs it.",
+  "summary": "Records with the same fields, a row each, read across: the table of the system's prose, in a frame with the large radius that it scrolls in, its head on the surface as an overline, rows that can be chosen when the task needs it, and columns at its ends that can be pinned, to stay in view while the others scroll under them.",
   "use": [
     "Records with the same fields, compared or scanned down a column: the registrations of an event, with their names, tickets and fees.",
-    "Choosing some of those records for an action, such as the registrations to export: a table whose rows can be chosen."
+    "Choosing some of those records for an action, such as the registrations to export: a table whose rows can be chosen.",
+    "Records with more fields than fit their place, where the columns that choose or act on a record must stay in view while the others scroll under them: a table with pinned columns."
   ],
   "notFor": [
     "Laying out a page: that is the page's grid.",
@@ -19,11 +20,15 @@
     "tr": "A row of the body: one record.",
     "td": "A cell of the body: one field of a record.",
     "amount": "An amount in a cell: at the end of its column, in figures of one width, so the digits of the rows line up.",
-    "loading-bar": "The line under the head while the rows are on their way."
+    "loading-bar": "The line under the head while the rows are on their way.",
+    "pinned-th": "The name of a pinned column, in the head: a column kept in place at the start or the end of the row while the columns between scroll under it. It is opaque, in the head's fill.",
+    "pinned-td": "A cell of a pinned column in the body. It is opaque, in the fill of its row, so what scrolls under it is hidden.",
+    "ring-end": "The end of a row's focus ring, drawn by the first and by the last pinned cell of a row that has the ring, as the row's own end may have scrolled away under them."
   },
   "variants": {
     "plain": "Records to read: no row is chosen.",
-    "selectable": "Records to choose from: a row is chosen by the checkbox in its first cell, and let go by it again, and a checkbox in the head chooses every row or lets them all go."
+    "selectable": "Records to choose from: a row is chosen by the checkbox in its first cell, and let go by it again, and a checkbox in the head chooses every row or lets them all go.",
+    "pinned": "Records to choose from, wider than their place: the columns at the start and the end of the row, such as the checkbox's and an action's, are pinned, and the columns between scroll under them. Its rows are chosen as a selectable table's are."
   },
   "sizes": {
     "md": "Every table: the cells of the prose table, in small body text."
@@ -31,9 +36,9 @@
   "defaultSize": "md",
   "states": {
     "rest": "Its rows are there, none under the pointer, chosen or with the focus.",
-    "hover": "The pointer is on a row that can be chosen.",
-    "focus": "The keyboard's focus is on the frame of a table that scrolls, or on the checkbox of a row that can be chosen, one at a time. The state table rings the frame of a plain table and a row of one whose rows can be chosen; such a table that scrolls rings its frame as a plain one does while the frame has the focus.",
-    "selected": "A row is chosen.",
+    "hover": "The pointer is on a row that can be chosen. Its pinned cells take its fill.",
+    "focus": "The keyboard's focus is on the frame of a table that scrolls, or on the checkbox of a row that can be chosen, one at a time. The state table rings the frame of a plain table and a row of one whose rows can be chosen; such a table that scrolls rings its frame as a plain one does while the frame has the focus. A row with the ring is ringed whole over its pinned cells too.",
+    "selected": "A row is chosen. Its pinned cells take its fill, under the pointer too.",
     "loading": "Its rows are on their way: the table shows those it has, or none."
   },
   "stateTable": [
@@ -227,7 +232,7 @@
       "value": "tabular-nums"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "hover",
       "part": "tr",
       "property": "background-color",
@@ -262,42 +267,42 @@
       "value": "3px"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "focus",
       "part": "tr",
       "property": "outline-color",
       "token": "color.interactive"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "focus",
       "part": "tr",
       "property": "outline-style",
       "value": "solid"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "focus",
       "part": "tr",
       "property": "outline-width",
       "token": "border-width.medium"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "focus",
       "part": "tr",
       "property": "outline-offset",
       "value": "calc(-1 * var(--ws-border-width-medium))"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "selected",
       "part": "tr",
       "property": "background-color",
       "token": "table.row.bg.selected"
     },
     {
-      "variant": "selectable",
+      "variant": ["selectable", "pinned"],
       "state": "selected",
       "part": "tr",
       "property": "border-block-end-color",
@@ -316,6 +321,55 @@
       "part": "loading-bar",
       "property": "height",
       "token": "border-width.thin"
+    },
+    {
+      "variant": "pinned",
+      "state": "rest",
+      "part": "pinned-th",
+      "property": "background-color",
+      "token": "table.head.bg.rest"
+    },
+    {
+      "variant": "pinned",
+      "state": "rest",
+      "part": "pinned-td",
+      "property": "background-color",
+      "token": "color.bg"
+    },
+    {
+      "variant": "pinned",
+      "state": "hover",
+      "part": "pinned-td",
+      "property": "background-color",
+      "token": "table.row.bg.hover"
+    },
+    {
+      "variant": "pinned",
+      "state": "selected",
+      "part": "pinned-td",
+      "property": "background-color",
+      "token": "table.row.bg.selected"
+    },
+    {
+      "variant": "pinned",
+      "state": "focus",
+      "part": "ring-end",
+      "property": "border-inline-start-color",
+      "token": "color.interactive"
+    },
+    {
+      "variant": "pinned",
+      "state": "focus",
+      "part": "ring-end",
+      "property": "border-inline-start-style",
+      "value": "solid"
+    },
+    {
+      "variant": "pinned",
+      "state": "focus",
+      "part": "ring-end",
+      "property": "border-inline-start-width",
+      "token": "border-width.medium"
     }
   ],
   "keyboard": [
@@ -338,13 +392,16 @@
       "A table of records is a `table` with its column names in `th` cells, so assistive technology reads a cell with the name of its column.",
       "A table that is wider than its frame can take the focus as its frame, so a keyboard can scroll it.",
       "A table whose rows can be chosen is still a `table`, not a `grid`: a checkbox in each row's first cell, named for the row, says to assistive technology whether the row is chosen, not only its color, and a checkbox in the head chooses every row. The rows take no `aria-selected`.",
-      "A table whose rows are on their way says so: `aria-busy` on the table while it loads."
+      "A table whose rows are on their way says so: `aria-busy` on the table while it loads.",
+      "Pinning is only how the table is drawn: a pinned cell stays where it is in the table's order, so assistive technology reads it as it reads the others, with the name of its column from the head."
     ]
   },
   "forcedColors": [
     "The frame's edge, the line under the head and the lines between the rows are real borders, which forced colors keep, so the table keeps its shape when the head's surface and the rows' page color both become the page's color.",
     "A chosen row takes the system's selection colors, `Highlight` under `HighlightText`, kept as they are, so it stands apart from the others: forced colors would paint its fill in the page's color. A row under the pointer has no fill there.",
-    "The focus ring of the frame and of a row is an outline, which forced colors keep. The loading line takes the text color, `CanvasText`."
+    "The focus ring of the frame and of a row is an outline, which forced colors keep. The loading line takes the text color, `CanvasText`.",
+    "A chosen row's pinned cells paint `Highlight` over `Canvas`: opaque, and the color of the row, where the system's `Highlight` is see-through, so what scrolls under them stays hidden.",
+    "The ends of a row's focus ring over its pinned cells are borders, which forced colors keep, in the text color, or in `Highlight` where the browser draws the outline of a row that has the focus itself and is not chosen."
   ],
   "motion": [
     "A row's fill changes at once under the pointer and when it is chosen.",
@@ -353,7 +410,8 @@
   "content": [
     "Name each column with a noun in sentence case, which the head sets in upper case: Full name, Ticket, Fee.",
     "Write an amount whole, with its currency and the same number of decimals in every row, and put its column's name at the end of its cell, over the amounts: €420.00.",
-    "A table with no rows says why in one line in the secondary text color, in place of its rows: No registrations yet."
+    "A table with no rows says why in one line in the secondary text color, in place of its rows: No registrations yet.",
+    "Pin the column that chooses a record at the start and the column that acts on it at the end, and no more: the columns between need room to scroll at the narrowest width."
   ],
   "notes": [
     "A table has one size, the prose table's: cells of small body text with 10 px above and below them and 16 px to their sides. The prose table narrows the cells below 64rem, the system's compact width, and a gallery's test runs at a desktop width, so the state table holds the wide one.",
@@ -361,7 +419,12 @@
     "The edge of the frame and the lines are `color.border`, which is decorative and has no contrast bar: the head's case and the column of each cell carry the shape, and forced colors keep the lines. The line under a chosen row is `color.selection-border`, decorative too: in the light theme the border color is the selection color itself, so it would vanish in the chosen row's fill and run two chosen rows into one, and the line is a step darker there. In the dark theme it is the border color. The last row has no line under it, where the frame's edge closes the table.",
     "A row under the pointer is raised, as everything under the pointer is in the system, and a chosen row takes the selection color, the background of selected text, so the two stand apart in both themes. The text of a row keeps its color on both, at 4.5:1 or more.",
     "The focus ring of a row is drawn inside it while its checkbox has the focus, as a tab's is in the frame: a row fills its frame from edge to edge, which would clip a ring outside it.",
-    "An example's rows are its own: the row the helper measures is the first of the body, so a gallery's selected example chooses its first row, and its example at rest chooses none."
+    "An example's rows are its own: the row the helper measures is the first of the body, so a gallery's selected example chooses its first row, and its example at rest chooses none.",
+    "A pinned cell is opaque, so what scrolls under it is hidden, and it takes its row's fill in every state: the page color at rest, the hover fill under the pointer, the chosen fill once chosen and under the pointer too, so the row reads as one band from end to end. A pinned cell in the head takes the head's fill.",
+    "No line is drawn between a pinned column and the columns that scroll under it: the pinned cell's fill alone is its edge, and the text that scrolls under it is cut there, in both themes. The lines between the rows run on over the pinned cells, as they do over the others.",
+    "A row's ring lies under a pinned cell's fill, so a pinned cell gives way to it: the ring's lines above and below run whole over every pinned cell, and the first and the last pinned cell of the row draw its ends, since the row's own ends may have scrolled away under them. A pinned cell between them draws none.",
+    "The state table reads the ring over a pinned cell by its end, `ring-end`, as the first pinned cell of the example at focus draws it. The parity helper reads computed styles, not pixels, so the lines above and below the cell, and a chosen row under the pointer, which the helper forces no pointer on, are for an implementation's own test to read as the browser paints them.",
+    "A pinned example is narrower than its columns, so the ones between its pinned columns scroll: the gallery pins the checkbox's column at the start and an action's at the end."
   ],
   "gallery": [
     "table.plain.rest",
@@ -370,6 +433,10 @@
     "table.selectable.rest",
     "table.selectable.hover",
     "table.selectable.focus",
-    "table.selectable.selected"
+    "table.selectable.selected",
+    "table.pinned.rest",
+    "table.pinned.hover",
+    "table.pinned.focus",
+    "table.pinned.selected"
   ]
 }
