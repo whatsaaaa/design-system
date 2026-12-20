@@ -1834,13 +1834,15 @@ svg {
 }
 
 /* The row's ring lies under a pinned cell, which hides it: the cell draws the ring's lines above
-   and below itself, and the first and last cell the ends of it. */
+   and below itself, and the first and last cell the ends of it. The cell's padding box starts
+   inside the line between the rows, which is collapsed into the cell's top edge, so the lines
+   start a thin border higher, on the row's edge as the row's outline does. */
 .table
   tbody
   tr:has(.table__check):is(:has(:focus-visible), [data-demo~='focus'] *)
   td[data-pinned]::after {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--ws-border-width-thin)) 0 0;
   border-block: var(--ws-border-width-medium) solid var(--pinned-ring, var(--ws-color-interactive));
   content: '';
   pointer-events: none;
