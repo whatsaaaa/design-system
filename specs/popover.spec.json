@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "popover",
   "title": "Popover",
-  "status": "draft",
+  "status": "stable",
   "summary": "A panel of the overlay next to the control that opened it, which holds more about it, or a few controls of its own, while the page stays as it is: the surface in the overlay's edge, with a card's corners.",
   "use": [
     "More about something on the page, shown where it is: the details of a registration next to its name.",

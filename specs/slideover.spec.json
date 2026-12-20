@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "slideover",
   "title": "Slideover",
-  "status": "draft",
+  "status": "stable",
   "summary": "A window along a side of the screen, which waits for a longer task than a modal holds, or shows the whole of one item: the modal's window of the terminal frame, with its header bar, body and footer, over the page dimmed in its own color.",
   "use": [
     "A task the page waits for that is too long for a modal, such as editing a registration with all its fields.",

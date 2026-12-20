@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "switch",
   "title": "Switch",
-  "status": "draft",
+  "status": "stable",
   "summary": "A setting turned on or off at once: a track beside its label, its edge in the field border and its thumb at the start when off, the interactive fill with the thumb at the end when on.",
   "use": [
     "A setting that takes effect the moment it is turned on or off, with no form to send: Dark mode, Email me about replies.",

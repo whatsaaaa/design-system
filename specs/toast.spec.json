@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "toast",
   "title": "Toast",
-  "status": "draft",
+  "status": "stable",
   "summary": "A short message about what just happened, which comes over the page at its edge and goes by itself: an alert on a panel of the overlay, the surface in its edge, with a bar of its status color at its start inside the edge, an icon and a title in the color of the status.",
   "use": [
     "The outcome of an action the reader just took, where they took it: Registration saved, Link copied.",

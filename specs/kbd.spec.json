@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "kbd",
   "title": "Key cap",
-  "status": "draft",
+  "status": "stable",
   "summary": "A key of the keyboard, as text: the system's key cap, `.ws-kbd`, a mono character in the text color inside an edge of the strong border color.",
   "use": [
     "The key that presses a control, in a hint next to it: t, before theme in the status line.",

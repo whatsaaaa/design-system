@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "stepper",
   "title": "Stepper",
-  "status": "draft",
+  "status": "stable",
   "summary": "The steps of a form of several pages, in a row above it: each a number in a circle before its title, the current one on the brand fill and a done one with a tick.",
   "use": [
     "Where the reader is in a form of a few pages, and how many are left: Contact, Tickets, Review.",

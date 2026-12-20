@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "breadcrumb",
   "title": "Breadcrumb",
-  "status": "draft",
+  "status": "stable",
   "summary": "Where a page is in its site, as the path of pages above it: the system's path, `.ws-crumb`, its parts in the mono caption face with a drawn slash between two, each a link to its page, and the current one, the page itself, in the text color over a line of the brand color.",
   "use": [
     "The path above a page title, from the top of the site down to the page: writing, form-builder, conditions.",

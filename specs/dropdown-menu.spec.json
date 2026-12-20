@@ -2,7 +2,7 @@
   "$schema": "./spec.schema.json",
   "component": "dropdown-menu",
   "title": "Dropdown menu",
-  "status": "draft",
+  "status": "stable",
   "summary": "A list of actions that opens from a button, on a list of the overlay: each item a row with its label, and an icon, its keys or a tick where it has one, in groups apart by a line.",
   "use": [
     "Actions on one thing that do not all fit beside it, behind one button: Rename, Duplicate and Delete on a registration's row.",
