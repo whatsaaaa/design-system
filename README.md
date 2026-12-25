@@ -126,6 +126,7 @@ licenses/        licenses of what the system builds on
 - Colors are [Rosé Pine](https://rosepinetheme.com), MIT licensed. Its copyright line is kept with the token files.
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and [Inter](https://rsms.me/inter/) are under the SIL Open Font License 1.1. The fonts come from Fontsource at build time, and each one is copied into `dist/fonts/` with its license.
 - The six letters of the speech bubble are pixel outlines of [Departure Mono](https://departuremono.com), SIL Open Font License 1.1.
+- The icons are glyphs of [Lucide](https://lucide.dev), under the ISC License, and those Lucide takes from Feather under the MIT License.
 
 The licenses are in [`licenses/`](./licenses/).
 
@@ -133,4 +134,4 @@ The licenses are in [`licenses/`](./licenses/).
 
 Everything made for Whatsaaaa here is [MIT](./LICENSE), the identity artwork included: the tokens, the stylesheets, the component specs, the scripts, `<ws-ghost>`, the theme, shortcut and code-theme modules, the parity helper, the token lint rules, the docs theme, and the ghost, the wordmark, the lockups and marks, the sprite and mark of each project, the README headers, the social cards, the profile banner and the favicons.
 
-The third-party material in the [credits](#credits) keeps its own license: the Rosé Pine palette is MIT, and the Departure Mono glyph outlines and the JetBrains Mono and Inter fonts are under the SIL Open Font License 1.1.
+The third-party material in the [credits](#credits) keeps its own license: the Rosé Pine palette is MIT, the Lucide icons are ISC and in part MIT, and the Departure Mono glyph outlines and the JetBrains Mono and Inter fonts are under the SIL Open Font License 1.1.

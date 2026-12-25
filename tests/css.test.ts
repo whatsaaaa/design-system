@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Window } from 'happy-dom'
 import { transform } from 'lightningcss'
+import { icons as lucide } from 'lucide'
 import { describe, expect, it } from 'vitest'
 import { holdComments, restoreComments } from '../scripts/lib/css-comments.ts'
 
@@ -172,38 +173,61 @@ describe('the icons', () => {
     },
   })
 
-  it.each([
-    '--ws-icon-note',
-    '--ws-icon-tip',
-    '--ws-icon-warning',
-    '--ws-icon-danger',
-    '--ws-icon-check',
-    '--ws-icon-calendar',
-  ])('draw %s as the others, 16 by 16 in round strokes of 1.5', (name) => {
+  /**
+   * The glyph of Lucide each icon is. The eight the system drew itself keep their names, which
+   * say what they are for; the icons the component specs name beyond them take Lucide's.
+   */
+  const glyphs = {
+    '--ws-icon-note': 'info',
+    '--ws-icon-tip': 'lightbulb',
+    '--ws-icon-warning': 'triangle-alert',
+    '--ws-icon-danger': 'octagon-alert',
+    '--ws-icon-check': 'check',
+    '--ws-icon-calendar': 'calendar',
+    '--ws-icon-chevron': 'chevron-right',
+    '--ws-icon-arrow': 'arrow-up-right',
+    '--ws-icon-minus': 'minus',
+    '--ws-icon-x': 'x',
+    '--ws-icon-chevron-down': 'chevron-down',
+    '--ws-icon-search': 'search',
+    '--ws-icon-loader-circle': 'loader-circle',
+    '--ws-icon-octagon-alert': 'octagon-alert',
+  }
+  /** The two glyphs sized with their text, whose viewBox is cut to their box around the glyph. */
+  const glyphsOfText = ['--ws-icon-chevron', '--ws-icon-arrow']
+
+  it('are each a glyph of Lucide, so none is drawn by hand', () => {
+    expect([...icons.keys()].sort()).toEqual(Object.keys(glyphs).sort())
+  })
+
+  it.each(Object.entries(glyphs))('draw %s as Lucide draws %s', (name, glyph) => {
     const svg = new DOMParser().parseFromString(icons.get(name)!, 'image/svg+xml').documentElement
     expect(svg.tagName).toBe('svg')
-    const drawing = ['viewBox', 'fill', 'stroke-width', 'stroke-linecap', 'stroke-linejoin']
+    const drawing = ['fill', 'stroke-width', 'stroke-linecap', 'stroke-linejoin']
     expect(
       Object.fromEntries(drawing.map((attribute) => [attribute, svg.getAttribute(attribute)])),
     ).toEqual({
-      viewBox: '0 0 16 16',
       fill: 'none',
-      'stroke-width': '1.5',
+      'stroke-width': '2',
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
     })
-    // every part is drawn in the stroke of the whole, at its scale
-    for (const part of svg.querySelectorAll('*'))
-      for (const attribute of [
-        'fill',
-        'stroke',
-        'stroke-width',
-        'stroke-linecap',
-        'stroke-linejoin',
-        'transform',
-        'vector-effect',
-        'style',
-      ])
-        expect(part.getAttribute(attribute), `${part.tagName} ${attribute}`).toBeNull()
+    // each part is Lucide's, with nothing of its own, such as a stroke or a transform
+    const parts = [...svg.children].map((part) => [
+      part.tagName,
+      Object.fromEntries([...part.attributes].map(({ name, value }) => [name, value])),
+    ])
+    const pascal = glyph.replaceAll(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase())
+    expect(parts).toEqual(new Map(Object.entries(lucide)).get(pascal))
+    const [x, y, width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number)
+    if (glyphsOfText.includes(name)) {
+      // centered where Lucide centers its glyphs, inside its grid
+      expect([x! + width! / 2, y! + height! / 2]).toEqual([12, 12])
+      expect(Math.max(width!, height!)).toBeLessThan(24)
+    } else expect([x, y, width, height]).toEqual([0, 0, 24, 24])
+  })
+
+  it('keep the license of Lucide with the package', () => {
+    expect(read('licenses/lucide.LICENSE')).toBe(read('node_modules/lucide/LICENSE'))
   })
 })

@@ -66,7 +66,7 @@ export interface SystemData {
   duration: Scalar[]
   easing: Scalar[]
   /**
-   * The variables of the icons drawn on the grid of 16, at --ws-size-icon, in the order of
+   * The variables of the icons drawn on the whole grid of 24, at --ws-size-icon, in the order of
    * src/css/icons.css. The chevron and the arrow are glyphs, sized with their text.
    */
   icons: string[]
@@ -188,7 +188,7 @@ export default {
           /^\s*(--ws-icon-[\w-]+): url\("data:image\/svg\+xml,(.+)"\);$/gm,
         ),
       ]
-        .filter(([, , svg]) => decodeURIComponent(svg!).includes("viewBox='0 0 16 16'"))
+        .filter(([, , svg]) => decodeURIComponent(svg!).includes("viewBox='0 0 24 24'"))
         .map(([, name]) => name!),
     }
   },

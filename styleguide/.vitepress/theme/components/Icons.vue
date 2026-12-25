@@ -15,7 +15,9 @@ import InlineCode from './InlineCode.vue'
 <style scoped>
 .icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+
+  /* as wide as the longest name with its icon, --ws-icon-loader-circle: code breaks at no hyphen */
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   gap: var(--ws-space-12);
   margin-top: var(--ws-space-16);
 }
