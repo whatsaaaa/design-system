@@ -34,7 +34,7 @@ Filled with `--ws-color-interactive`, its label in `--ws-color-on-interactive`. 
 
 ## Icons
 
-The icons are masks, in `css/icons.css`, so they take the color of what they stand on. They are drawn at `--ws-size-icon`, 16 px, the size their strokes of 1.5 are drawn for: `--ws-icon-check` for a done step and a ticked box, `--ws-icon-calendar` for a field that takes a date.
+The icons are masks, in `css/icons.css`, so they take the color of what they stand on. Each is a glyph of [Lucide](https://lucide.dev), drawn at `--ws-size-icon`, 16 px: `--ws-icon-check` for a done step and a ticked box, `--ws-icon-calendar` for a field that takes a date, and the icons the component specs name, by their name in Lucide, such as `--ws-icon-x` for a close button.
 
 <Icons />
 

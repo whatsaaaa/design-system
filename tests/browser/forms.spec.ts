@@ -547,6 +547,14 @@ test('the guide draws the icons of the grid at the icon size, the calendar among
     '--ws-icon-danger',
     '--ws-icon-check',
     '--ws-icon-calendar',
+    '--ws-icon-minus',
+    '--ws-icon-plus',
+    '--ws-icon-x',
+    '--ws-icon-chevron-down',
+    '--ws-icon-search',
+    '--ws-icon-loader-circle',
+    '--ws-icon-circle-check',
+    '--ws-icon-octagon-alert',
   ])
   for (const icon of drawn) {
     expect(icon, icon.name).toMatchObject({ width: 16, height: 16 })
@@ -562,7 +570,7 @@ test('a done step and a ticked box draw the check icon', async ({ page }) => {
         .locator(selector)
         .evaluate((element) => getComputedStyle(element, '::before').maskImage),
       selector,
-    ).toContain('M3 8.5 6.5 12 13 4.5')
+    ).toContain('M20 6 9 17l-5-5')
 })
 
 test('the ghost files show the ghost of the theme, without innerHTML', async ({ page }) => {

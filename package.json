@@ -4,7 +4,7 @@
   "description": "Whatsaaaa's design system: brand identity, design tokens with a component tier, typography, component specs with a parity test helper, token lint rules, docs theme and asset kit",
   "homepage": "https://whatsaaaa.github.io/design-system/",
   "bugs": "https://github.com/whatsaaaa/design-system/issues",
-  "license": "(MIT AND OFL-1.1)",
+  "license": "(MIT AND OFL-1.1 AND ISC)",
   "author": "Whatsaaaa",
   "repository": {
     "type": "git",
@@ -148,6 +148,7 @@
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
     "lightningcss": "^1.33.0",
+    "lucide": "^1.96.0",
     "npm-run-all2": "^9.0.4",
     "opentype.js": "^2.0.0",
     "oxfmt": "^0.80.0",
