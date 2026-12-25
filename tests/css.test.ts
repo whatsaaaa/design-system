@@ -187,10 +187,12 @@ describe('the icons', () => {
     '--ws-icon-chevron': 'chevron-right',
     '--ws-icon-arrow': 'arrow-up-right',
     '--ws-icon-minus': 'minus',
+    '--ws-icon-plus': 'plus',
     '--ws-icon-x': 'x',
     '--ws-icon-chevron-down': 'chevron-down',
     '--ws-icon-search': 'search',
     '--ws-icon-loader-circle': 'loader-circle',
+    '--ws-icon-circle-check': 'circle-check',
     '--ws-icon-octagon-alert': 'octagon-alert',
   }
   /** The two glyphs sized with their text, whose viewBox is cut to their box around the glyph. */

@@ -548,10 +548,12 @@ test('the guide draws the icons of the grid at the icon size, the calendar among
     '--ws-icon-check',
     '--ws-icon-calendar',
     '--ws-icon-minus',
+    '--ws-icon-plus',
     '--ws-icon-x',
     '--ws-icon-chevron-down',
     '--ws-icon-search',
     '--ws-icon-loader-circle',
+    '--ws-icon-circle-check',
     '--ws-icon-octagon-alert',
   ])
   for (const icon of drawn) {
